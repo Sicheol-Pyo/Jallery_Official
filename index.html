@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf8f5">
+  <script src="theme.js"></script>
   <meta name="description" content="사진과 동영상을 찾고, 정리하고, 편집하는 Android 갤러리 앱 Jallery의 공식 안내입니다.">
   <meta property="og:title" content="Jallery · 사진과 동영상을 한곳에서">
   <meta property="og:description" content="Jallery의 기능과 사용법, 출시 소식을 확인하세요.">
@@ -27,7 +28,13 @@
         <a href="?mode=updates#updates" data-route="updates">업데이트</a>
         <a href="?mode=support#support" data-route="support">문의</a>
       </nav>
-      <a class="header-link" href="?mode=updates#updates" data-route="updates">설치 안내 <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" title="다크 모드" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label" aria-hidden="true">다크 모드</span>
+        </button>
+        <a class="header-link" href="?mode=updates#updates" data-route="updates">설치 안내 <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
