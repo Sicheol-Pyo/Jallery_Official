@@ -39,20 +39,21 @@ function devicePreview(topic, step) {
       `<div class="estimate">압축 후 용량　 약 2 MB<br>총 절감 용량　 약 6 MB (약 75%)</div><div class="pair">뒤로가기${button("사진 압축하기 (1개)")}</div>` :
       `<b>용량이 큰 사진 4개를 찾았습니다</b><div class="hint">압축 후 사진의 품질을 고르고, 압축할 사진을 선택해 주세요.</div><div class="quality">높음 ${button("균형 · 추천", false)} 절약</div>
        화질과 용량을 적절하게 조절합니다${button("압축 후 용량 확인하기", step === 1)}`;
-    const files = [4, 10, 7, 1].map((n, i) =>
-      row(`<span class="candidate${!step && !i ? " aim" : ""}">${photo(n)}IMG_0${n}.jpg　 ${[8,7,5,4][i]} MB</span>`, i === 0)).join("");
+    const files = [18, 10, 7, 1].map((n, i) =>
+      row(`<span class="candidate${!step && !i ? " aim" : ""}">${photo(n)}IMG_${String(n).padStart(4, "0")}.jpg　 ${[8,7,5,4][i]} MB</span>`, i === 0)).join("");
     return title + `<div class="compression"><div>${options}</div><div class="candidates">⊟　전체 선택　 1개 선택됨 · 8 MB${files}</div></div>`;
   };
   const similar = () => {
     if (step === 1) return `<div class="viewer">${photo(8,"original")}<div class="bar">${icon("close")}<b class="counter">1 / 3</b></div><b class="tools">★　대표 사진</b></div>`;
-    const cluster = (id, count) => `<div><b>높은 유사도　 ${count}장 · ${count * 3} MB</b><div class="cluster">${Array.from({length: count}, (_, i) => tile(id, step === 0 && id === 8 && !i)).join("")}</div></div>`;
+    const cluster = ids => `<div><b>높은 유사도　 ${ids.length}장 · ${ids.length * 3} MB</b>
+      <div class="cluster">${ids.map(id => tile(id, step === 0 && id === 8)).join("")}</div></div>`;
     return header("유사한 사진 찾기") +
       `<div class="summary">
         <div class="hint">짧게 누르면 선택/해제, 길게 누르면 크게 보거나<br>대표 사진으로 정할 수 있습니다.</div>
         ${button("휴지통 보내기", step === 2)}
         ${step >= 2 ? "⊟　전체 선택　 1장 선택됨 · 3 MB" : "☐　전체 선택"}
       </div>
-      <div class="groups${step >= 2 ? " picked" : ""}">${cluster(8, 3)}${cluster(1, 2)}</div>` +
+      <div class="groups${step >= 2 ? " picked" : ""}">${cluster([8, 19, 20])}${cluster([21, 22])}</div>` +
       (step === 3 ? modal("선택한 사진을 휴지통으로 보내시겠습니까?", "선택한 사진 1장을 휴지통으로 보냅니다.<br>영구 삭제되면 약 3 MB의 저장공간을 확보할 수 있습니다.", "휴지통 보내기") : "");
   };
   const search = () => {
