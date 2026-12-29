@@ -321,13 +321,13 @@ details p { margin: 0 0 24px; }
 .pages button { width: 24px; display: grid; place-items: center; }
 .pages button::before { content: ""; width: 8px; height: 8px; background: var(--accent); opacity: .32; border-radius: 9px; }
 .pages [aria-current="true"]::before { width: 22px; opacity: 1; }
-.hero:not([data-slide="tram"]) :is(.folder,.second) { display: none; }
-.hero:not([data-slide="tram"]) .print { width: 91%; top: 5%; left: 5%; transform: rotate(-3deg); }
-.hero:not([data-slide="tram"]) .picture > img:first-child { aspect-ratio: 585 / 437; }
-.hero:not([data-slide="tram"]) .album { background: var(--tint); }
+.album:not([data-slide="tram"]) :is(.folder,.second) { display: none; }
+.album:not([data-slide="tram"]) .print { width: 91%; top: 5%; left: 5%; transform: rotate(-3deg); }
+.album:not([data-slide="tram"]) .picture > img:first-child { aspect-ratio: 585 / 437; }
+.album:not([data-slide="tram"]) { background: var(--tint); }
 .picture { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
-  .pages button::before { transition: width .25s,opacity .25s; }
+  .pages button::before { transition: width .5s ease-in-out, opacity .5s ease-in-out, background-color .6s; }
 }
 @media (min-width: 741px) {
   .hero { padding-block: 24px; grid-template-columns: 49% 51%; }

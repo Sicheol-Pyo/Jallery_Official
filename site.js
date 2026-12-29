@@ -101,7 +101,7 @@ let timer;
 for (const slide of slides) {
   for (const field of [1, 2, 3, 5]) slide[field] = t(slide[field]);
 }
-const slideDuration = 7000;
+const slideDuration = 10000;
 const picture = portrait.parentElement;
 let scene;
 function mountScene(name) {
@@ -112,72 +112,97 @@ function mountScene(name) {
 mountScene(hero.dataset.slide);
 function scheduleSlide() {
   clearTimeout(timer);
-  const visible = onScreen && !document.hidden;
-  const running = !motion.matches && visible;
+  const running = onScreen && !document.hidden && !motion.matches;
   hero.classList.toggle("live", running);
   scene?.setPlaying(running);
-  if (running) timer = setTimeout(() => displaySlide(current + 1), slideDuration);
-}
-
-let slideEffects = [];
-function resetSlideEffects() {
-  for (const effect of slideEffects) effect.cancel();
-  slideEffects = [];
-}
-
-function revealSlide() {
-  resetSlideEffects();
-  if (motion.matches) return;
-  const timing = {duration: 400, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards"};
-  slideEffects.push(album.animate([{opacity: .25}, {opacity: 1}], timing));
-  for (const [i, element] of [heading, description, cta].entries()) {
-    slideEffects.push(element.animate([
-      {opacity: 0, transform: "translateY(7px)"},
-      {opacity: 1, transform: "translateY(0)"}
-    ], {...timing, delay: i * 65}));
+  if (running && !cta.matches(":focus-visible") && !(matchMedia("(hover: hover)").matches && cta.matches(":hover"))) {
+    timer = setTimeout(() => displaySlide(current + 1), slideDuration);
   }
-  const accent = heading.querySelector("em");
-  if (accent) slideEffects.push(accent.animate([
-    {backgroundSize: "0% 100%"}, {backgroundSize: "100% 100%"}
-  ], {...timing, delay: 130}));
 }
 
-function displaySlide(position) {
-  const previous = current;
-  current = (position + slides.length) % slides.length;
-  const [name, title, headline, body, topic, action] = slides[current];
+function showMessage() {
+  const [name, , headline, body, topic, action] = slides[current];
   hero.dataset.slide = name;
+  heading.innerHTML = headline;
+  description.innerHTML = body;
+  cta.href = "#" + topic;
+  cta.firstChild.textContent = action + " ";
+}
+
+function showAlbum() {
+  const [name, title] = slides[current];
+  album.dataset.slide = name;
   album.classList.remove("swapped");
   swap.hidden = current !== 0;
   swap.setAttribute("aria-label", t("둘째 날 사진 크게 보기"));
   portrait.src = "assets/" + name + ".webp?v=4";
   portrait.alt = current ? title : originalAlt;
   label.textContent = current ? title : t("바다 여행 · 첫날");
-  heading.innerHTML = headline;
-  description.innerHTML = body;
-  cta.href = "#" + topic;
-  cta.firstChild.textContent = action + " ";
-  Array.from(pages.children).forEach((dot, n) => dot.setAttribute("aria-current", String(n === current)));
-  if (previous !== current) revealSlide();
   mountScene(name);
+  scene?.setPlaying(hero.classList.contains("live"));
+}
+
+const message = hero.querySelector(".intro-message");
+function cancelFade(element) {
+  for (const animation of element.getAnimations()) {
+    animation.onfinish = null;
+    animation.cancel();
+  }
+}
+
+function fadeThrough(element, update, delay, duration) {
+  const opacity = getComputedStyle(element).opacity;
+  cancelFade(element);
+  const fade = element.animate([{opacity}, {opacity: 0}], {
+    duration: duration * .4, delay, easing: "ease-in", fill: "both"
+  });
+  fade.onfinish = () => {
+    update();
+    fade.cancel();
+    element.animate([{opacity: 0}, {opacity: 1}], {
+      duration: duration * .6, easing: "ease-out"
+    });
+  };
+}
+
+function settleSlide() {
+  cancelFade(message);
+  cancelFade(album);
+  showMessage();
+  showAlbum();
+}
+
+function displaySlide(position, manual = false) {
+  const next = (position + slides.length) % slides.length;
+  if (current === next) return;
+  current = next;
   scheduleSlide();
+  Array.from(pages.children).forEach((dot, n) => dot.setAttribute("aria-current", String(n === current)));
+  if (motion.matches || !onScreen || document.hidden) {
+    settleSlide();
+    return;
+  }
+  const duration = manual ? 850 : 1150;
+  fadeThrough(message, showMessage, 0, duration);
+  fadeThrough(album, showAlbum, manual ? 370 : 530, duration);
 }
 
 slides.forEach((slide, n) => {
   const dot = document.createElement("button");
   dot.setAttribute("aria-label", slide[1]);
   dot.setAttribute("aria-current", String(n === 0));
-  dot.onclick = () => displaySlide(n);
+  dot.onclick = () => displaySlide(n, true);
   pages.append(dot);
 });
 controls.hidden = false;
-back.onclick = () => displaySlide(current - 1);
-forward.onclick = () => displaySlide(current + 1);
-cta.addEventListener("pointerenter", () => clearTimeout(timer));
-cta.addEventListener("pointerleave", () => scheduleSlide());
+back.onclick = () => displaySlide(current - 1, true);
+forward.onclick = () => displaySlide(current + 1, true);
+for (const event of ["pointerenter", "pointerleave", "focus", "blur"]) {
+  cta.addEventListener(event, scheduleSlide);
+}
 motion.addEventListener("change", () => {
-  resetSlideEffects();
-  mountScene(hero.dataset.slide);
+  if (album.getAnimations().length) settleSlide();
+  else mountScene(album.dataset.slide);
   scheduleSlide();
 });
 document.addEventListener("visibilitychange", () => scheduleSlide());
