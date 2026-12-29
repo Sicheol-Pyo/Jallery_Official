@@ -366,3 +366,69 @@ footer span { margin-right: auto; }
 @media (prefers-reduced-motion: reduce) {
   .expressions { display: none; }
 }
+.picture { overflow: hidden; border-radius: 3%; }
+.scene, .pose, .coast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pose > img:first-child, .coast > img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.coast { left: 51%; overflow: hidden; }
+.coast > img { position: absolute; right: 0; width: 211%; max-width: none; }
+.passenger {
+  mask-image: radial-gradient(ellipse 21% 49% at 29% 43%, black 82%, transparent),
+              radial-gradient(ellipse 21% 17% at 26% 70%, black 72%, transparent);
+}
+.friends {
+  mask-image: linear-gradient(black 73%, transparent 97%);
+}
+.student {
+  mask-image: radial-gradient(ellipse 32% 69% at 35% 52%, black 78%, transparent),
+              radial-gradient(ellipse 35% 42% at 35% 88%, black 80%, transparent);
+}
+.picnic {
+  mask-image: radial-gradient(ellipse 36% 70% at 30% 42%, black 82%, transparent),
+              radial-gradient(ellipse 30% 47% at 67% 49%, black 81%, transparent),
+              linear-gradient(transparent 60%, black 78%, transparent 100%);
+}
+.father {
+  mask-image: linear-gradient(101deg, black 48%, transparent 51%),
+              radial-gradient(ellipse 21% 32% at 36% 25%, black 94%, transparent);
+}
+.daughter {
+  mask-image: radial-gradient(ellipse 24% 38% at 76% 41%, black 90%, transparent),
+              radial-gradient(ellipse 25% 42% at 71% 80%, black 82%, transparent);
+}
+.birthday {
+  mask-image: radial-gradient(ellipse 31% 47% at 50% 24%, black 84%, transparent),
+              radial-gradient(ellipse 41% 52% at 53% 89%, black 82%, transparent);
+}
+.present { mask-image: linear-gradient(transparent 50%,black 54%); }
+.scene :is(.petal,.lamp,.spark) { position: absolute; }
+.petal {
+  width: 2.4%;
+  aspect-ratio: 1.55;
+  border-radius: 95% 10% 85% 24%;
+  background: linear-gradient(145deg,#fff8f2,#ff9bb8);
+  box-shadow: 0 1px 3px #7d44352b;
+}
+[data-slide="family"] .petal { background: linear-gradient(145deg,#fffef8,#ffdf91); }
+.spark, .lamp { translate: -50% -50%; aspect-ratio: 1; }
+.spark {
+  width: 4%;
+  background: white;
+  clip-path: polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);
+}
+.lamp { width: 24%; background: radial-gradient(closest-side,#fffbd6,#ffcf7288 39%,transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .scene { display: none; }
+}
+.picture > .blink { display: none; }
+.scene :is(.spark,.lamp,.petal) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .picture:has(.scene) > img:first-child, .scene { scale: 1.055; }
+}

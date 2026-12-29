@@ -117,55 +117,21 @@ const expressions = {
 };
 const slideDuration = 7000;
 const picture = portrait.parentElement;
-const faces = new Map();
-
-function prepareFaces() {
-  for (const [scene, people] of Object.entries(expressions)) {
-    const layer = document.createElement("span");
-    layer.className = "expressions";
-    layer.setAttribute("aria-hidden", "true");
-    for (const [person, x, y, intervals] of people) {
-      const face = new Image();
-      face.alt = "";
-      face.style.left = x / 585 * 100 + "%";
-      face.style.top = y / 437 * 100 + "%";
-      face.onload = () => { face.style.width = face.naturalWidth / 585 * 100 + "%"; };
-      face.src = "assets/expressions/" + person + ".webp";
-      const frames = [];
-      for (const [start, end] of intervals) {
-        if (start > 0) frames.push({ offset: (start - 45) / slideDuration, opacity: 0 });
-        frames.push({ offset: start / slideDuration, opacity: 1 });
-        frames.push({ offset: end / slideDuration, opacity: 1 });
-        if (end < slideDuration) frames.push({ offset: (end + 45) / slideDuration, opacity: 0 });
-      }
-      const animation = face.animate(frames, {duration: slideDuration, fill: "both"});
-      animation.pause();
-      layer.append(face);
-    }
-    faces.set(scene, layer);
-  }
+let scene;
+function mountScene(name) {
+  scene?.remove();
+  scene = motion.matches ? null : animateScene(name, picture, portrait, expressions[name], slideDuration);
 }
 
-function mountExpressions(name) {
-  picture.querySelector(".expressions")?.remove();
-  const layer = faces.get(name);
-  if (!layer || motion.matches) return;
-  picture.append(layer);
-  for (const animation of layer.getAnimations({subtree: true})) {
-    animation.currentTime = 0;
-  }
-}
-
-prepareFaces();
-
+mountScene(hero.dataset.slide);
 function scheduleSlide(manual = false) {
   clearTimeout(timer);
   const running = !paused && onScreen && !document.hidden;
   hero.classList.toggle("live", running);
   const animate = (running || manual) && !motion.matches && !document.hidden;
   hero.classList.toggle("preview-once", manual && animate);
-  if (animate && !picture.querySelector(".expressions")) mountExpressions(hero.dataset.slide);
-  const layer = picture.querySelector(".expressions");
+  if (animate && !scene) mountScene(hero.dataset.slide);
+  const layer = scene;
   if (layer) {
     for (const animation of layer.getAnimations({subtree: true})) {
       if (animate) animation.play();
@@ -205,7 +171,7 @@ function displaySlide(position, manual = false) {
         {duration: 650, easing: "cubic-bezier(.2,.75,.22,1)"});
     }
   }
-  mountExpressions(name);
+  mountScene(name);
   scheduleSlide(manual);
 }
 
@@ -227,7 +193,7 @@ cta.addEventListener("pointerenter", () => clearTimeout(timer));
 cta.addEventListener("pointerleave", () => scheduleSlide());
 motion.addEventListener("change", () => {
   pauseSlides();
-  picture.querySelector(".expressions")?.remove();
+  mountScene(hero.dataset.slide);
 });
 document.addEventListener("visibilitychange", () => scheduleSlide());
 new IntersectionObserver(([entry]) => {
