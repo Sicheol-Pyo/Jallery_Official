@@ -4,161 +4,142 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf8f5">
-  <script src="theme.js?v=feature-colors"></script>
-  <meta name="description" content="사진과 동영상을 찾고, 정리하고, 편집하는 Android 갤러리 앱 Jallery의 공식 안내입니다.">
-  <meta property="og:title" content="Jallery · 사진과 동영상을 한곳에서">
-  <meta property="og:description" content="Jallery의 기능과 사용법, 출시 소식을 확인하세요.">
+  <title>Jallery · 사진 정리와 검색을 위한 안드로이드 갤러리</title>
+  <meta name="description" content="여행 사진을 날짜별로 나누고, 비슷한 사진을 비교하고, 기억나는 달로 사진을 찾아보세요. Jallery 사용법과 출시 소식입니다.">
+  <meta property="og:title" content="Jallery · 여행 사진을 날짜별로 정리하는 법">
+  <meta property="og:description" content="사진을 옮기기 전에 새 폴더에 어떤 사진이 담길지 확인해 보세요.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/app-icon.png">
-  <link rel="icon" href="assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=feature-colors">
+  <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
+  <link rel="icon" href="assets/app-icon.png">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css?v=album1">
   <script src="site.js" defer></script>
-  <title>Jallery · 사진과 동영상을 한곳에서</title>
 </head>
 <body>
-  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <header class="site-header">
-    <div class="header-inner wrap">
-      <a class="brand" href="./" data-route="about" aria-label="Jallery 홈">
-        <img src="assets/logo.png" width="703" height="218" alt="Jallery">
-      </a>
-      <nav class="site-nav" aria-label="주 메뉴">
-        <a class="tone-gallery" href="?mode=about#about" data-route="about" aria-current="page">소개</a>
-        <a class="tone-privacy" href="?mode=guide#guide" data-route="guide">사용법</a>
-        <a class="tone-compress" href="?mode=updates#updates" data-route="updates">업데이트</a>
-        <a class="tone-contact" href="?mode=support#support" data-route="support">문의</a>
-      </nav>
-      <div class="header-actions">
-        <button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" title="다크 모드" hidden>
-          <span class="theme-icon" aria-hidden="true"></span>
-          <span class="theme-label" aria-hidden="true">다크 모드</span>
-        </button>
-        <a class="header-link" href="?mode=updates#updates" data-route="updates">설치 안내 <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="wrap">
+    <a href="#about"><img class="logo" src="assets/logo.png" alt="Jallery 홈"></a>
+    <nav aria-label="주 메뉴">
+      <a href="#about">소개</a><a href="#stories">사진 이야기</a><a href="#guide">사용법</a><a href="#updates">업데이트</a><a href="#support">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
   </header>
-
-  <main class="wrap" id="main" tabindex="-1">
-    <section id="about" data-view="about" aria-labelledby="about-title">
-      <div class="hero">
-        <div class="hero-copy">
-          <p class="platform"><span aria-hidden="true"></span> Android 갤러리</p>
-          <h1 id="about-title" tabindex="-1">사진과 영상,<br><em>한곳에서.</em></h1>
-          <p class="hero-description">찾고 싶은 순간은 날짜와 장소로 찾아보세요. 쌓인 사진은 폴더별로 나누고, 비슷한 컷을 모아 정리할 수 있어요.</p>
-          <div class="actions">
-            <a class="button button-primary" href="?mode=guide#guide" data-route="guide">사용법 둘러보기 <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="?mode=updates#updates" data-route="updates">출시 소식</a>
-          </div>
-        </div>
-        <figure class="hero-art" aria-label="Jallery의 갤러리와 자동 정리 화면">
-          <div class="art-orbit" aria-hidden="true"></div>
-          <div class="phone phone-back">
-            <img src="assets/organize.webp" width="1080" height="2340" alt="옮길 사진과 폴더를 보여 주는 정리할 폴더 미리보기 화면">
-          </div>
-          <div class="phone phone-front">
-            <img src="assets/gallery.webp" width="1080" height="2340" alt="촬영 날짜별로 사진을 모아 보여 주는 모든 콘텐츠 화면">
-          </div>
-        </figure>
+  <main id="main">
+    <section class="hero wrap" id="about">
+      <div class="copy">
+        <div class="eyebrow"><img src="assets/app-icon.png" alt="" width="32" height="32"> Android 갤러리 앱</div>
+        <h1>여행 사진을<br><em>날짜별로</em> 정리해요</h1>
+        <p>첫날 찍은 사진만 따로 보고 싶다면<br>‘일별’을 골라 보세요. 사진을 옮기기 전에<br class="wide"> 폴더마다 어떤 사진이 담길지 볼 수 있어요.</p>
+        <a class="primary" href="#organize">정리하는 법 보기 <span>→</span></a>
       </div>
-
-      <div class="features" aria-label="주요 기능">
-        <article class="feature tone-search">
-          <div class="feature-icons">
-            <img src="assets/feature-search.png" width="512" height="512" alt="" loading="lazy">
-          </div>
-          <h2>원하는 순간 찾기</h2>
-          <p>날짜, 위치, 파일명 등 여러 조건을 조합해 사진과 동영상을 찾을 수 있어요.</p>
-        </article>
-        <article class="feature tone-organize">
-          <div class="feature-icons">
-            <img src="assets/feature-organize.png" width="512" height="512" alt="" loading="lazy">
-          </div>
-          <h2>폴더별로 정리하기</h2>
-          <p>촬영 날짜로 사진을 분류하고, 위치 정보가 있으면 도시를 폴더 이름에 붙일 수 있어요. 옮기기 전에 결과를 확인하세요.</p>
-        </article>
-        <article class="feature tone-duplicate">
-          <div class="feature-icons">
-            <img src="assets/feature-duplicate.png" width="512" height="512" alt="" loading="lazy">
-            <img src="assets/feature-similar.png" width="512" height="512" alt="" loading="lazy">
-          </div>
-          <h2>겹치는 사진 골라내기</h2>
-          <p>내용이 같은 파일과 구도가 비슷한 사진을 각각 찾아, 남길 항목을 고를 수 있어요.</p>
-        </article>
+      <div class="album">
+        <figure class="print"><img src="assets/tokyo.webp" fetchpriority="high" width="512" height="324" alt="도쿄 타워 앞에서 사진을 찍는 모아"><figcaption>도쿄 여행 · 첫날</figcaption></figure>
+        <figure class="second"><img src="assets/album.webp" alt="여행 사진을 나눠 보는 모아"></figure>
+        <img class="folder" src="assets/feature-organize.png" alt="">
       </div>
     </section>
-
-    <section class="subpage" id="guide" data-view="guide" aria-labelledby="guide-title">
-      <div class="section-heading">
-        <h1 id="guide-title" tabindex="-1">Jallery 사용법</h1>
-        <p>사진을 찾고 정리하는 방법을 확인하세요.</p>
-      </div>
-      <div class="guide-grid">
-        <article class="guide-card tone-gallery">
-          <h2>갤러리 둘러보기</h2>
-          <p>앱에서 사진·동영상 접근을 허용하면 허용한 항목이 갤러리에 표시됩니다. 여러 장을 고를 때는 사진을 길게 누르세요.</p>
-        </article>
-        <article class="guide-card tone-search">
-          <h2>검색으로 사진 찾기</h2>
-          <p>갤러리의 검색을 열고 파일명, 날짜, 위치 등 기억나는 조건을 선택하세요. 여러 조건을 함께 사용할 수 있어요.</p>
-        </article>
-        <article class="guide-card tone-organize">
-          <h2>콘텐츠 자동 정리</h2>
-          <p>정리할 폴더를 선택한 뒤 미리보기에서 옮길 항목과 새 폴더를 확인하세요. <strong>정리하기</strong>를 누르면 이동합니다.</p>
-        </article>
-        <article class="guide-card tone-duplicate">
-          <h2>중복·유사 사진 정리</h2>
-          <p>중복 찾기는 내용이 같은 파일을, 유사 사진 찾기는 구도 등이 비슷한 사진을 모아 보여 줍니다. 결과를 비교하고 휴지통에 보낼 항목을 선택하세요.</p>
-        </article>
-        <article class="guide-card tone-compress">
-          <h2>사진 용량 줄이기</h2>
-          <p>대상 사진과 화질을 고른 뒤 예상 용량을 확인하세요. 저장하면 압축본이 새 파일로 만들어지고 원본은 보존됩니다.</p>
-        </article>
-        <article class="guide-card tone-trash">
-          <h2>휴지통에서 복원하기</h2>
-          <p>갤러리 메뉴의 휴지통에서 항목을 선택해 복원할 수 있어요. 영구 삭제한 항목은 휴지통에서 복원할 수 없습니다.</p>
-        </article>
-      </div>
-      <p class="section-note">더 자세한 화면별 안내는 앱의 설정에서 <strong>?</strong> 버튼을 눌러 확인하세요.</p>
-    </section>
-
-    <section class="subpage" id="updates" data-view="updates" aria-labelledby="updates-title">
-      <div class="section-heading">
-        <h1 id="updates-title" tabindex="-1">업데이트</h1>
-        <p>Google Play 공개 설치 링크와 버전별 소식을 이곳에 안내합니다.</p>
-      </div>
-      <article class="status-card tone-compress">
-        <img src="assets/app-icon.png" width="512" height="512" alt="">
-        <div>
-          <h2>Google Play 출시 준비 중</h2>
-          <p>공개 설치 링크가 준비되면 이곳에서 확인할 수 있어요.</p>
-          <p class="requirement">Android 10 이상</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="subpage" id="support" data-view="support" aria-labelledby="support-title">
-      <div class="section-heading">
-        <h1 id="support-title" tabindex="-1">문의</h1>
-        <p>앱 사용 중 궁금한 점이나 불편한 점을 알려주세요.</p>
-      </div>
-      <div class="support-grid">
-        <article class="guide-card tone-contact">
-          <h2>앱 이용 문의</h2>
-          <p>기기 모델, Android 버전, Jallery 버전과 문제가 발생한 화면을 적어 주시면 확인에 도움이 됩니다.</p>
-          <a class="text-link" href="mailto:tlcjf1201@gmail.com?subject=Jallery%20%EB%AC%B8%EC%9D%98">이메일로 문의하기 <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="guide-card tone-privacy">
-          <h2>개인정보처리방침</h2>
-          <p>Jallery의 개인정보 처리 안내와 관련 문의처를 확인할 수 있어요.</p>
-          <a class="text-link" href="https://sites.google.com/view/jallery-privacy">개인정보처리방침 보기 <span aria-hidden="true">↗</span></a>
-        </article>
+    <section id="stories" class="wrap">
+      <div class="heading"><h2>사진 이야기</h2><a href="#guide">사용법 전체 보기 →</a></div>
+      <div class="cards">
+        <a class="card" href="#organize">
+          <img src="assets/haru.webp" alt="하루와 친구들">
+          <small>날짜별 정리 <span>↗</span></small>
+          <strong>“첫날 찍은 사진부터 보내 줄래?”</strong>
+        </a>
+        <a class="card" href="#lock">
+          <img src="assets/moa.webp" alt="모아">
+          <small>사진 잠금 <span>↗</span></small>
+          <strong>“잠깐, 이 사진은 비밀인데!”</strong>
+        </a>
+        <a class="card" href="#search">
+          <img src="assets/gaeul.webp" alt="가을">
+          <small>사진 검색 <span>↗</span></small>
+          <strong>“체육대회가 5월 며칠이었더라?”</strong>
+        </a>
+        <a class="card" href="#similar">
+          <img src="assets/family.webp" alt="엄마와 아들">
+          <small>유사 사진 찾기 <span>↗</span></small>
+          <strong>“웃는 게 조금씩 다르네. 둘 다 남길까?”</strong>
+        </a>
+        <a class="card" href="#compress">
+          <img src="assets/dad.webp" alt="아빠와 딸">
+          <small>사진 용량 줄이기 <span>↗</span></small>
+          <strong>“아빠, 이 사진 할머니한테도 보내 줘.”</strong>
+        </a>
       </div>
     </section>
+    <section id="guide" class="wrap">
+      <h2>Jallery 사용법</h2>
+      <p>처음 앱을 열면 사진과 동영상 접근을 허용해 주세요. 허용한 항목만 갤러리에 보여요.</p>
+      <div class="instructions">
+        <details id="organize">
+          <summary>날짜별 정리</summary>
+          <div class="lesson">
+            <div><h3>여행 사진을 날짜별로 나누려면</h3>
+              <ol><li>콘텐츠 자동 정리에서 여행 사진이 있는 폴더를 고르고 ‘일별’을 선택해요.</li><li>미리보기에서 폴더를 눌러 어떤 사진이 들어갈지 확인해요. 위치 정보 사용을 켜면 위치가 기록된 사진은 폴더 이름에 도시도 붙어요.</li><li>‘정리하기’를 누르고 안내 창에서 확인하면 사진이 이동해요. 기기에서 추가로 승인을 요청할 수 있어요.</li></ol>
+            </div>
+            <a href="assets/organize.webp"><img loading="lazy" src="assets/organize.webp" width="1080" height="2340" alt="날짜별 정리 앱 화면 확대"></a>
+          </div>
+          <a class="permalink" href="organize.html">날짜별 정리 안내만 보기 →</a>
+        </details>
+        <details id="lock">
+          <summary>사진 잠금</summary>
+          <div class="lesson">
+            <div><h3>사진 한 장만 잠그려면</h3>
+              <ol><li>먼저 휴대폰에 화면 잠금을 설정해 주세요.</li><li>사진을 열고 아래 자물쇠를 눌러요. 사진 대신 보여 줄 글자를 적을 수 있어요.</li><li>다시 열 때는 휴대폰 화면 잠금으로 본인 확인을 해요. 다른 갤러리 앱에서는 원본이 보일 수 있어요.</li></ol>
+            </div>
+            <a href="assets/lock.webp"><img loading="lazy" src="assets/lock.webp" width="1080" height="2340" alt="사진 잠금 앱 화면 확대"></a>
+          </div>
+        </details>
+        <details id="search">
+          <summary>사진 검색</summary>
+          <div class="lesson">
+            <div><h3>날짜가 가물가물할 때</h3>
+              <ol><li>갤러리에서 돋보기를 누르고 ‘5월’을 입력해 보세요.</li><li>여러 해의 사진이 섞여 있다면 ‘2026년 5월’처럼 연도도 적어 보세요.</li><li>파일 이름이나 장소로도 찾을 수 있어요. 장소로 찾으려면 사진에 위치 정보가 있어야 해요.</li></ol>
+            </div>
+            <a href="assets/search.webp"><img loading="lazy" src="assets/search.webp" width="1080" height="2340" alt="사진 검색 앱 화면 확대"></a>
+          </div>
+        </details>
+        <details id="similar">
+          <summary>유사 사진 찾기</summary>
+          <div class="lesson">
+            <div><h3>비슷한 사진을 비교하려면</h3>
+              <ol><li>유사한 사진 찾기를 열면 비슷한 구도의 사진이 한데 모여요.</li><li>사진을 비교한 뒤 휴지통에 보낼 사진만 골라요. 둘 다 마음에 들면 그대로 두세요.</li><li>내용이 똑같은 파일만 찾고 싶을 때는 중복 찾기를 이용하세요.</li></ol>
+            </div>
+            <a href="assets/similar.webp"><img loading="lazy" src="assets/similar.webp" width="1080" height="2340" alt="유사 사진 찾기 앱 화면 확대"></a>
+          </div>
+          <a class="permalink" href="similar.html">유사 사진 안내만 보기 →</a>
+        </details>
+        <details id="compress">
+          <summary>사진 용량 줄이기</summary>
+          <div class="lesson">
+            <div><h3>사진 파일이 너무 클 때</h3>
+              <ol><li>사진 용량 줄이기에서 사진과 화질을 골라요.</li><li>예상 용량을 확인한 뒤 사진을 압축하면 작은 사본이 생겨요.</li><li>작업이 끝나면 원본을 휴지통에 보낼지 물어봐요. 원본도 필요하다면 그대로 두세요.</li></ol>
+            </div>
+            <a href="assets/compress.webp"><img loading="lazy" src="assets/compress.webp" width="1080" height="2340" alt="사진 용량 줄이기 앱 화면 확대"></a>
+          </div>
+        </details>
+        <details id="trash"><summary>휴지통에서 복원하기</summary><p>갤러리 메뉴에서 휴지통을 열고 되살릴 항목을 골라 복원하세요. 영구 삭제한 항목은 복원할 수 없어요.</p></details>
+      </div>
+      <p>사진을 길게 누르면 여러 장을 고를 수 있어요. 더 자세한 설명은 앱 설정의 <b>?</b> 버튼에서 확인하세요.</p>
+    </section>
+    <div class="wrap end">
+      <section id="updates">
+        <h2>업데이트</h2>
+        <h3>Google Play 출시 준비 중</h3>
+        <p>정식 출시하면 여기에 설치 링크를 올릴게요.</p>
+        <small>Android 10 이상</small>
+      </section>
+      <section id="support">
+        <h2>문의</h2>
+        <p>어느 화면에서 문제가 생겼나요? 휴대폰 모델과 Android 버전, Jallery 버전을 함께 알려 주시면 확인에 도움이 돼요.</p>
+        <a href="mailto:tlcjf1201@gmail.com?subject=Jallery%20%EB%AC%B8%EC%9D%98">이메일로 문의하기 ↗</a>
+      </section>
+    </div>
   </main>
-
-  <footer class="site-footer wrap">
-    <p>© Jallery</p>
-    <a href="https://sites.google.com/view/jallery-privacy">개인정보처리방침</a>
-  </footer>
+  <footer class="wrap"><span>© Jallery</span><a href="https://sites.google.com/view/jallery-privacy">개인정보처리방침 ↗</a><a href="#about">맨 위로 ↑</a></footer>
 </body>
 </html>

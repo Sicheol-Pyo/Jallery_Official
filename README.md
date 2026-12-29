@@ -1,5 +1,12 @@
 # Jallery 공식 홈페이지
 
-Android 갤러리 앱 Jallery의 소개, 사용법, 업데이트와 문의를 제공합니다. 화면과 안내 문구는 `index.html`에 있습니다. `?mode=guide`, `?mode=updates`, `?mode=support`를 붙이면 해당 안내로 바로 이동합니다.
+GitHub Pages는 `site` 브랜치 루트에서 게시합니다. 로컬에서 `index.html`을 열면 별도 빌드 없이 확인할 수 있습니다.
 
-GitHub Pages는 `site` 브랜치의 루트에서 정적 파일을 게시합니다. Google Play의 공개 설치 페이지가 열리면 업데이트 화면에 확인한 설치 링크와 첫 출시 소식을 추가합니다.
+- 홈의 사진 이야기는 `#organize`, `#lock`, `#search`, `#similar`, `#compress`로 연결됩니다.
+- 날짜별 정리와 유사 사진은 `organize.html`, `similar.html`로 따로 공유할 수 있습니다. 도움말 변경 시 홈과 함께 갱신합니다.
+- 이전 주소의 `?mode=guide`, `?mode=updates`, `?mode=support`도 유지합니다.
+- Google Play 공개 설치 링크를 확인한 뒤 업데이트 영역과 첫 화면을 갱신합니다.
+
+## 이미지 출처
+
+Jallery 홍보물 1편(도쿄 여행), 16편(하루와 해외 친구들 시선 수정본), 10편(모아의 사진 잠금), 4편(가을이의 학교 사진), 2편(어린이집), 8편(아빠와 딸)의 장면 일부를 WebP로 사용했습니다. 공유 이미지 share.png는 첫 화면을 1200×630으로 구성한 캡처입니다. 사용법 화면은 앱 도움말의 예시이며 압축 용량은 해당 샘플의 결과입니다.

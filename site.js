@@ -1,48 +1,29 @@
-const views = new Map(
-  Array.from(document.querySelectorAll("[data-view]"), (section) => [section.dataset.view, section]),
-);
-const navigationLinks = document.querySelectorAll(".site-nav [data-route]");
-const homeTitle = document.title;
+const navigation = document.querySelectorAll("nav a");
+const guides = document.querySelectorAll("details");
 
-function showView({ focusHeading = false } = {}) {
-  const requestedView = new URLSearchParams(window.location.search).get("mode");
-  const activeView = views.has(requestedView) ? requestedView : "about";
-
-  for (const [view, section] of views) {
-    section.hidden = view !== activeView;
+function followLink() {
+  const id = location.hash.slice(1) || new URLSearchParams(location.search).get("mode") || "about";
+  const target = document.getElementById(id);
+  if (!target) return;
+  for (const link of navigation) {
+    if (link.hash === "#" + target.closest("section")?.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   }
 
-  for (const link of navigationLinks) {
-    if (link.dataset.route === activeView) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
+  if (target.matches("details")) {
+    for (const guide of guides) guide.open = guide === target;
+    target.querySelector("summary").focus({ preventScroll: true });
   }
-
-  const heading = views.get(activeView).querySelector("h1");
-  document.title = activeView === "about" ? homeTitle : `Jallery · ${heading.textContent}`;
-  if (focusHeading) {
-    heading.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-  }
+  if (location.hash || id !== "about") target.scrollIntoView();
 }
 
-document.addEventListener("click", (event) => {
-  const link = event.target.closest("a[data-route]");
-  if (!link || event.defaultPrevented || event.button !== 0 ||
-      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-    return;
-  }
+for (const guide of guides) {
+  guide.addEventListener("toggle", () => {
+    if (!guide.open && location.hash === "#" + guide.id) {
+      history.replaceState(null, "", "#guide");
+    }
+  });
+}
 
-  event.preventDefault();
-  const destination = new URL(link.href);
-  destination.hash = "";
-  if (destination.href !== window.location.href) {
-    window.history.pushState(null, "", destination);
-  }
-  showView({ focusHeading: true });
-});
-
-window.addEventListener("popstate", () => showView());
-showView();
+window.addEventListener("hashchange", followLink);
+followLink();
