@@ -5,29 +5,17 @@ function sceneLayer(parent, className) {
   return element;
 }
 
-function animateScene(name, picture, portrait, expressions, duration) {
+function animateScene(name, picture, portrait) {
   const stage = sceneLayer(picture, "scene");
   stage.setAttribute("aria-hidden", "true");
-  const timing = {duration, iterations: Infinity};
-  if (expressions) {
-    const layer = sceneLayer(stage, "expressions");
-    for (const [person, x, y, intervals] of expressions) {
-      const face = new Image();
-      face.alt = "";
-      face.style.left = x / 585 * 100 + "%";
-      face.style.top = y / 437 * 100 + "%";
-      face.onload = () => { face.style.width = face.naturalWidth / 585 * 100 + "%"; };
-      face.src = "assets/expressions/" + person + ".webp";
-      layer.append(face);
-      const frames = [];
-      for (const [start, end] of intervals) {
-        if (start > 0) frames.push({offset: (start - 45) / duration, opacity: 0});
-        frames.push({offset: start / duration, opacity: 1}, {offset: end / duration, opacity: 1});
-        if (end < duration) frames.push({offset: (end + 45) / duration, opacity: 0});
-      }
-      face.animate(frames, timing);
-    }
-  }
+  const clip = document.createElement("video");
+  clip.className = "performance";
+  clip.defaultMuted = clip.muted = clip.loop = clip.playsInline = true;
+  clip.preload = "none";
+  clip.src = "assets/films/" + name + ".mp4";
+  clip.addEventListener("playing", () => clip.classList.add("ready"));
+  clip.addEventListener("error", () => clip.classList.remove("ready"));
+  stage.append(clip);
 
   if (name === "gaeul" || name === "family") {
     for (const [i, x] of [87, 8, 70, 97, 15, 79].entries()) {
@@ -76,6 +64,12 @@ function animateScene(name, picture, portrait, expressions, duration) {
   }
   return {
     setPlaying(active) {
+      if (!active) clip.pause();
+      else if (clip.paused) {
+        clip.play().catch(error => {
+          if (error.name !== "AbortError") clip.classList.remove("ready");
+        });
+      }
       for (const animation of stage.getAnimations({subtree: true})) {
         if (active) animation.play();
         else animation.pause();
@@ -85,6 +79,9 @@ function animateScene(name, picture, portrait, expressions, duration) {
     },
     remove() {
       stop();
+      clip.pause();
+      clip.removeAttribute("src");
+      clip.load();
       surfaces.forEach(surface => surface?.canvas.remove());
       stage.remove();
     }

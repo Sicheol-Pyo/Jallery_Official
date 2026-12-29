@@ -14,8 +14,7 @@ function requestedSection() {
 function markLocation() {
   const middle = (innerHeight + header.offsetHeight) / 2;
   const current = sections.filter(item => item.getBoundingClientRect().top <= middle).pop() || sections[0];
-  const contact = current.id === "contact";
-  const active = contact ? (requestedSection() === "support" ? "support" : "updates") : current.id;
+  const active = current.id;
   if (root.dataset.section === active) return;
   root.dataset.section = active;
   for (const link of navigation) {
@@ -37,7 +36,6 @@ function followLink() {
     target.focus({ preventScroll: true });
   }
   const destination = guide || target.closest("#contact") || target;
-  if (target.closest("#contact")) root.dataset.section = "";
   moveToSection(destination);
   markLocation();
 }
@@ -89,29 +87,12 @@ let paused = motion.matches;
 let onScreen = false;
 let timer;
 
-const expressions = {
-  haru: [
-    ["friend-left", 79, 100, [[950, 1150], [4450, 4930]]],
-    ["haru", 223, 120, [[1810, 2010], [4580, 5140]]],
-    ["friend-right", 389, 137, [[2820, 3040], [4770, 5350]]]
-  ],
-  gaeul: [["gaeul", 145, 95, [[1330, 1520], [4110, 4780]]]],
-  family: [
-    ["mother", 171, 126, [[2140, 2330], [4950, 5600]]],
-    ["son", 300, 158, [[720, 3190], [3930, 4750]]]
-  ],
-  dad: [
-    ["dad", 178, 105, [[1340, 1530], [3990, 4700]]],
-    ["daughter", 324, 159, [[620, 2370], [3100, 3720], [5030, 6330]]]
-  ],
-  moa: [["moa", 319, 83, [[0, 1660], [2180, 4760], [5400, 7000]]]]
-};
 const slideDuration = 7000;
 const picture = portrait.parentElement;
 let scene;
 function mountScene(name) {
   scene?.remove();
-  scene = motion.matches ? null : animateScene(name, picture, portrait, expressions[name], slideDuration);
+  scene = motion.matches && paused ? null : animateScene(name, picture, portrait);
 }
 
 mountScene(hero.dataset.slide);
@@ -162,7 +143,11 @@ slides.forEach((slide, n) => {
 controls.hidden = false;
 back.onclick = () => displaySlide(current - 1);
 forward.onclick = () => displaySlide(current + 1);
-auto.onclick = () => { paused = !paused; scheduleSlide(); };
+auto.onclick = () => {
+  paused = !paused;
+  if (!paused && !scene) scene = animateScene(hero.dataset.slide, picture, portrait);
+  scheduleSlide();
+};
 cta.addEventListener("pointerenter", () => clearTimeout(timer));
 cta.addEventListener("pointerleave", () => scheduleSlide());
 motion.addEventListener("change", () => {
@@ -245,7 +230,7 @@ for (const card of document.querySelectorAll("#stories .card")) {
   function syncStory() {
     const active = !motion.matches && !document.hidden && (hovered || card.matches(":focus-visible"));
     if (active && !animation) {
-      animation = animateScene(name, artwork, image, expressions[name], slideDuration);
+      animation = animateScene(name, artwork, image);
       animation.setPlaying(true);
     } else if (!active && animation) {
       animation.remove();

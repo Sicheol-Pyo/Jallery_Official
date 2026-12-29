@@ -1,12 +1,14 @@
 const gallery = [1, 5, 4, 10, 17, 3, 9, 7, 8, 11, 14, 16];
-const photo = (number, cls = "") =>
-  `<img class="${cls}" src="assets/samples/scene_${number}.webp" alt="">`;
+const photo = (number, cls = "") => {
+  const source = {4: "moa", 5: "gaeul"}[number] || "samples/scene_" + number;
+  return `<img class="${cls}" src="assets/${source}.webp" alt="">`;
+};
 const scenes = {
   organize: [
     "폴더를 선택하고 ‘일별’을 고른 뒤 ‘다음’을 눌러요.",
     "날짜별 폴더와 사진 수를 확인하고 ‘정리하기’를 눌러요.",
-    "이동할 사진 수를 확인하고 시스템의 파일 수정 요청을 허용해요.",
-    "사진이 날짜별 폴더로 옮겨졌어요. 위치 정보가 있으면 도시 이름도 붙일 수 있어요.",
+    "이동할 사진 수를 확인하고 기기에서 파일 수정 요청이 뜨면 허용해요.",
+    "정리한 사진 수를 확인하고 ‘완료’를 눌러요.",
   ],
   lock: [
     "휴대폰에 화면 잠금을 설정한 뒤 잠글 사진을 열어요.",
@@ -22,7 +24,7 @@ const scenes = {
   ],
   similar: [
     "‘유사한 사진 찾기’를 열면 구도가 비슷한 사진이 모여요.",
-    "사진을 길게 눌러 확대하고, 표정과 구도를 비교해 보세요.",
+    "사진을 길게 누르고 ‘사진 크게 보기’로 표정과 구도를 비교해요.",
     "휴지통에 보낼 사진만 고르고 ‘휴지통 보내기’를 눌러요.",
     "선택한 사진 수를 확인한 뒤 휴지통으로 이동을 허용해요.",
   ],
@@ -31,12 +33,6 @@ const scenes = {
     "화질을 고르고 ‘압축 후 용량 확인하기’를 눌러요.",
     "예상 용량을 확인하고 ‘사진 압축하기’를 눌러요.",
     "사본을 만들었어요. 원본도 남기려면 ‘나중에’를 눌러요.",
-  ],
-  trash: [
-    "갤러리 메뉴에서 휴지통을 열어요.",
-    "되살릴 사진을 열어 확인해요.",
-    "화면 아래 ‘복원’을 누르고 복원 요청을 확인해요.",
-    "원래 위치에서 사진을 확인해요. 영구 삭제한 사진은 복원할 수 없어요.",
   ]
 };
 
@@ -45,8 +41,7 @@ const noteSteps = {
   lock: [0, 1, 1, 2],
   search: [0, 0, 1, 2],
   similar: [0, 1, 1, 1],
-  compress: [0, 0, 1, 2],
-  trash: [0, 0, 1, 2]
+  compress: [0, 0, 1, 2]
 };
 
 function createPlayer(container, initial) {
@@ -163,7 +158,7 @@ function createPlayer(container, initial) {
   }, { threshold: .5 }).observe(container);
   document.addEventListener("visibilitychange", schedule);
   motion.addEventListener("change", () => {
-    paused = true;
+    paused = motion.matches;
     show(index);
   });
   return load;
@@ -182,7 +177,7 @@ if (instructions) {
   choices.className = "choices";
   const shortTitles = {
     organize: "정리", lock: "잠금", search: "검색",
-    similar: "유사", compress: "압축", trash: "복원"
+    similar: "유사", compress: "압축"
   };
   const menu = document.querySelector(".guide-menu");
   const more = document.createElement("div");

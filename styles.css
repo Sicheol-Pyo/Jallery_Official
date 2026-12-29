@@ -1,3 +1,21 @@
+@font-face {
+  font-family: "Jua";
+  src: url("assets/fonts/Jua-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/Pretendard-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/Pretendard-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --bg: #efe4d1;
@@ -27,7 +45,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 1rem/1.65 system-ui, "Malgun Gothic", sans-serif;
+  font: 1rem/1.65 "Pretendard", system-ui, "Malgun Gothic", sans-serif;
   letter-spacing: -.035em;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -287,24 +305,13 @@ footer span { margin-right: auto; }
 .pages button { width: 24px; display: grid; place-items: center; }
 .pages button::before { content: ""; width: 8px; height: 8px; background: var(--accent); opacity: .32; border-radius: 9px; }
 .pages [aria-current="true"]::before { width: 22px; opacity: 1; }
-.hero:not([data-slide="tram"]) :is(.folder,.second,.blink) { display: none; }
+.hero:not([data-slide="tram"]) :is(.folder,.second) { display: none; }
 .hero:not([data-slide="tram"]) .print { width: 91%; top: 5%; left: 5%; transform: rotate(-3deg); }
 .hero:not([data-slide="tram"]) .picture > img:first-child { aspect-ratio: 585 / 437; }
 .hero:not([data-slide="tram"]) .album { background: var(--tint); }
 .picture { position: relative; }
-.picture .blink {
-  position: absolute;
-  top: 20.139%;
-  left: 23.148%;
-  width: 18.982%;
-  aspect-ratio: 2.05;
-  opacity: 0;
-  mask-image: radial-gradient(ellipse closest-side,black 85%,transparent);
-}
 @media (prefers-reduced-motion: no-preference) {
-  .live[data-slide="tram"] .picture > .blink { animation: blink 3.6s steps(1) infinite; }
   .pages button::before { transition: width .25s,opacity .25s; }
-  @keyframes blink { 0%, 48%, 54%, 100% {opacity:0} 49%, 53% {opacity:1} }
 }
 @media (min-width: 741px) {
   .hero { padding-block: 24px; grid-template-columns: 49% 51%; }
@@ -318,24 +325,15 @@ footer span { margin-right: auto; }
   .stage { width: 100%; max-width: 440px; margin: auto; }
 }
 
-.expressions {
+.performance {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-.expressions img {
-  position: absolute;
-  width: 0;
-  height: auto;
-  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   opacity: 0;
-  mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent),
-              linear-gradient(transparent, black 10%, black 90%, transparent);
-  mask-composite: intersect;
 }
-@media (prefers-reduced-motion: reduce) {
-  .expressions { display: none; }
-}
+.performance.ready { opacity: 1; }
 .picture, .seascape { position: relative; overflow: hidden; border-radius: 3%; }
 .seascape img { aspect-ratio: 585 / 437; }
 .scene, .water {
@@ -355,9 +353,6 @@ footer span { margin-right: auto; }
 }
 [data-slide="family"] .petal { background: linear-gradient(145deg,#fffef8,#ffdf91); }
 .lamp { translate: -50% -50%; width: 24%; aspect-ratio: 1; background: radial-gradient(closest-side,#fffbd6,#ffcf7288 39%,transparent); }
-@media (prefers-reduced-motion: reduce) {
-  .scene { display: none; }
-}
 
 .scene :is(.lamp,.petal) { opacity: 0; }
 
@@ -372,4 +367,15 @@ footer span { margin-right: auto; }
 
 @media (max-width: 740px) {
   .card:first-child .story-art { top: -3%; }
+}
+
+:is(h1, h2, h3, nav a, .rail a, .primary, figcaption, .card strong, .card small,
+    .choices a, .devices button, .player .caption, summary) {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -.012em;
+}
+@media (min-width: 741px) {
+  nav { font-size: 1.16rem; }
 }
