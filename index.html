@@ -5,26 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#efe4d1">
   <title>Jallery · 사진 정리와 검색을 위한 안드로이드 갤러리</title>
-  <meta name="description" content="여행 사진을 날짜별로 나누고, 비슷한 사진을 비교하고, 기억나는 달로 사진을 찾아보세요. Jallery 사용법과 출시 소식입니다.">
+  <meta name="description" content="여행 사진을 날짜별로 나누고, 비슷한 사진을 비교하고, 촬영한 달로 사진을 검색합니다. Jallery 사용법과 출시 소식입니다.">
   <meta property="og:title" content="Jallery · 여행 사진을 날짜별로 정리하는 법">
-  <meta property="og:description" content="사진을 옮기기 전에 새 폴더에 어떤 사진이 담길지 확인해 보세요.">
+  <meta property="og:description" content="사진을 옮기기 전에 새 폴더에 어떤 사진이 담길지 확인할 수 있습니다.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
   <link rel="icon" href="assets/app-icon.png">
   <script src="theme.js?v=sand"></script>
-  <link rel="stylesheet" href="styles.css?v=light5">
-  <link rel="stylesheet" href="tour.css?v=align5">
-  <script src="device-demo.js?v=stories3" defer></script>
-  <script src="tour.js?v=stories4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=story6">
+  <link rel="stylesheet" href="tour.css?v=story6">
+  <script src="device-demo.js?v=story6" defer></script>
+  <script src="tour.js?v=story6" defer></script>
   <script src="water.js?v=film4" defer></script>
-  <script src="scene.js?v=film4" defer></script>
-  <script src="site.js?v=stories4" defer></script>
-  <script src="inquiry.js?v=1" defer></script>
+  <script src="scene.js?v=story6" defer></script>
+  <script src="site.js?v=story6" defer></script>
+  <script src="inquiry.js?v=2" defer></script>
+  <script src="back-to-top.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="wrap">
-    <a href="#about"><img class="logo" src="assets/app-icon.png" alt="Jallery 홈"></a>
+    <a href="#about" class="brand" aria-label="Jallery 홈"><img class="logo" src="assets/app-icon.png" alt="">Jallery</a>
     <nav aria-label="주 메뉴">
       <a href="#about">소개</a><a href="#stories">사진 이야기</a><a href="#guide">미리보기</a><a href="#contact">업데이트·문의</a>
     </nav>
@@ -33,6 +34,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
     </button>
   </header>
+  <a class="to-top" href="#about" aria-label="맨 위로" title="맨 위로" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M6 14l6-6 6 6M12 8v12"/></svg>
+  </a>
   <aside class="rail" aria-label="페이지 위치">
     <a href="#about" aria-label="소개"><span>소개</span></a>
     <a href="#stories" aria-label="사진 이야기"><span>사진 이야기</span></a>
@@ -43,8 +47,8 @@
     <section class="hero wrap" id="about" data-slide="tram" aria-label="Jallery 사진 이야기" aria-roledescription="슬라이드 쇼">
       <div class="copy">
         <img class="hero-logo" src="assets/logo.png" width="703" height="218" alt="Jallery">
-        <h1>여행 사진을<br><em>날짜별로</em> 정리해요</h1>
-        <p>전차를 탄 날과 등대를 보러 간 날,<br>날짜별 폴더를 미리 보고 사진을 옮겨요.</p>
+        <h1>여행 사진을<br><em>날짜별로</em> 정리합니다</h1>
+        <p>전차를 탄 날과 등대를 보러 간 날,<br>날짜별 폴더를 확인하고 사진을 옮깁니다.</p>
         <a class="primary" href="#organize">정리하는 법 보기 <span>→</span></a>
       </div>
       <div class="stage">
@@ -70,27 +74,27 @@
         <a class="card" href="#organize">
           <img src="assets/haru.webp?v=4" alt="바닷가에서 여행 사진을 찍은 하루와 친구들">
           <small>날짜별 정리 <span>↗</span></small>
-          <strong>“뒤섞인 여행 사진, 날짜별로 나눠 볼까?”</strong>
+          <strong>“이 여행 사진들,<br>날짜별로 나눌까?”</strong>
         </a>
         <a class="card" href="#lock">
           <img src="assets/moa.webp?v=4" alt="생일 선물을 든 모아">
           <small>사진 잠금 <span>↗</span></small>
-          <strong>“생일 전까진 선물 사진을 잠가 둘래.”</strong>
+          <strong>“생일 전까진<br>선물 사진 잠가 둘래.”</strong>
         </a>
         <a class="card" href="#search">
           <img src="assets/gaeul.webp" alt="놀이공원으로 봄 소풍을 간 가을이 호숫가에서 웃는 모습">
           <small>사진 검색 <span>↗</span></small>
-          <strong>“우리 소풍 간 게 5월 며칠이었지?”</strong>
+          <strong>“우리 소풍 간 날,<br>5월 며칠이었지?”</strong>
         </a>
         <a class="card" href="#similar">
           <img src="assets/family.webp?v=4" alt="엄마와 아들">
           <small>유사한 사진 찾기 <span>↗</span></small>
-          <strong>“연달아 찍은 세 장, 어떤 표정이 좋을까?”</strong>
+          <strong>“세 장 다 웃었네!<br>어떤 게 제일 좋아?”</strong>
         </a>
         <a class="card" href="#compress">
           <img src="assets/dad.webp" alt="아빠와 딸">
           <small>사진 용량 줄이기 <span>↗</span></small>
-          <strong>“우리 사진, 용량을 줄인 사본도 만들까?”</strong>
+          <strong>“원본은 남겨 두고<br>용량을 줄여 볼까?”</strong>
         </a>
       </div>
     </section>
@@ -103,7 +107,7 @@
           <summary>날짜별 정리</summary>
           <div class="lesson">
             <div><h3>여행 사진을 날짜별로 나누려면</h3>
-              <ol><li>콘텐츠 자동 정리에서 ‘정리할 콘텐츠 확인하기’를 눌러요. 여행 사진이 있는 폴더를 고르고 ‘일별’을 선택한 뒤 ‘다음’을 눌러요.</li><li>미리보기에서 폴더를 눌러 어떤 사진이 들어갈지 확인해요. 위치 정보 사용을 켜면 위치가 기록된 사진은 폴더 이름에 도시도 붙어요.</li><li>‘정리하기’를 누르고 안내 창에서 확인하면 사진이 이동해요. 기기에서 추가로 승인을 요청할 수 있어요.</li></ol>
+              <ol><li>콘텐츠 자동 정리에서 ‘정리할 콘텐츠 확인하기’를 누릅니다. 여행 사진이 있는 폴더를 고르고 ‘일별’을 선택한 뒤 ‘다음’을 누릅니다.</li><li>미리보기에서 폴더를 누르면 이동할 사진을 확인할 수 있습니다. 위치 정보 사용을 켜면 위치가 기록된 사진의 폴더 이름에 도시가 표시됩니다.</li><li>‘정리하기’를 누르고 안내 창에서 확인하면 사진이 이동합니다. 기기에서 추가 승인을 요청할 수 있습니다.</li></ol>
             </div>
           </div>
           <a class="permalink" href="organize.html">날짜별 정리 안내만 보기 →</a>
@@ -112,7 +116,7 @@
           <summary>사진 잠금</summary>
           <div class="lesson">
             <div><h3>사진 한 장만 잠그려면</h3>
-              <ol><li>먼저 휴대폰에 화면 잠금을 설정해 주세요.</li><li>사진을 열고 아래 자물쇠를 눌러요. 사진 대신 보여 줄 글자를 적을 수 있어요.</li><li>다시 열 때는 휴대폰 화면 잠금으로 본인 확인을 해요. 다른 갤러리 앱에서는 원본이 보일 수 있어요.</li></ol>
+              <ol><li>휴대폰에 화면 잠금을 설정합니다.</li><li>사진을 열고 하단의 자물쇠를 누릅니다. 사진 대신 표시할 글자를 입력할 수 있습니다.</li><li>다시 열 때는 휴대폰의 화면 잠금 방식으로 본인을 확인합니다. 다른 갤러리 앱에서는 원본이 보일 수 있습니다.</li></ol>
             </div>
           </div>
         </details>
@@ -120,7 +124,7 @@
           <summary>사진 검색</summary>
           <div class="lesson">
             <div><h3>소풍 사진, 몇 월에 찍었는지만 기억난다면</h3>
-              <ol><li>갤러리에서 돋보기를 누르고 ‘5월’을 입력해 보세요.</li><li>다른 해에 찍은 사진도 보이면 ‘2026년 5월’처럼 연도를 함께 적어 보세요.</li><li>사진에 위치 정보가 있다면 장소로도 찾을 수 있어요. 파일 이름으로 검색해도 돼요.</li></ol>
+              <ol><li>갤러리에서 돋보기를 누르고 ‘5월’을 입력합니다.</li><li>다른 해에 찍은 사진도 보이면 ‘2026년 5월’처럼 연도를 함께 입력합니다.</li><li>파일 이름으로도 검색할 수 있습니다. 위치가 기록된 사진은 장소로도 찾을 수 있습니다.</li></ol>
             </div>
           </div>
           <a class="permalink" href="search.html">소풍 사진 찾는 법 자세히 보기 →</a>
@@ -129,7 +133,7 @@
           <summary>유사한 사진 찾기</summary>
           <div class="lesson">
             <div><h3>비슷한 사진을 비교하려면</h3>
-              <ol><li>유사한 사진 찾기를 열면 비슷한 구도의 사진이 한데 모여요.</li><li>사진을 비교한 뒤 휴지통에 보낼 사진만 골라요. 모두 마음에 들면 그대로 두세요.</li><li>내용이 똑같은 파일만 찾고 싶을 때는 중복 찾기를 이용하세요.</li></ol>
+              <ol><li>유사한 사진 찾기를 열면 비슷한 구도의 사진이 한데 모입니다.</li><li>사진을 비교한 뒤 휴지통에 보낼 사진만 고릅니다. 모두 남기려면 선택하지 않습니다.</li><li>내용이 같은 파일만 찾을 때는 중복 찾기를 이용합니다.</li></ol>
             </div>
           </div>
           <a class="permalink" href="similar.html">유사 사진 안내만 보기 →</a>
@@ -138,12 +142,12 @@
           <summary>사진 용량 줄이기</summary>
           <div class="lesson">
             <div><h3>사진 파일이 너무 클 때</h3>
-              <ol><li>사진 용량 줄이기에서 사진과 화질을 골라요.</li><li>예상 용량을 확인한 뒤 사진을 압축하면 작은 사본이 생겨요.</li><li>작업이 끝나면 원본을 휴지통에 보낼지 물어봐요. 원본도 필요하다면 그대로 두세요.</li></ol>
+              <ol><li>사진 용량 줄이기에서 사진과 화질을 선택합니다.</li><li>예상 용량을 확인하고 사진을 압축하면 용량이 작은 사본이 만들어집니다.</li><li>작업이 끝나면 원본을 휴지통에 보낼지 묻습니다. 원본을 남기려면 ‘나중에’를 누릅니다.</li></ol>
             </div>
           </div>
         </details>
       </div>
-      <p class="permission">처음에는 사진과 동영상 접근을 허용해 주세요. 허용한 항목만 보여요.</p>
+      <p class="permission">접근을 허용한 사진과 동영상만 표시됩니다.</p>
     </section>
   </main>
   <div class="wrap" id="contact">
@@ -158,7 +162,6 @@
         <a id="support" href="mailto:tlcjf1201@gmail.com?subject=%5BJallery%5D%20%EB%AC%B8%EC%9D%98" data-inquiry>문의하기</a>
         <a href="https://www.instagram.com/jallery_official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
         <a href="https://sites.google.com/view/jallery-privacy">개인정보처리방침 ↗</a>
-        <a href="#about" class="to-top">맨 위로 ↑</a>
       </div>
       <p>© 2026 Jallery. All rights reserved.</p>
     </footer>

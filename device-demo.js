@@ -1,8 +1,13 @@
-function devicePreview(topic, step) {
+function devicePreview(topic, step, device) {
   const icon = (key, aim = false) =>
     `<span class="symbol${aim ? " aim" : ""}"><img alt="" src="assets/ui/${key}.png"></span>`;
-  const header = (title, menu = false, find = false) =>
-    `<div class="bar">${icon(menu ? "menu" : "arrow_back")}<b>${title}</b>${menu ? icon("search", find) : ""}${menu || topic === "search" || topic === "lock" ? icon(topic === "search" && step && step < 3 ? "close" : "more_vert") : ""}</div>`;
+  const header = title => `<div class="bar">${icon("arrow_back")}<b>${title}</b>${topic === "search" ? icon("close") : ""}</div>`;
+  const galleryBar = () => `<div class="bar gallery-bar">${device === "tablet" ? "" : icon("menu")}<b>모든 콘텐츠</b>${icon("search_empty", topic === "search")}${icon("viewer_more")}</div>`;
+  const destinations = [
+    ["menu_all_content", "모든 콘텐츠"], ["menu_photo", "사진"], ["video", "비디오"],
+    ["menu_folder", "폴더"], ["favorite_selected", "즐겨찾기"], ["organize", "정리"],
+    ["menu_trash", "휴지통"], ["menu_settings", "설정"]
+  ];
   const row = (text, on = false) => `<div class="entry${on ? " selected" : ""}">${text}<b>${on ? "☑" : "☐"}</b></div>`;
   const button = (text, aim = true) => `<b class="pill${aim ? " aim" : ""}">${text}</b>`;
   const modal = (title, body, yes) =>
@@ -11,11 +16,19 @@ function devicePreview(topic, step) {
     `<div class="tile${aim ? " aim" : ""}">${id === "cover" ? icon("lock") + "<b>생일 선물</b>" : photo(id)}</div>`;
   const tiles = (ids, target) => `<div class="tiles">${ids.map(id => tile(id, id === target)).join("")}</div>`;
   const viewer = (id, tool) => {
-    const actions = ["viewer_edit", "favorite_unselected", "lock", "viewer_share", "viewer_trash"];
-    return `<div class="viewer">${photo(id, "original")}${header([5, 4, 14].includes(id) ? "2026. 5. 5." : "2026. 5. 4.")}<div class="tools">${actions.map(key => icon(key, key === tool)).join("")}</div></div>`;
+    const actions = ["viewer_edit_light", "favorite_unselected", "lock_open", "viewer_share", "viewer_trash"];
+    const count = topic === "search" ? 6 : gallery.length;
+    const bar = `<div class="bar">${icon("arrow_back")}<b>${gallery.indexOf(id) + 1} / ${count}<span>2026. 5. 5.</span></b>
+      ${icon("screen_cast")}${device === "phone" ? icon("screen_rotate") : ""}${icon("viewer_more")}</div>`;
+    return `<div class="viewer">${photo(id, "original")}${bar}<div class="tools">${actions.map(key => icon(key, key === tool)).join("")}</div></div>`;
   };
-  const galleryView = (items, target) => header("모든 콘텐츠", true, topic === "search") +
-    `<div class="day">5월 5일</div>${tiles(items.slice(0, items.indexOf(3) + 1), target)}<div class="day">2025년 5월 4일</div>${tiles(items.slice(items.indexOf(3) + 1), target)}`;
+  const galleryView = (items, target) => {
+    const split = items.indexOf(3) + 1;
+    const navigation = device === "tablet" ? destinations.map(([key, label]) => `<div>${icon(key)}${label}</div>`).join("") : "";
+    return `<div class="gallery-layout">${navigation ? `<div class="gallery-rail">${navigation}</div>` : ""}<div>${galleryBar()}
+      <div class="day">5월 5일</div>${tiles(items.slice(0, split), target)}
+      <div class="day">2025년 5월 4일</div>${tiles(items.slice(split), target)}</div></div>`;
+  };
   const organize = () => {
     const title = header("콘텐츠 자동 정리");
     if (step === 0) return title + `<div class="narrow">
@@ -60,13 +73,13 @@ function devicePreview(topic, step) {
     if (!step) return galleryView(gallery);
     if (step === 3) return viewer(5);
     return header(step === 1 ? "5월" : "2026년 5월") +
-      `<div class="filters"><b>✓ 전체</b><b>사진</b><b>비디오</b><b>날짜</b><b>위치</b></div>` +
+      `<div class="filters"><b>✓ 전체</b><b>사진</b><b>비디오</b><b>${icon("search_date")}날짜</b><b>${icon("search_location")}위치</b></div>` +
       tiles(step === 1 ? gallery : gallery.slice(0, 6), step === 2 ? 5 : null);
   };
   const lock = () => {
     if (!step) return galleryView(gallery, 4);
     if (step === 3) return galleryView(gallery.map(id => id === 4 ? "cover" : id));
-    return viewer(4, step === 1 ? "lock" : null) +
+    return viewer(4, step === 1 ? "lock_open" : null) +
       (step === 2 ? modal("잠금 썸네일에 표시할 글자", "생일 선물", "잠금") : "");
   };
   return '<div class="frame demo">' + ({organize, compress, similar, search, lock})[topic]() + '</div>';

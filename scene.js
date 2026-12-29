@@ -5,7 +5,51 @@ function sceneLayer(parent, className) {
   return element;
 }
 
+function scatterConfetti(stage) {
+  const colors = ["#f64f43", "#ffbc19", "#0eaf98", "#ff7596", "#528ad9", "#fff3a6"];
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 14; i++) {
+      const piece = sceneLayer(stage, "confetti");
+      const seed = i * 17 + side * 3 + 6;
+      const peak = 4 + (seed * 13 % 35);
+      const spread = 4 + (seed * 7 % 25);
+      const fall = 1.9 + (seed % 11) * .11;
+      const rise = .36 + (seed % 6) * .032;
+      const duration = rise + fall;
+      piece.style.backgroundColor = colors[seed % colors.length];
+      piece.style.width = (1.6 + seed % 4 * .48) + "%";
+      const path = [];
+      for (let j = 0; j <= 36; j++) {
+        const time = j * duration / 36;
+        const up = Math.min(1, time / rise);
+        const down = Math.max(0, (time - rise) / fall);
+        const drift = down * 3 + Math.sin(down * 12 + seed) * 3.5 * down;
+        const x = 50 + side * (47 - spread * up * (2 - up) - drift);
+        const y = peak + (79 - peak) * (1 - up) ** 2 + (105 - peak) * down ** 1.38;
+        const turn = side * (seed * 37 + 550 * time / duration);
+        path.push({
+          opacity: Math.min(1, (1 - down) * 6),
+          transform: "translate(" + x + "cqw," + y + "cqh) rotate(" + turn + "deg) rotateX(" + (turn * 1.9) + "deg)"
+        });
+      }
+      piece.animate(path, {duration: duration * 1000, delay: seed % 7 * 12});
+    }
+  }
+}
+
+function windowLight(stage) {
+  sceneLayer(stage, "sunbeam");
+  for (const [i, x] of [57, 85, 44, 69, 93, 51, 76].entries()) {
+    const dust = sceneLayer(stage, "sun-dust");
+    dust.style.left = x + "%";
+    dust.style.top = (11 + i * 13) + "%";
+    dust.style.animationDelay = -i * .83 + "s";
+  }
+}
+
 function addAtmosphere(name, stage, card) {
+  if (card && name === "moa") return scatterConfetti(stage);
+  if (card && name === "dad") return windowLight(stage);
   if (name === "gaeul" || name === "family") {
     const paths = card ? [91, 10, 69, 99, 23] : [87, 8, 70, 97, 15, 79];
     for (const [i, x] of paths.entries()) {

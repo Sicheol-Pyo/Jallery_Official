@@ -7,31 +7,31 @@
   const categories = [
     {
       title: "오류 신고",
-      question: "어디에서 문제가 생겼나요?",
+      question: "오류가 발생한 기능을 선택합니다",
       options: ["앱 실행·설치", ...features],
-      fields: ["어떤 문제가 생겼나요?", "문제가 생기기 전까지의 순서", "기대했던 동작", "기기 모델", "Android 버전", "Jallery 버전"]
+      fields: ["발생한 문제", "문제가 생기기 전까지의 순서", "기대했던 동작", "기기 모델", "Android 버전", "Jallery 버전"]
     },
     {
       title: "사용 방법",
-      question: "어떤 기능이 궁금하세요?",
+      question: "궁금한 기능을 선택합니다",
       options: features,
-      fields: ["하고 싶은 일", "어느 단계에서 막혔나요?", "기기 모델", "Jallery 버전"]
+      fields: ["하고 싶은 일", "진행이 어려웠던 단계", "기기 모델", "Jallery 버전"]
     },
     {
       title: "기능 제안",
-      question: "어떤 제안인가요?",
+      question: "제안 유형을 선택합니다",
       options: ["새 기능", "기존 기능 개선", "화면·디자인", "접근성"],
-      fields: ["제안 내용", "사용하면서 불편했던 점", "이렇게 바뀌면 좋겠어요"]
+      fields: ["제안 내용", "사용하면서 불편했던 점", "원하는 개선 방향"]
     },
     {
       title: "비공개 테스트",
-      question: "어떤 도움이 필요하세요?",
+      question: "도움이 필요한 항목을 선택합니다",
       options: ["참여 방법", "설치·업데이트", "테스트 의견", "참여 종료"],
       fields: ["문의 내용", "현재 진행 단계", "기기 모델", "Android 버전"]
     },
     {
       title: "기타 문의",
-      question: "어떤 내용인가요?",
+      question: "문의할 항목을 선택합니다",
       options: ["개인정보 관련 문의", "홈페이지", "제휴·협업", "그 밖의 문의"],
       fields: ["문의 내용", "확인하고 싶은 사항"]
     }
@@ -51,12 +51,12 @@
       <div class="destination">받는 사람 <b></b></div>
       <p class="subject"></p>
       <div class="questions"></div>
-      <p class="help">필요한 항목만 채워 주세요. 비밀번호와 인증번호는 적지 마세요.</p>
+      <p class="help">필요한 항목만 작성합니다. 비밀번호와 인증번호는 입력하지 않습니다.</p>
       <div class="mail-actions">
         <button type="button" class="copy-mail">양식 복사</button>
         <a class="compose">메일 앱 열기 ↗</a>
       </div>
-      <p class="help">메일 앱에서 내용을 확인한 뒤 보내세요. 앱이 열리지 않으면 양식을 복사해 위 주소로 보내 주세요.</p>
+      <p class="help">메일 앱에서 내용을 확인하고 직접 발송합니다. 앱이 열리지 않으면 양식을 복사해 위 주소로 보낼 수 있습니다.</p>
       <p class="feedback" role="status"></p>
       <textarea class="manual" aria-label="직접 복사할 메일 양식" readonly hidden></textarea>
     </div>`;
@@ -83,14 +83,14 @@
     manual.hidden = true;
     manual.value = "";
     feedback.textContent = compose.href.length > 1900
-      ? "긴 메일은 앱에서 잘릴 수 있어요. 양식 복사를 권장해요." : "";
+      ? "긴 메일은 앱에서 잘릴 수 있습니다. 양식 복사를 권장합니다." : "";
   }
 
   function show(page, detail) {
     step = page;
     back.hidden = page === 1;
     get(".step").textContent = "문의하기　" + page + " / 3";
-    heading.textContent = page === 1 ? "어떤 문의인가요?" : page === 2 ? category.question : "문의 내용을 작성해 주세요";
+    heading.textContent = page === 1 ? "문의 유형을 선택합니다" : page === 2 ? category.question : "문의 내용을 작성합니다";
     options.hidden = page === 3;
     draft.hidden = page !== 3;
     options.replaceChildren();
@@ -133,12 +133,12 @@
     const text = "받는 사람  " + address + "\n제목  " + subject + "\n\n" + mailBody;
     try {
       await navigator.clipboard.writeText(text);
-      feedback.textContent = "받는 사람과 제목, 내용을 복사했어요.";
+      feedback.textContent = "받는 사람과 제목, 내용을 복사했습니다.";
     } catch {
       manual.value = text;
       manual.hidden = false;
       manual.select();
-      feedback.textContent = "아래 선택된 내용을 직접 복사해 주세요.";
+      feedback.textContent = "아래에서 선택된 내용을 직접 복사할 수 있습니다.";
     }
   };
   back.onclick = () => show(step - 1);

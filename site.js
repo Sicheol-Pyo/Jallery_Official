@@ -5,6 +5,7 @@ const root = document.documentElement;
 
 new ResizeObserver(() => {
   root.style.setProperty("--bar", header.offsetHeight + "px");
+  root.classList.add("header-measured");
 }).observe(header);
 
 function requestedSection() {
@@ -75,11 +76,11 @@ const portrait = album.querySelector(".picture img");
 const label = album.querySelector("figcaption");
 const slides = [
   ["tram", "모아의 바다 여행", heading.innerHTML, description.innerHTML, "organize", "정리하는 법 보기"],
-  ["haru", "하루와 친구들", "뒤섞인 여행 사진을<br><em>하루씩</em> 나눠요", "첫날 바닷가 사진과 둘째 날 등대 사진을<br>촬영 날짜별 폴더로 정리해 보세요.", "organize", "날짜별 정리 보기"],
-  ["gaeul", "가을이의 봄 소풍", "소풍 간 날이<br><em>5월 며칠</em>이었지?", "날짜가 기억나지 않아도 괜찮아요.<br>5월에 찍은 사진부터 찾아보세요.", "search", "사진 검색 보기"],
-  ["family", "엄마와 아들의 피크닉", "닮은 듯 다른<br><em>아이의 웃음</em>", "연달아 찍은 사진을 모아 놓고<br>두 사람의 표정을 비교해 보세요.", "similar", "비슷한 사진 비교하기"],
-  ["dad", "아빠와 딸의 기념사진", "원본은 그대로,<br><em>사본은 가볍게</em>", "함께 웃는 순간을 담은 사진이 너무 크다면<br>화질을 고르고 작은 사본을 만들어 보세요.", "compress", "용량 줄이는 법 보기"],
-  ["moa", "모아의 깜짝 선물", "생일 전까진<br><em>우리만의 비밀</em>", "친구에게 사진을 보여 주기 전에<br>선물 사진부터 잠가 두세요.", "lock", "사진 잠금 보기"]
+  ["haru", "하루와 친구들", "뒤섞인 여행 사진을<br><em>하루씩</em> 나눕니다", "첫날 바닷가 사진과 둘째 날 등대 사진을<br>촬영 날짜별로 나눠 정리합니다.", "organize", "날짜별 정리 보기"],
+  ["gaeul", "가을이의 봄 소풍", "소풍 사진을<br><em>촬영한 달</em>로 찾습니다", "정확한 날짜를 모를 때는<br>‘5월’만 입력해 사진을 찾을 수 있습니다.", "search", "사진 검색 보기"],
+  ["family", "엄마와 아들의 피크닉", "닮은 듯 다른<br><em>아이의 웃음</em>", "연달아 찍은 사진을 모아 놓고<br>두 사람의 표정을 비교합니다.", "similar", "비슷한 사진 비교하기"],
+  ["dad", "아빠와 딸의 기념사진", "원본은 그대로,<br><em>사본은 가볍게</em>", "사진의 용량이 클 때는 화질을 선택해<br>용량이 작은 사본을 만듭니다.", "compress", "용량 줄이는 법 보기"],
+  ["moa", "모아의 깜짝 선물", "생일 전까진<br><em>우리만의 비밀</em>", "친구에게 사진을 보여 주기 전에<br>선물 사진을 잠가 둘 수 있습니다.", "lock", "사진 잠금 보기"]
 ];
 const originalAlt = portrait.alt;
 let current = 0;
@@ -172,7 +173,8 @@ function stopTravel() {
 function moveToSection(target, fromBelow = false) {
   stopTravel();
   if (motion.matches || innerHeight < 560) {
-    target.scrollIntoView({behavior: "instant"});
+    if (target === hero) window.scrollTo({top: 0, behavior: "instant"});
+    else target.scrollIntoView({behavior: "instant"});
     return;
   }
   const start = scrollY;
@@ -182,11 +184,12 @@ function moveToSection(target, fromBelow = false) {
     const rect = target.getBoundingClientRect();
     const top = header.offsetHeight;
     const adjustment = fromBelow && rect.height > innerHeight - top ? rect.bottom - innerHeight : rect.top - top;
-    const end = Math.max(0, Math.min(scrollY + adjustment, root.scrollHeight - innerHeight));
-    const t = Math.min(1, Math.max(0, now - startTime) / 680);
+    const end = target === hero && !fromBelow ? 0 :
+      Math.max(0, Math.min(scrollY + adjustment, root.scrollHeight - innerHeight));
+    const t = Math.abs(end - start) <= 1 ? 1 : Math.min(1, Math.max(0, now - startTime) / 680);
     const eased = t * t * t * (10 + t * (6 * t - 15));
     window.scrollTo({top: start + (end - start) * eased, behavior: "instant"});
-    if (t < 1 && Math.abs(end - start) > 1) travel = requestAnimationFrame(tick);
+    if (t < 1) travel = requestAnimationFrame(tick);
     else stopTravel();
   }
   travel = requestAnimationFrame(tick);
@@ -217,42 +220,51 @@ window.addEventListener("wheel", event => {
   moveToSection(target, direction < 0);
 }, {passive: false});
 
-for (const card of document.querySelectorAll("#stories .card")) {
+const stories = document.querySelector("#stories");
+let pointerCard, activeCard, effects;
+
+function syncStory() {
+  const card = document.hidden ? null : pointerCard || stories.querySelector(".card:focus-visible");
+  if (activeCard !== card || motion.matches) {
+    effects?.remove();
+    effects = null;
+  }
+  activeCard = card;
+  if (!card) {
+    delete stories.dataset.story;
+    return;
+  }
+  const artwork = card.querySelector(".story-art");
+  const name = artwork.dataset.story;
+  stories.dataset.story = name;
+  if (!motion.matches && !effects) {
+    effects = sceneLayer(artwork, "ambience");
+    effects.setAttribute("aria-hidden", "true");
+    addAtmosphere(name, effects, true);
+  }
+}
+
+for (const card of stories.querySelectorAll(".card")) {
   const image = card.querySelector("img");
-  const name = image.getAttribute("src").split("/").pop().split(".")[0];
   const frame = document.createElement("span");
   frame.className = "story-frame";
   const artwork = sceneLayer(frame, "story-art");
-  artwork.dataset.story = name;
+  artwork.dataset.story = image.getAttribute("src").split("/").pop().split(".")[0];
   image.replaceWith(frame);
   artwork.append(image);
-  let effects;
-  let hovered = false;
-  function syncStory() {
-    const lit = !document.hidden && (hovered || card.matches(":focus-visible"));
-    card.toggleAttribute("data-lit", lit);
-    const active = lit && !motion.matches;
-    if (active && !effects) {
-      effects = sceneLayer(artwork, "ambience");
-      effects.setAttribute("aria-hidden", "true");
-      addAtmosphere(name, effects, true);
-    } else if (!active && effects) {
-      effects.remove();
-      effects = null;
-    }
-  }
   card.addEventListener("pointerenter", event => {
-    hovered = event.pointerType !== "touch";
+    if (event.pointerType === "touch") return;
+    pointerCard = card;
     syncStory();
   });
   function resetHover() {
-    hovered = false;
+    if (pointerCard === card) pointerCard = null;
     syncStory();
   }
   card.addEventListener("pointerleave", resetHover);
   card.addEventListener("pointercancel", resetHover);
   card.addEventListener("focus", syncStory);
   card.addEventListener("blur", syncStory);
-  document.addEventListener("visibilitychange", syncStory);
-  motion.addEventListener("change", syncStory);
 }
+document.addEventListener("visibilitychange", syncStory);
+motion.addEventListener("change", syncStory);
