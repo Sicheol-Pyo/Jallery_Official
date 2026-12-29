@@ -95,6 +95,18 @@ function createPlayer(container, initial) {
     caption.setAttribute("aria-live", paused ? "polite" : "off");
     const line = document.createElement("span");
     line.textContent = label;
+    if (!motion.matches) {
+      const letters = Array.from(label);
+      line.setAttribute("aria-label", label);
+      line.setAttribute("role", "group");
+      line.replaceChildren(...letters.map((letter, i) => {
+        const glyph = document.createElement("span");
+        glyph.textContent = letter;
+        glyph.setAttribute("aria-hidden", "true");
+        glyph.style.animationDelay = i * Math.min(56, 2100 / letters.length) + "ms";
+        return glyph;
+      }));
+    }
     caption.replaceChildren(line);
     container.dataset.topic = name;
     timeline.innerHTML = scenes[name].map((_, i) =>
@@ -168,6 +180,10 @@ if (instructions) {
   const lessons = new Map();
   const choices = document.createElement("div");
   choices.className = "choices";
+  const shortTitles = {
+    organize: "정리", lock: "잠금", search: "검색",
+    similar: "유사", compress: "압축", trash: "복원"
+  };
   const menu = document.querySelector(".guide-menu");
   const more = document.createElement("div");
   more.className = "more";
@@ -177,12 +193,37 @@ if (instructions) {
     const link = document.createElement("a");
     link.dataset.topic = detail.id;
     link.href = "#" + detail.id;
-    link.textContent = summary.textContent;
+    link.setAttribute("aria-label", summary.textContent);
+    link.title = summary.textContent;
+    link.dataset.short = shortTitles[detail.id];
+    const title = document.createElement("span");
+    title.textContent = summary.textContent;
+    link.append(title);
     choices.append(link);
     summary.remove();
     lessons.set(detail.id, detail.querySelector(".permalink"));
   }
-  menu.append(choices, more, document.querySelector(".permission"));
+  const devices = document.createElement("div");
+  devices.className = "devices";
+  devices.setAttribute("role", "group");
+  devices.setAttribute("aria-label", "시연 기기 선택");
+  function setDevice(kind) {
+    player.dataset.device = kind;
+    for (const button of devices.children) {
+      button.setAttribute("aria-pressed", String(button.value === kind));
+    }
+  }
+  for (const [kind, title] of [["phone", "스마트폰"], ["fold", "폴드형"], ["tablet", "태블릿형"]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.value = kind;
+    button.textContent = title;
+    button.onclick = () => setDevice(kind);
+    devices.append(button);
+  }
+  setDevice("phone");
+  menu.append(choices, devices);
+  instructions.after(more);
   instructions.replaceChildren(player);
   let load;
   selectTour = id => {
@@ -192,7 +233,10 @@ if (instructions) {
       else link.removeAttribute("aria-current");
     }
     more.replaceChildren(lessons.get(id) || "");
+    more.hidden = !lessons.get(id);
     instructions.closest("section").dataset.topic = id;
+    const selected = choices.querySelector("[aria-current]");
+    choices.scrollLeft = selected.offsetLeft - (choices.clientWidth - selected.offsetWidth) / 2;
     if (load) load(id);
     else load = createPlayer(player, id);
   };

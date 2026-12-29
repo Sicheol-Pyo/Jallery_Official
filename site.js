@@ -152,7 +152,7 @@ function displaySlide(position) {
   cta.firstChild.textContent = action + " ";
   Array.from(pages.children).forEach((dot, n) => dot.setAttribute("aria-current", String(n === current)));
   if (!motion.matches) {
-    for (const item of [album, hero.querySelector(".copy")]) {
+    for (const item of [album, heading, description, cta]) {
       item.getAnimations().forEach(animation => animation.cancel());
       item.animate([{opacity: .15, translate: direction * 45 + "px 0"}, {opacity: 1, translate: "0 0"}],
         {duration: 650, easing: "cubic-bezier(.2,.75,.22,1)"});
@@ -240,3 +240,38 @@ window.addEventListener("wheel", event => {
   event.preventDefault();
   moveToSection(target, direction < 0);
 }, {passive: false});
+
+for (const card of document.querySelectorAll("#stories .card")) {
+  const image = card.querySelector("img");
+  const name = image.getAttribute("src").split("/").pop().split(".")[0];
+  const frame = document.createElement("span");
+  frame.className = "story-frame";
+  const artwork = sceneLayer(frame, "story-art");
+  artwork.dataset.story = name;
+  image.replaceWith(frame);
+  artwork.append(image);
+  let animation;
+  let hovered = false;
+  function syncStory() {
+    const active = !motion.matches && !document.hidden && (hovered || card.matches(":focus-visible"));
+    if (active && !animation) {
+      animation = animateScene(name, artwork, image, expressions[name], slideDuration);
+      animation.setPlaying(true);
+    } else if (!active && animation) {
+      animation.remove();
+      animation = null;
+    }
+  }
+  card.addEventListener("pointerenter", event => {
+    hovered = event.pointerType !== "touch";
+    syncStory();
+  });
+  card.addEventListener("pointerleave", () => {
+    hovered = false;
+    syncStory();
+  });
+  card.addEventListener("focus", syncStory);
+  card.addEventListener("blur", syncStory);
+  document.addEventListener("visibilitychange", syncStory);
+  motion.addEventListener("change", syncStory);
+}
