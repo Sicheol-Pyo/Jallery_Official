@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,8 +12,10 @@
   <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
   <link rel="icon" href="assets/app-icon.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=album2">
-  <script src="site.js?v=album2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=tour1">
+  <link rel="stylesheet" href="tour.css">
+  <script src="tour.js" defer></script>
+  <script src="site.js?v=tour1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -27,6 +29,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
     </button>
   </header>
+  <aside class="rail" aria-label="페이지 위치">
+    <a href="#about" aria-label="소개"><span>소개</span></a>
+    <a href="#stories" aria-label="사진 이야기"><span>사진 이야기</span></a>
+    <a href="#guide" aria-label="사용법"><span>사용법</span></a>
+    <a href="#updates" aria-label="업데이트와 문의"><span>업데이트와 문의</span></a>
+  </aside>
   <main id="main">
     <section class="hero wrap" id="about">
       <div class="copy">
@@ -45,7 +53,7 @@
       </div>
     </section>
     <section id="stories" class="wrap">
-      <div class="heading"><h2>사진 이야기</h2><a href="#guide">사용법 전체 보기 →</a></div>
+      <div class="heading"><h2>사진 이야기</h2><a href="#guide">사용법 보기 →</a></div>
       <div class="cards">
         <a class="card" href="#organize">
           <img src="assets/haru.webp" alt="하루와 친구들">
@@ -76,7 +84,6 @@
     </section>
     <section id="guide" class="wrap">
       <h2>Jallery 사용법</h2>
-      <p>처음 앱을 열면 사진과 동영상 접근을 허용해 주세요. 허용한 항목만 갤러리에 보여요.</p>
       <div class="instructions">
         <details id="organize">
           <summary>날짜별 정리</summary>
@@ -84,7 +91,6 @@
             <div><h3>여행 사진을 날짜별로 나누려면</h3>
               <ol><li>콘텐츠 자동 정리에서 여행 사진이 있는 폴더를 고르고 ‘일별’을 선택해요.</li><li>미리보기에서 폴더를 눌러 어떤 사진이 들어갈지 확인해요. 위치 정보 사용을 켜면 위치가 기록된 사진은 폴더 이름에 도시도 붙어요.</li><li>‘정리하기’를 누르고 안내 창에서 확인하면 사진이 이동해요. 기기에서 추가로 승인을 요청할 수 있어요.</li></ol>
             </div>
-            <a href="assets/organize.webp"><img loading="lazy" src="assets/organize.webp" width="1080" height="2340" alt="날짜별 정리 앱 화면 확대"></a>
           </div>
           <a class="permalink" href="organize.html">날짜별 정리 안내만 보기 →</a>
         </details>
@@ -94,7 +100,6 @@
             <div><h3>사진 한 장만 잠그려면</h3>
               <ol><li>먼저 휴대폰에 화면 잠금을 설정해 주세요.</li><li>사진을 열고 아래 자물쇠를 눌러요. 사진 대신 보여 줄 글자를 적을 수 있어요.</li><li>다시 열 때는 휴대폰 화면 잠금으로 본인 확인을 해요. 다른 갤러리 앱에서는 원본이 보일 수 있어요.</li></ol>
             </div>
-            <a href="assets/lock.webp"><img loading="lazy" src="assets/lock.webp" width="1080" height="2340" alt="사진 잠금 앱 화면 확대"></a>
           </div>
         </details>
         <details id="search">
@@ -103,7 +108,6 @@
             <div><h3>소풍 사진, 몇 월에 찍었는지만 기억난다면</h3>
               <ol><li>갤러리에서 돋보기를 누르고 ‘5월’을 입력해 보세요.</li><li>다른 해에 찍은 사진도 보이면 ‘2026년 5월’처럼 연도를 함께 적어 보세요.</li><li>사진에 위치 정보가 있다면 장소로도 찾을 수 있어요. 파일 이름으로 검색해도 돼요.</li></ol>
             </div>
-            <a href="assets/search.webp"><img loading="lazy" src="assets/search.webp" width="1080" height="2340" alt="사진 검색 앱 화면 확대"></a>
           </div>
           <a class="permalink" href="search.html">소풍 사진 찾는 법 자세히 보기 →</a>
         </details>
@@ -113,7 +117,6 @@
             <div><h3>비슷한 사진을 비교하려면</h3>
               <ol><li>유사한 사진 찾기를 열면 비슷한 구도의 사진이 한데 모여요.</li><li>사진을 비교한 뒤 휴지통에 보낼 사진만 골라요. 둘 다 마음에 들면 그대로 두세요.</li><li>내용이 똑같은 파일만 찾고 싶을 때는 중복 찾기를 이용하세요.</li></ol>
             </div>
-            <a href="assets/similar.webp"><img loading="lazy" src="assets/similar.webp" width="1080" height="2340" alt="유사 사진 찾기 앱 화면 확대"></a>
           </div>
           <a class="permalink" href="similar.html">유사 사진 안내만 보기 →</a>
         </details>
@@ -123,14 +126,14 @@
             <div><h3>사진 파일이 너무 클 때</h3>
               <ol><li>사진 용량 줄이기에서 사진과 화질을 골라요.</li><li>예상 용량을 확인한 뒤 사진을 압축하면 작은 사본이 생겨요.</li><li>작업이 끝나면 원본을 휴지통에 보낼지 물어봐요. 원본도 필요하다면 그대로 두세요.</li></ol>
             </div>
-            <a href="assets/compress.webp"><img loading="lazy" src="assets/compress.webp" width="1080" height="2340" alt="사진 용량 줄이기 앱 화면 확대"></a>
           </div>
         </details>
-        <details id="trash"><summary>휴지통에서 복원하기</summary><p>갤러리 메뉴에서 휴지통을 열고 되살릴 항목을 골라 복원하세요. 영구 삭제한 항목은 복원할 수 없어요.</p></details>
+        <details id="trash"><summary>휴지통 복원</summary><h3>휴지통에서 사진을 되살리려면</h3><ol><li>갤러리 메뉴에서 휴지통을 열고 되살릴 사진을 골라요.</li><li>사진을 열고 ‘복원’을 누르세요.</li><li>원래 위치에서 사진을 확인해요. 영구 삭제한 항목은 복원할 수 없어요.</li></ol></details>
       </div>
-      <p>사진을 길게 누르면 여러 장을 고를 수 있어요. 더 자세한 설명은 앱 설정의 <b>?</b> 버튼에서 확인하세요.</p>
+      <p>처음 앱을 열면 사진과 동영상 접근을 허용해 주세요. 허용한 항목만 갤러리에 보여요.</p>
+      <p>앱 설정에서 <b>?</b> 버튼을 누르면 더 자세한 설명을 볼 수 있어요.</p>
     </section>
-    <div class="wrap end">
+    <div class="wrap end" id="contact">
       <section id="updates">
         <h2>업데이트</h2>
         <h3>Google Play 출시 준비 중</h3>
