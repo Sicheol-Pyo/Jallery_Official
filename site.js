@@ -27,3 +27,20 @@ for (const guide of guides) {
 
 window.addEventListener("hashchange", followLink);
 followLink();
+
+const album = document.querySelector(".album");
+const swap = album.querySelector(".swap");
+swap.hidden = false;
+swap.addEventListener("click", () => {
+  const second = album.classList.toggle("swapped");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const photo of album.querySelectorAll("figure")) {
+      const direction = photo.classList.contains("print") ? -1 : 1;
+      photo.animate(
+        [{ translate: "0 0" }, { translate: `${direction * 15}% ${direction * -12}%` }, { translate: "0 0" }],
+        { duration: 520, easing: "ease-in-out" },
+      );
+    }
+  }
+  swap.setAttribute("aria-label", second ? "첫날 사진 크게 보기" : "둘째 날 사진 크게 보기");
+});

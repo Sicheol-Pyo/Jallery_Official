@@ -100,9 +100,39 @@ figure {
   padding: 2%;
   box-shadow: 0 12px 26px #35253924, 0 2px 5px #35253910;
 }
-figure img { border-radius: 3%; width: 100%; }
-.print { width: 73%; top: 8%; left: 7%; transform: rotate(-7deg); }
-.print::before {
+figure img { border-radius: 3%; width: 100%; aspect-ratio: 1.5; object-fit: cover; }
+.album figure { z-index: 0; width: 76%; top: 7%; left: 6%; transform: rotate(-6deg); }
+.album .second, .swapped .print {
+  z-index: 1;
+  transform: translate(40%, 51%) rotate(8deg) scale(.59);
+}
+.album.swapped .second { z-index: 0; transform: rotate(-6deg); }
+.swap {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.swap svg {
+  position: absolute;
+  inset: 40% 2% auto auto;
+  padding: 10px;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 4px 12px #20182930;
+}
+.swapped .swap svg { transform: rotate(180deg); }
+.album figure::before {
   content: "";
   position: absolute;
   width: 34%;
@@ -113,14 +143,13 @@ figure img { border-radius: 3%; width: 100%; }
   background: repeating-linear-gradient(90deg,#ffe09ddb 0 6px,#ffe7acdd 6px 11px);
 }
 figcaption { color: #554b41; font-size: clamp(.74rem, 1.1vw, 1rem); padding: 2% 2% 1%; font-weight: 700; }
-.second { width: 45%; right: 4%; bottom: 5%; transform: rotate(9deg); }
-.folder { position: absolute; width: 23%; left: 25%; bottom: -5%; transform: rotate(-8deg); filter: drop-shadow(0 8px 6px #50382026); }
+.folder { position: absolute; width: 23%; left: 20%; bottom: -6%; transform: rotate(-8deg); filter: drop-shadow(0 8px 6px #50382026); }
 .heading { justify-content: space-between; margin-bottom: 26px; }
 #stories { padding: 24px 0 70px; }
 .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
 .card { color: var(--ink); }
-.card img { width: 100%; aspect-ratio: 1.36; object-fit: cover; border-radius: 20px; transition: transform .22s; }
-.card:hover img { transform: translateY(-5px); }
+.card img { width: 100%; aspect-ratio: 1.36; object-fit: cover; border-radius: 20px; }
+
 small { display: block; font-size: .92rem; font-weight: 700; color: var(--accent); margin: 14px 0 6px; }
 small span { float: right; }
 strong { font-size: 1.13rem; line-height: 1.5; }
@@ -132,7 +161,7 @@ summary { list-style: none; cursor: pointer; font-size: 1.16rem; font-weight: 70
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; float: right; color: var(--accent); }
 details[open] summary { color: var(--accent); }
-details[open] summary::after { content: "−"; }
+details[open] summary::after { transform: rotate(45deg); }
 .lesson { display: grid; grid-template-columns: 1fr 200px; align-items: center; gap: 8%; padding: 12px 6% 36px 0; }
 .lesson img { border: 4px solid #242323; border-radius: 23px; }
 ol { padding-left: 1.35em; }
@@ -162,7 +191,7 @@ footer span { margin-right: auto; }
   .eyebrow img { width: 26px; }
   .wide { display: none; }
   .folder { width: 21%; bottom: -6%; }
-  .copy p { max-width: 22rem; margin-inline: auto; padding: 0 8px; }
+  .copy p { text-wrap: balance; max-width: 22rem; margin-inline: auto; padding: 0 8px; }
   .primary { margin-top: 20px; padding: 12px 20px; }
   .album { width: min(100%, 480px); margin: auto; }
   #stories { padding: 32px 0 42px; }
@@ -182,12 +211,32 @@ footer span { margin-right: auto; }
   .end h2 { margin-bottom: 18px; }
   footer { gap: 14px; font-size: .83rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .card:hover img { transform: none; }
-}
+
 
 .permalink { display: inline-block; padding: 0 0 24px; }
 .feature-page { padding-block: 30px; }
 .feature-page h1 { font-size: clamp(2rem, 5vw, 3rem); }
 .feature-page .lesson { margin-top: 32px; }
 .feature-page .portrait { border-radius: 18px; width: 260px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .album figure {
+    transition: transform .52s cubic-bezier(.45,0,.25,1), z-index .52s linear;
+    animation: settle .6s ease-out backwards;
+  }
+  .album .second { animation-delay: .1s; }
+  .swap svg { transition: transform .5s ease; }
+  .card img, .primary span, summary::after { transition: transform .22s ease; }
+  .primary:is(:hover,:focus-visible) span { transform: translateX(5px); }
+  .card:is(:hover,:focus-visible) img { transform: translateY(-5px); }
+  details[open] > :is(.lesson, p) { animation: reveal .26s ease-out; }
+  @media (hover: hover) {
+    .swap:hover svg { box-shadow: 0 5px 16px #20182955; }
+  }
+}
+@keyframes settle {
+  from { translate: 0 16px; rotate: 4deg; opacity: .55; }
+}
+@keyframes reveal {
+  from { transform: translateY(-8px); opacity: .4; }
+}

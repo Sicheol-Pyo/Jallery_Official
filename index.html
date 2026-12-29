@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
   <link rel="icon" href="assets/app-icon.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=album1">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=album2">
+  <script src="site.js?v=album2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -32,12 +32,15 @@
       <div class="copy">
         <div class="eyebrow"><img src="assets/app-icon.png" alt="" width="32" height="32"> Android 갤러리 앱</div>
         <h1>여행 사진을<br><em>날짜별로</em> 정리해요</h1>
-        <p>첫날 찍은 사진만 따로 보고 싶다면<br>‘일별’을 골라 보세요. 사진을 옮기기 전에<br class="wide"> 폴더마다 어떤 사진이 담길지 볼 수 있어요.</p>
+        <p>바닷가에 간 게 첫날이었나, 둘째 날이었나?<br>사진을 옮기기 전에 날짜별 폴더를 열어<br class="wide"> 그날 찍은 사진을 확인해 보세요.</p>
         <a class="primary" href="#organize">정리하는 법 보기 <span>→</span></a>
       </div>
       <div class="album">
-        <figure class="print"><img src="assets/tokyo.webp" fetchpriority="high" width="512" height="324" alt="도쿄 타워 앞에서 사진을 찍는 모아"><figcaption>도쿄 여행 · 첫날</figcaption></figure>
-        <figure class="second"><img src="assets/album.webp" alt="여행 사진을 나눠 보는 모아"></figure>
+        <figure class="print"><img src="assets/tram.webp" fetchpriority="high" width="1080" height="720" alt="해안 전차 창가에서 카메라를 든 모아"><figcaption>바다 여행 · 첫날</figcaption></figure>
+        <figure class="second"><img src="assets/coast.webp" width="585" height="437" alt="수국 너머로 보이는 등대와 돛단배"><figcaption>바다 여행 · 둘째 날</figcaption></figure>
+        <button class="swap" type="button" aria-label="둘째 날 사진 크게 보기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>
+        </button>
         <img class="folder" src="assets/feature-organize.png" alt="">
       </div>
     </section>
@@ -52,7 +55,7 @@
         <a class="card" href="#lock">
           <img src="assets/moa.webp" alt="모아">
           <small>사진 잠금 <span>↗</span></small>
-          <strong>“잠깐, 이 사진은 비밀인데!”</strong>
+          <strong>“생일 전까진 비밀이야!”</strong>
         </a>
         <a class="card" href="#search">
           <img src="assets/gaeul.webp" alt="가을">
