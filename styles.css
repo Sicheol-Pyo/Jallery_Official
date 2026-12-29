@@ -240,3 +240,22 @@ footer span { margin-right: auto; }
 @keyframes reveal {
   from { transform: translateY(-8px); opacity: .4; }
 }
+
+.outing {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5%;
+  padding: 4%;
+  background: linear-gradient(135deg, var(--sky), var(--lilac));
+  border-radius: 30px;
+}
+.outing img { width: 100%; border-radius: 20px; }
+.outing small { margin: 0; }
+.outing p { max-width: 24em; }
+.outing + .lesson { padding: 32px 7%; }
+@media (max-width: 740px) {
+  .outing { grid-template-columns: 1fr; gap: 22px; padding: 16px 16px 28px; }
+  .outing h1 { font-size: clamp(1.5rem, 6.6vw, 2rem); }
+  .outing + .lesson { padding: 12px 4%; }
+}

@@ -3,7 +3,7 @@
 GitHub Pages는 `site` 브랜치 루트에서 게시합니다. 로컬에서 `index.html`을 열면 별도 빌드 없이 확인할 수 있습니다.
 
 - 홈의 사진 이야기는 `#organize`, `#lock`, `#search`, `#similar`, `#compress`로 연결됩니다.
-- 날짜별 정리와 유사 사진은 `organize.html`, `similar.html`로 따로 공유할 수 있습니다. 도움말 변경 시 홈과 함께 갱신합니다.
+- 날짜별 정리, 봄 소풍 사진 검색과 유사 사진은 `organize.html`, `search.html`, `similar.html`로 따로 공유할 수 있습니다. 도움말 변경 시 홈과 함께 갱신합니다.
 - 이전 주소의 `?mode=guide`, `?mode=updates`, `?mode=support`도 유지합니다.
 - Google Play 공개 설치 링크를 확인한 뒤 업데이트 영역과 첫 화면을 갱신합니다.
 
