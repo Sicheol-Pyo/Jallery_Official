@@ -3,7 +3,7 @@
   if (!trigger || !window.HTMLDialogElement?.prototype.showModal) return;
 
   const address = trigger.getAttribute("href").slice(7).split("?")[0];
-  const features = ["갤러리·사진 보기", "콘텐츠 자동 정리", "사진 잠금", "사진 검색", "유사한 사진 찾기", "사진 용량 줄이기", "그 밖의 기능"];
+  const features = ["갤러리·사진 보기", "콘텐츠 자동 정리", "사진 잠금", "사진 검색", "유사한 사진 찾기", "사진 용량 줄이기", "즐겨찾기", "그 밖의 기능"];
   const categories = [
     {
       title: "오류 신고",
@@ -36,6 +36,12 @@
       fields: ["문의 내용", "확인하고 싶은 사항"]
     }
   ];
+  for (const item of categories) {
+    item.title = t(item.title);
+    item.question = t(item.question);
+    item.fields = item.fields.map(t);
+    item.options = item.options.map(t);
+  }
   const dialog = document.createElement("dialog");
   dialog.className = "inquiry";
   dialog.setAttribute("aria-labelledby", "inquiry-heading");
@@ -60,6 +66,7 @@
       <p class="feedback" role="status"></p>
       <textarea class="manual" aria-label="직접 복사할 메일 양식" readonly hidden></textarea>
     </div>`;
+  translateTree(dialog);
   document.body.append(dialog);
   const get = selector => dialog.querySelector(selector);
   const back = get(".return");
@@ -83,14 +90,14 @@
     manual.hidden = true;
     manual.value = "";
     feedback.textContent = compose.href.length > 1900
-      ? "긴 메일은 앱에서 잘릴 수 있습니다. 양식 복사를 권장합니다." : "";
+      ? t("긴 메일은 앱에서 잘릴 수 있습니다. 양식 복사를 권장합니다.") : "";
   }
 
   function show(page, detail) {
     step = page;
     back.hidden = page === 1;
-    get(".step").textContent = "문의하기　" + page + " / 3";
-    heading.textContent = page === 1 ? "문의 유형을 선택합니다" : page === 2 ? category.question : "문의 내용을 작성합니다";
+    get(".step").textContent = t("문의하기") + "　" + page + " / 3";
+    heading.textContent = page === 1 ? t("문의 유형을 선택합니다") : page === 2 ? category.question : t("문의 내용을 작성합니다");
     options.hidden = page === 3;
     draft.hidden = page !== 3;
     options.replaceChildren();
@@ -103,8 +110,8 @@
       category.fields.forEach((label, i) => {
         const group = document.createElement("label");
         group.textContent = label;
-        if (label.endsWith(" 버전")) group.className = "version";
-        const field = document.createElement(i === 0 || label === "문의 내용" ? "textarea" : "input");
+        if ([t("Android 버전"), t("Jallery 버전")].includes(label)) group.className = "version";
+        const field = document.createElement(i === 0 || label === t("문의 내용") ? "textarea" : "input");
         field.autocomplete = "off";
         field.value = saved?.[i] || "";
         group.append(field);
@@ -130,15 +137,15 @@
 
   questions.oninput = updateLink;
   get(".copy-mail").onclick = async () => {
-    const text = "받는 사람  " + address + "\n제목  " + subject + "\n\n" + mailBody;
+    const text = t("받는 사람") + "  " + address + "\n" + t("제목") + "  " + subject + "\n\n" + mailBody;
     try {
       await navigator.clipboard.writeText(text);
-      feedback.textContent = "받는 사람과 제목, 내용을 복사했습니다.";
+      feedback.textContent = t("받는 사람과 제목, 내용을 복사했습니다.");
     } catch {
       manual.value = text;
       manual.hidden = false;
       manual.select();
-      feedback.textContent = "아래에서 선택된 내용을 직접 복사할 수 있습니다.";
+      feedback.textContent = t("아래에서 선택된 내용을 직접 복사할 수 있습니다.");
     }
   };
   back.onclick = () => show(step - 1);

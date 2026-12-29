@@ -54,6 +54,10 @@ document.addEventListener("click", event => {
     return;
   }
   if (link.hash !== location.hash) history.pushState(null, "", link.hash);
+  if (link.closest(".choices")) {
+    selectTour(link.dataset.topic);
+    return;
+  }
   followLink();
 });
 window.addEventListener("hashchange", followLink);
@@ -68,7 +72,7 @@ swap.hidden = false;
 swap.addEventListener("click", () => {
   scheduleSlide();
   const second = album.classList.toggle("swapped");
-  swap.setAttribute("aria-label", second ? "첫날 사진 크게 보기" : "둘째 날 사진 크게 보기");
+  swap.setAttribute("aria-label", second ? t("첫날 사진 크게 보기") : t("둘째 날 사진 크게 보기"));
 });
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -83,17 +87,20 @@ const portrait = album.querySelector(".picture img");
 const label = album.querySelector("figcaption");
 const slides = [
   ["tram", "모아의 바다 여행", heading.innerHTML, description.innerHTML, "organize", "정리하는 법 보기"],
-  ["haru", "하루와 친구들", "뒤섞인 여행 사진을<br><em>하루씩</em> 나눕니다", "첫날 바닷가 사진과 둘째 날 등대 사진을<br>촬영 날짜별로 나눠 정리합니다.", "organize", "날짜별 정리 보기"],
+  ["haru", "하루와 친구들", "마음에 든 사진은<br><em>즐겨찾기</em>에 담습니다", "사진 아래 별표를 누르면<br>즐겨찾기에서 바로 다시 볼 수 있습니다.", "favorite", "즐겨찾기 사용법 보기"],
   ["gaeul", "가을이의 봄 소풍", "소풍 사진을<br><em>촬영한 달</em>로 찾습니다", "정확한 날짜를 모를 때는<br>‘5월’만 입력해 사진을 찾을 수 있습니다.", "search", "사진 검색 보기"],
-  ["family", "엄마와 아들의 피크닉", "닮은 듯 다른<br><em>아이의 웃음</em>", "연달아 찍은 사진을 모아 놓고<br>두 사람의 표정을 비교합니다.", "similar", "비슷한 사진 비교하기"],
-  ["dad", "아빠와 딸의 기념사진", "원본은 그대로,<br><em>사본은 가볍게</em>", "사진의 용량이 클 때는 화질을 선택해<br>용량이 작은 사본을 만듭니다.", "compress", "용량 줄이는 법 보기"],
-  ["moa", "모아의 깜짝 선물", "생일 전까진<br><em>우리만의 비밀</em>", "친구에게 사진을 보여 주기 전에<br>선물 사진을 잠가 둘 수 있습니다.", "lock", "사진 잠금 보기"]
+  ["family", "엄마와 아들의 피크닉", "닮은 듯 다른<br><em>아이의 웃음</em>", "‘유사한 사진 찾기’에서 사진을 길게 눌러<br>두 사람의 표정을 크게 비교합니다.", "similar", "비슷한 사진 비교하기"],
+  ["dad", "아빠와 딸의 기념사진", "원본은 그대로,<br><em>사본은 가볍게</em>", "‘사진 용량 줄이기’에서 화질을 고르고<br>예상 용량을 확인한 뒤 압축합니다.", "compress", "용량 줄이는 법 보기"],
+  ["moa", "모아의 깜짝 선물", "생일 전까진<br><em>우리만의 비밀</em>", "사진 아래 자물쇠를 눌러 잠그면<br>Jallery에서 사진 대신 글자가 보입니다.", "lock", "사진 잠금 보기"]
 ];
 const originalAlt = portrait.alt;
 let current = 0;
 let onScreen = false;
 let timer;
 
+for (const slide of slides) {
+  for (const field of [1, 2, 3, 5]) slide[field] = t(slide[field]);
+}
 const slideDuration = 7000;
 const picture = portrait.parentElement;
 let scene;
@@ -112,28 +119,46 @@ function scheduleSlide() {
   if (running) timer = setTimeout(() => displaySlide(current + 1), slideDuration);
 }
 
+let slideEffects = [];
+function resetSlideEffects() {
+  for (const effect of slideEffects) effect.cancel();
+  slideEffects = [];
+}
+
+function revealSlide() {
+  resetSlideEffects();
+  if (motion.matches) return;
+  const timing = {duration: 400, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards"};
+  slideEffects.push(album.animate([{opacity: .25}, {opacity: 1}], timing));
+  for (const [i, element] of [heading, description, cta].entries()) {
+    slideEffects.push(element.animate([
+      {opacity: 0, transform: "translateY(7px)"},
+      {opacity: 1, transform: "translateY(0)"}
+    ], {...timing, delay: i * 65}));
+  }
+  const accent = heading.querySelector("em");
+  if (accent) slideEffects.push(accent.animate([
+    {backgroundSize: "0% 100%"}, {backgroundSize: "100% 100%"}
+  ], {...timing, delay: 130}));
+}
+
 function displaySlide(position) {
+  const previous = current;
   current = (position + slides.length) % slides.length;
   const [name, title, headline, body, topic, action] = slides[current];
   hero.dataset.slide = name;
   album.classList.remove("swapped");
   swap.hidden = current !== 0;
-  swap.setAttribute("aria-label", "둘째 날 사진 크게 보기");
+  swap.setAttribute("aria-label", t("둘째 날 사진 크게 보기"));
   portrait.src = "assets/" + name + ".webp?v=4";
   portrait.alt = current ? title : originalAlt;
-  label.textContent = current ? title : "바다 여행 · 첫날";
+  label.textContent = current ? title : t("바다 여행 · 첫날");
   heading.innerHTML = headline;
   description.innerHTML = body;
   cta.href = "#" + topic;
   cta.firstChild.textContent = action + " ";
   Array.from(pages.children).forEach((dot, n) => dot.setAttribute("aria-current", String(n === current)));
-  if (!motion.matches) {
-    for (const item of [album, heading, description, cta]) {
-      item.getAnimations().forEach(animation => animation.cancel());
-      item.animate([{opacity: .5}, {opacity: 1}],
-        {duration: 340, easing: "ease-out"});
-    }
-  }
+  if (previous !== current) revealSlide();
   mountScene(name);
   scheduleSlide();
 }
@@ -151,6 +176,7 @@ forward.onclick = () => displaySlide(current + 1);
 cta.addEventListener("pointerenter", () => clearTimeout(timer));
 cta.addEventListener("pointerleave", () => scheduleSlide());
 motion.addEventListener("change", () => {
+  resetSlideEffects();
   mountScene(hero.dataset.slide);
   scheduleSlide();
 });
@@ -251,7 +277,7 @@ function syncStory() {
   if (!motion.matches && !effects) {
     effects = sceneLayer(artwork, "ambience");
     effects.setAttribute("aria-hidden", "true");
-    addAtmosphere(name, effects, true);
+    addAtmosphere(name === "tram" ? "haru" : name, effects, true);
   }
 }
 

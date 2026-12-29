@@ -1,8 +1,9 @@
-const gallery = [1, 5, 4, 10, 17, 3, 9, 7, 8, 11, 14, 16];
+const gallery = [23, 5, 4, 24, 17, 3, 9, 7, 8, 11, 14, 16];
 const photo = (number, cls = "") => {
   const source = {
     4: "moa", 5: "gaeul", 8: "family", 18: "dad", 19: "samples/family-look",
-    20: "samples/family-smile", 21: "haru", 22: "samples/haru-smile"
+    20: "samples/family-smile", 21: "haru", 22: "samples/haru-smile",
+    23: "stories/haru-2", 24: "stories/gaeul-2"
   }[number] || "samples/scene_" + number;
   return `<img class="${cls}" src="assets/${source}.webp?v=4" alt="">`;
 };
@@ -12,6 +13,12 @@ const scenes = {
     "날짜별 폴더를 확인하고 ‘정리하기’를 누릅니다.",
     "사진 수를 확인하고 ‘정리하기’를 누릅니다. 기기에서 요청하면 이동을 승인합니다.",
     "정리한 사진 수를 확인하고 ‘완료’를 누릅니다.",
+  ],
+  favorite: [
+    "등대 앞에서 세 친구가 함께 웃는 사진을 엽니다.",
+    "사진 아래에 있는 별표를 누릅니다.",
+    "노란 별과 즐겨찾기 추가 안내를 확인합니다.",
+    "목록으로 돌아가 메뉴에서 즐겨찾기를 열면 표시한 사진이 보입니다."
   ],
   lock: [
     "휴대폰에 화면 잠금을 설정한 뒤 선물 사진을 엽니다.",
@@ -39,8 +46,11 @@ const scenes = {
   ]
 };
 
+for (const key of Object.keys(scenes)) scenes[key] = scenes[key].map(t);
+
 const noteSteps = {
   organize: [0, 1, 2, 2],
+  favorite: [0, 0, 1, 2],
   lock: [0, 1, 1, 2],
   search: [0, 0, 1, 2],
   similar: [0, 1, 1, 1],
@@ -68,6 +78,7 @@ function createPlayer(container, initial) {
   const interval = 5200;
   container.setAttribute("role", "group");
   container.setAttribute("aria-label", "사용법 시연");
+  translateTree(container);
 
   function schedule() {
     const running = visible && !document.hidden && !motion.matches;
@@ -76,10 +87,12 @@ function createPlayer(container, initial) {
     else progress?.pause();
   }
 
-  function renderScreen() {
+  function renderScreen(transition = false) {
     screen.innerHTML = devicePreview(name, index, container.dataset.device);
+    translateTree(screen);
+    if (transition && !motion.matches) screen.firstElementChild.classList.add("enter");
   }
-  container.addEventListener("devicechange", renderScreen);
+  container.addEventListener("devicechange", () => renderScreen(true));
 
   function show(position, fraction = 0) {
     index = (position + scenes[name].length) % scenes[name].length;
@@ -87,7 +100,7 @@ function createPlayer(container, initial) {
     const notes = container.parentElement.querySelectorAll("ol li");
     notes.forEach((item, i) => item.classList.toggle("current-step", i === noteSteps[name][index]));
     const label = scenes[name][index];
-    renderScreen();
+    renderScreen(container.dataset.topic !== name);
     caption.setAttribute("aria-live", motion.matches ? "polite" : "off");
     const line = document.createElement("span");
     line.textContent = label;
@@ -133,7 +146,7 @@ function createPlayer(container, initial) {
     timeline.replaceChildren(...scenes[name].map((label, i) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.setAttribute("aria-label", (i + 1) + "단계 · " + label);
+      button.setAttribute("aria-label", (i + 1) + (siteLocale ? " · " : "단계 · ") + label);
       button.append(document.createElement("i"));
       button.onclick = event => {
         const rect = button.getBoundingClientRect();
@@ -156,9 +169,15 @@ function createPlayer(container, initial) {
   return load;
 }
 
+function addDemoNote(player) {
+  const note = document.createElement("small");
+  note.textContent = t("가상 사진으로 재구성한 기기별 시연 영상입니다.");
+  player.append(note);
+}
+
 for (const target of document.querySelectorAll("[data-tour]")) {
   createPlayer(target, target.dataset.tour);
-  target.insertAdjacentHTML("beforeend", "<small>가상 사진을 사용한 시연</small>");
+  addDemoNote(target);
 }
 
 const instructions = document.querySelector(".instructions");
@@ -168,7 +187,7 @@ if (instructions) {
   const choices = document.createElement("div");
   choices.className = "choices";
   const shortTitles = {
-    organize: "정리", lock: "잠금", search: "검색",
+    organize: "정리", favorite: "별표", lock: "잠금", search: "검색",
     similar: "유사", compress: "압축"
   };
   const menu = document.querySelector(".guide-menu");
@@ -182,7 +201,7 @@ if (instructions) {
     link.href = "#" + detail.id;
     link.setAttribute("aria-label", summary.textContent);
     link.title = summary.textContent;
-    link.dataset.short = shortTitles[detail.id];
+    link.dataset.short = t(shortTitles[detail.id]);
     const title = document.createElement("span");
     title.textContent = summary.textContent;
     link.append(title);
@@ -210,6 +229,7 @@ if (instructions) {
     button.onclick = () => setDevice(kind);
     devices.append(button);
   }
+  translateTree(devices);
   setDevice("phone");
   menu.append(choices, devices);
   instructions.after(more);
@@ -222,7 +242,7 @@ if (instructions) {
       else link.removeAttribute("aria-current");
     }
     more.replaceChildren(lessons.get(id) || "");
-    more.hidden = !lessons.get(id);
+    more.style.visibility = lessons.get(id) ? "visible" : "hidden";
     instructions.closest("section").dataset.topic = id;
     const selected = choices.querySelector("[aria-current]");
     choices.scrollLeft = selected.offsetLeft - (choices.clientWidth - selected.offsetWidth) / 2;
@@ -231,5 +251,5 @@ if (instructions) {
   };
   selectTour("organize");
 
-  player.insertAdjacentHTML("beforeend", "<small>가상 사진으로 재구성한 기기별 시연</small>");
+  addDemoNote(player);
 }

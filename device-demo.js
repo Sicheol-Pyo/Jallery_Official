@@ -16,16 +16,19 @@ function devicePreview(topic, step, device) {
     `<div class="tile${aim ? " aim" : ""}">${id === "cover" ? icon("lock") + "<b>생일 선물</b>" : photo(id)}</div>`;
   const tiles = (ids, target) => `<div class="tiles">${ids.map(id => tile(id, id === target)).join("")}</div>`;
   const viewer = (id, tool) => {
-    const actions = ["viewer_edit_light", "favorite_unselected", "lock_open", "viewer_share", "viewer_trash"];
+    const saved = topic === "favorite" && step === 2;
+    const actions = ["viewer_edit_light", saved ? "favorite_selected" : "favorite_unselected", "lock_open", "viewer_share", "viewer_trash"];
     const count = topic === "search" ? 6 : gallery.length;
     const bar = `<div class="bar">${icon("arrow_back")}<b>${gallery.indexOf(id) + 1} / ${count}<span>2026. 5. 5.</span></b>
       ${icon("screen_cast")}${device === "phone" ? icon("screen_rotate") : ""}${icon("viewer_more")}</div>`;
-    return `<div class="viewer">${photo(id, "original")}${bar}<div class="tools">${actions.map(key => icon(key, key === tool)).join("")}</div></div>`;
+    return `<div class="viewer">${photo(id, "original")}${bar}${saved ? '<div class="favorite-toast">즐겨찾기에 추가했습니다</div>' : ""}<div class="tools">${actions.map(key => icon(key, key === tool)).join("")}</div></div>`;
   };
-  const galleryView = (items, target) => {
+  const galleryView = (items, target, favorites = false) => {
     const split = items.indexOf(3) + 1;
     const navigation = device === "tablet" ? destinations.map(([key, label]) => `<div>${icon(key)}${label}</div>`).join("") : "";
-    return `<div class="gallery-layout">${navigation ? `<div class="gallery-rail">${navigation}</div>` : ""}<div>${galleryBar()}
+    const rail = navigation ? `<div class="gallery-rail">${navigation}</div>` : "";
+    if (favorites) return `<div class="gallery-layout favorites">${rail}<div><div class="bar">${navigation ? "" : icon("menu")}<b>즐겨찾기</b>${icon("filter")}</div>${tiles(items)}</div></div>`;
+    return `<div class="gallery-layout">${rail}<div>${galleryBar()}
       <div class="day">5월 5일</div>${tiles(items.slice(0, split), target)}
       <div class="day">2025년 5월 4일</div>${tiles(items.slice(split), target)}</div></div>`;
   };
@@ -76,11 +79,16 @@ function devicePreview(topic, step, device) {
       `<div class="filters"><b>✓ 전체</b><b>사진</b><b>비디오</b><b>${icon("search_date")}날짜</b><b>${icon("search_location")}위치</b></div>` +
       tiles(step === 1 ? gallery : gallery.slice(0, 6), step === 2 ? 5 : null);
   };
+  const favorite = () => {
+    if (step === 0) return galleryView(gallery, 23);
+    if (step === 3) return galleryView([23], null, true);
+    return viewer(23, step === 1 ? "favorite_unselected" : null);
+  };
   const lock = () => {
     if (!step) return galleryView(gallery, 4);
     if (step === 3) return galleryView(gallery.map(id => id === 4 ? "cover" : id));
     return viewer(4, step === 1 ? "lock_open" : null) +
       (step === 2 ? modal("잠금 썸네일에 표시할 글자", "생일 선물", "잠금") : "");
   };
-  return '<div class="frame demo">' + ({organize, compress, similar, search, lock})[topic]() + '</div>';
+  return '<div class="frame demo">' + ({organize, compress, similar, search, favorite, lock})[topic]() + '</div>';
 }
