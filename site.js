@@ -114,7 +114,7 @@ function displaySlide(position) {
   album.classList.remove("swapped");
   swap.hidden = current !== 0;
   swap.setAttribute("aria-label", "둘째 날 사진 크게 보기");
-  portrait.src = "assets/" + name + ".webp";
+  portrait.src = "assets/" + name + ".webp?v=4";
   portrait.alt = current ? title : originalAlt;
   label.textContent = current ? title : "바다 여행 · 첫날";
   heading.innerHTML = headline;
@@ -226,26 +226,31 @@ for (const card of document.querySelectorAll("#stories .card")) {
   artwork.dataset.story = name;
   image.replaceWith(frame);
   artwork.append(image);
-  let animation;
+  let effects;
   let hovered = false;
   function syncStory() {
-    const active = !motion.matches && !document.hidden && (hovered || card.matches(":focus-visible"));
-    if (active && !animation) {
-      animation = animateScene(name, artwork, image);
-      animation.setPlaying(true);
-    } else if (!active && animation) {
-      animation.remove();
-      animation = null;
+    const lit = !document.hidden && (hovered || card.matches(":focus-visible"));
+    card.toggleAttribute("data-lit", lit);
+    const active = lit && !motion.matches;
+    if (active && !effects) {
+      effects = sceneLayer(artwork, "ambience");
+      effects.setAttribute("aria-hidden", "true");
+      addAtmosphere(name, effects, true);
+    } else if (!active && effects) {
+      effects.remove();
+      effects = null;
     }
   }
   card.addEventListener("pointerenter", event => {
     hovered = event.pointerType !== "touch";
     syncStory();
   });
-  card.addEventListener("pointerleave", () => {
+  function resetHover() {
     hovered = false;
     syncStory();
-  });
+  }
+  card.addEventListener("pointerleave", resetHover);
+  card.addEventListener("pointercancel", resetHover);
   card.addEventListener("focus", syncStory);
   card.addEventListener("blur", syncStory);
   document.addEventListener("visibilitychange", syncStory);

@@ -4,7 +4,7 @@ const photo = (number, cls = "") => {
     4: "moa", 5: "gaeul", 8: "family", 18: "dad", 19: "samples/family-look",
     20: "samples/family-smile", 21: "haru", 22: "samples/haru-smile"
   }[number] || "samples/scene_" + number;
-  return `<img class="${cls}" src="assets/${source}.webp" alt="">`;
+  return `<img class="${cls}" src="assets/${source}.webp?v=4" alt="">`;
 };
 const scenes = {
   organize: [
