@@ -60,7 +60,7 @@ const album = document.querySelector(".album");
 const swap = album.querySelector(".swap");
 swap.hidden = false;
 swap.addEventListener("click", () => {
-  pauseSlides();
+  scheduleSlide();
   const second = album.classList.toggle("swapped");
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     for (const photo of album.querySelectorAll("figure")) {
@@ -124,31 +124,18 @@ function mountScene(name) {
 }
 
 mountScene(hero.dataset.slide);
-function scheduleSlide(manual = false) {
+function scheduleSlide() {
   clearTimeout(timer);
-  const running = !paused && onScreen && !document.hidden;
+  const visible = onScreen && !document.hidden;
+  const running = !paused && visible;
   hero.classList.toggle("live", running);
-  const animate = (running || manual) && !motion.matches && !document.hidden;
-  hero.classList.toggle("preview-once", manual && animate);
-  if (animate && !scene) mountScene(hero.dataset.slide);
-  const layer = scene;
-  if (layer) {
-    for (const animation of layer.getAnimations({subtree: true})) {
-      if (animate) animation.play();
-      else animation.pause();
-    }
-  }
+  scene?.setPlaying(running);
   auto.textContent = paused ? "▶" : "Ⅱ";
   auto.setAttribute("aria-label", paused ? "자동 재생 시작" : "자동 재생 일시정지");
   if (running) timer = setTimeout(() => displaySlide(current + 1), slideDuration);
 }
 
-function pauseSlides() {
-  paused = true;
-  scheduleSlide();
-}
-
-function displaySlide(position, manual = false) {
+function displaySlide(position) {
   const direction = position < current ? -1 : 1;
   current = (position + slides.length) % slides.length;
   const [name, title, headline, body, topic, action] = slides[current];
@@ -172,34 +159,32 @@ function displaySlide(position, manual = false) {
     }
   }
   mountScene(name);
-  scheduleSlide(manual);
+  scheduleSlide();
 }
 
 slides.forEach((slide, n) => {
   const dot = document.createElement("button");
   dot.setAttribute("aria-label", slide[1]);
   dot.setAttribute("aria-current", String(n === 0));
-  dot.onclick = () => { pauseSlides(); displaySlide(n, true); };
+  dot.onclick = () => displaySlide(n);
   pages.append(dot);
 });
 controls.hidden = false;
-back.onclick = () => { pauseSlides(); displaySlide(current - 1, true); };
-forward.onclick = () => { pauseSlides(); displaySlide(current + 1, true); };
+back.onclick = () => displaySlide(current - 1);
+forward.onclick = () => displaySlide(current + 1);
 auto.onclick = () => { paused = !paused; scheduleSlide(); };
-hero.addEventListener("focusin", event => {
-  if (event.target !== auto && event.target.matches(":focus-visible")) pauseSlides();
-});
 cta.addEventListener("pointerenter", () => clearTimeout(timer));
 cta.addEventListener("pointerleave", () => scheduleSlide());
 motion.addEventListener("change", () => {
-  pauseSlides();
+  paused = motion.matches;
   mountScene(hero.dataset.slide);
+  scheduleSlide();
 });
 document.addEventListener("visibilitychange", () => scheduleSlide());
 new IntersectionObserver(([entry]) => {
-  onScreen = entry.intersectionRatio >= .4;
+  onScreen = entry.isIntersecting;
   scheduleSlide();
-}, { threshold: .4 }).observe(album);
+}, { threshold: 0 }).observe(album);
 scheduleSlide();
 
 let travel;
