@@ -7,11 +7,15 @@ new ResizeObserver(() => {
   root.style.setProperty("--bar", header.offsetHeight + "px");
 }).observe(header);
 
+function requestedSection() {
+  return location.hash.slice(1) || new URLSearchParams(location.search).get("mode");
+}
+
 function markLocation() {
   const middle = (innerHeight + header.offsetHeight) / 2;
   const current = sections.filter(item => item.getBoundingClientRect().top <= middle).pop() || sections[0];
   const contact = current.id === "contact";
-  const active = contact ? (location.hash === "#support" ? "support" : "updates") : current.id;
+  const active = contact ? (requestedSection() === "support" ? "support" : "updates") : current.id;
   if (root.dataset.section === active) return;
   root.dataset.section = active;
   for (const link of navigation) {
@@ -22,7 +26,7 @@ function markLocation() {
 }
 
 function followLink() {
-  const id = location.hash.slice(1) || new URLSearchParams(location.search).get("mode");
+  const id = requestedSection();
   if (!id) return;
   const topic = Array.from(document.querySelectorAll("[data-topic]")).find(link => link.dataset.topic === id);
   const target = topic || document.getElementById(id);
