@@ -299,7 +299,7 @@ footer span { margin-right: auto; }
 .pages [aria-current="true"]::before { width: 22px; opacity: 1; }
 .hero:not([data-slide="tram"]) :is(.folder,.second,.blink,.glints) { display: none; }
 .hero:not([data-slide="tram"]) .print { width: 91%; top: 5%; left: 5%; transform: rotate(-3deg); }
-.hero:not([data-slide="tram"]) .picture img { aspect-ratio: 1.36; }
+.hero:not([data-slide="tram"]) .picture > img:first-child { aspect-ratio: 585 / 437; }
 .hero:not([data-slide="tram"]) .album { background: var(--tint); }
 .picture { position: relative; }
 .picture .blink {
@@ -321,6 +321,8 @@ footer span { margin-right: auto; }
   clip-path: polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .preview-once[data-slide="tram"] .blink { animation: blink 3.6s steps(1) 1; }
+  .preview-once[data-slide="tram"] .glints { animation: glimmer 3s ease-in-out 1; }
   .live[data-slide="tram"] .blink { animation: blink 3.6s steps(1) infinite; }
   .live[data-slide="tram"] .glints { animation: glimmer 3s ease-in-out infinite; }
   .live[data-slide="tram"] .folder { animation: drift 4s ease-in-out infinite; }
@@ -344,4 +346,23 @@ footer span { margin-right: auto; }
   .slides { margin-top: 11%; }
   .copy p { min-height: 5.4em; }
   .stage { width: 100%; max-width: 440px; margin: auto; }
+}
+
+.expressions {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.expressions img {
+  position: absolute;
+  width: 0;
+  height: auto;
+  aspect-ratio: auto;
+  opacity: 0;
+  mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent),
+              linear-gradient(transparent, black 10%, black 90%, transparent);
+  mask-composite: intersect;
+}
+@media (prefers-reduced-motion: reduce) {
+  .expressions { display: none; }
 }
