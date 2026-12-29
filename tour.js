@@ -1,48 +1,42 @@
 const gallery = [1, 5, 4, 10, 17, 3, 9, 7, 8, 11, 14, 16];
 const photo = (number, cls = "") =>
   `<img class="${cls}" src="assets/samples/scene_${number}.webp" alt="">`;
-const grid = (items, cls = "") =>
-  `<div class="photos ${cls}">${items.map(n => photo(n)).join("")}</div>`;
-const touch = text => `<b class="tap">${text}</b>`;
-const action = text => `<div class="action">${touch(text)}</div>`;
-const preview = (n, label) => `<div class="file">${photo(n)}<b>${label}</b></div>`;
-const dialog = text => `<div class="confirm">${text}</div>`;
 const scenes = {
   organize: [
-    ["먼저 여행 사진이 있는 폴더를 고르고 ‘일별’을 눌러요.", "콘텐츠 자동 정리", preview(1,"카메라") + grid(gallery.slice(0,6)) + action("일별")],
-    ["폴더를 열어 날짜별로 어떤 사진이 담길지 확인해요.", "정리할 폴더 미리보기", preview(1,"2026-05-04") + grid([1,5,4]) + preview(10,"2026-05-05") + grid([10,17,3]) + action("정리하기")],
-    ["‘정리하기’를 누르고 이동할 사진 수를 확인한 뒤 승인해요.", "콘텐츠 자동 정리", grid(gallery.slice(0,6)) + dialog("사진 6장을 이동할까요?" + touch("확인"))],
-    ["사진이 날짜별 폴더로 옮겨졌어요. 위치 정보가 있으면 도시 이름도 붙일 수 있어요.", "폴더", preview(1,"2026-05-04") + grid([1,5,4]) + preview(10,"2026-05-05") + grid([10,17,3]) + "<b>✓ 사진 6장 이동 완료</b>"]
+    "폴더를 선택하고 ‘일별’을 고른 뒤 ‘다음’을 눌러요.",
+    "날짜별 폴더와 사진 수를 확인하고 ‘정리하기’를 눌러요.",
+    "이동할 사진 수를 확인하고 시스템의 파일 수정 요청을 허용해요.",
+    "사진이 날짜별 폴더로 옮겨졌어요. 위치 정보가 있으면 도시 이름도 붙일 수 있어요.",
   ],
   lock: [
-    ["휴대폰에 화면 잠금을 설정한 뒤 잠글 사진을 열어요.","모든 콘텐츠", grid(gallery,"pick")],
-    ["사진 아래의 자물쇠를 눌러요.","사진", photo(4,"large") + action("잠금")],
-    ["사진 대신 보일 글자를 적고 ‘잠금’을 눌러요.","잠금", photo(4,"large") + dialog("잠금 상태에 표시할 글자<br><strong>생일 선물</strong>" + touch("잠금"))],
-    ["다시 열 때는 본인 확인이 필요해요. 다른 갤러리에서는 원본이 보일 수 있어요.","모든 콘텐츠", '<div class="photos">' + photo(1) + photo(5) + '<b class="covered">생일 선물</b></div>' + grid([10,17,3,9,7,8]) + "<b>열려면 본인 확인이 필요해요</b>"]
+    "휴대폰에 화면 잠금을 설정한 뒤 잠글 사진을 열어요.",
+    "사진 아래의 자물쇠를 눌러요.",
+    "사진 대신 보일 글자를 적고 ‘잠금’을 눌러요.",
+    "다시 열 때는 본인 확인이 필요해요. 다른 갤러리에서는 원본이 보일 수 있어요.",
   ],
   search: [
-    ["갤러리에서 돋보기를 눌러 검색을 열어요.","모든 콘텐츠", grid(gallery) + action("검색")],
-    ["소풍 간 날짜가 가물가물하다면 ‘5월’만 입력해 보세요.","콘텐츠 검색", '<div class="query">5월</div>' + grid([1,5,4,10,17,3,9,7,8])],
-    ["다른 해의 사진도 뜨면 ‘2026년 5월’처럼 연도를 함께 적어요.","콘텐츠 검색", '<div class="query">2026년 5월</div>' + grid([1,5,4,10,17,3])],
-    ["찾던 사진을 열어 보세요. 위치가 기록된 사진은 장소로도 찾을 수 있어요.","2026년 5월", photo(5,"large") + "<b>5월 4일</b>" + grid([1,5,4])]
+    "갤러리에서 돋보기를 눌러 검색을 열어요.",
+    "소풍 간 날짜가 가물가물하다면 ‘5월’만 입력해 보세요.",
+    "다른 해의 사진도 뜨면 ‘2026년 5월’처럼 연도를 함께 적어요.",
+    "찾던 사진을 열어 보세요. 위치가 기록된 사진은 장소로도 찾을 수 있어요.",
   ],
   similar: [
-    ["‘유사한 사진 찾기’를 열면 구도가 비슷한 사진이 모여요.","유사한 사진 찾기", grid([8,8,8],"compare") + "<b>높은 유사도</b>"],
-    ["표정과 구도를 비교해 보세요. 마음에 들면 모두 남겨도 돼요.","유사한 사진 찾기", photo(8,"large") + "<b>대표</b>" + grid([8,8,8],"compare")],
-    ["휴지통에 보낼 사진만 고르고 ‘휴지통 보내기’를 눌러요.","유사한 사진 찾기", grid([8,8,8],"compare chosen") + "<b>1장 선택</b>" + action("휴지통 보내기")],
-    ["선택한 사진 수를 확인한 뒤 휴지통으로 이동을 허용해요.","유사한 사진 찾기", photo(8,"large") + dialog("사진 1장을 휴지통으로 이동할까요?" + touch("허용"))]
+    "‘유사한 사진 찾기’를 열면 구도가 비슷한 사진이 모여요.",
+    "사진을 길게 눌러 확대하고, 표정과 구도를 비교해 보세요.",
+    "휴지통에 보낼 사진만 고르고 ‘휴지통 보내기’를 눌러요.",
+    "선택한 사진 수를 확인한 뒤 휴지통으로 이동을 허용해요.",
   ],
   compress: [
-    ["용량을 줄일 사진을 골라요.","사진 용량 줄이기", grid(gallery,"pick")],
-    ["원하는 화질을 골라요. 기본값은 ‘균형’이에요.","사진 용량 줄이기", photo(4,"large") + touch("균형 · 추천")],
-    ["예상 용량을 확인하고 ‘사진 압축하기’를 눌러요.","사진 용량 줄이기", preview(4,"원본  8 MB") + preview(4,"예상  2 MB") + action("사진 압축하기")],
-    ["작은 사본이 생겼어요. 원본도 남기려면 휴지통으로 보내지 마세요.","사진 용량 줄이기", preview(4,"원본") + preview(4,"사본") + dialog("원본을 휴지통으로 보낼까요?" + touch("취소"))]
+    "용량을 줄일 사진을 골라요.",
+    "화질을 고르고 ‘압축 후 용량 확인하기’를 눌러요.",
+    "예상 용량을 확인하고 ‘사진 압축하기’를 눌러요.",
+    "사본을 만들었어요. 원본도 남기려면 ‘나중에’를 눌러요.",
   ],
   trash: [
-    ["갤러리 메뉴에서 휴지통을 열어요.","갤러리", grid(gallery.slice(0,9)) + action("휴지통")],
-    ["되살릴 사진을 열어 확인해요.","휴지통", grid([14,7,9]) + photo(14,"large")],
-    ["화면 아래 ‘복원’을 눌러요.","휴지통", photo(14,"large") + action("복원")],
-    ["원래 위치에서 사진을 확인해요. 영구 삭제한 사진은 복원할 수 없어요.","모든 콘텐츠", grid([14,1,5,4,10,17,3,9,7]) + "<b>✓ 복원 완료</b>"]
+    "갤러리 메뉴에서 휴지통을 열어요.",
+    "되살릴 사진을 열어 확인해요.",
+    "화면 아래 ‘복원’을 누르고 복원 요청을 확인해요.",
+    "원래 위치에서 사진을 확인해요. 영구 삭제한 사진은 복원할 수 없어요.",
   ]
 };
 
@@ -57,6 +51,7 @@ const noteSteps = {
 
 function createPlayer(container, initial) {
   container.classList.add("player");
+  container.dataset.device ||= "phone";
   container.innerHTML = `
     <div class="device" aria-hidden="true"><div class="screen"></div></div>
     <div class="caption"></div>
@@ -85,13 +80,18 @@ function createPlayer(container, initial) {
     else progress?.pause();
   }
 
+  function renderScreen() {
+    screen.innerHTML = devicePreview(name, index);
+  }
+  container.addEventListener("devicechange", renderScreen);
+
   function show(position) {
     index = position;
     const notes = container.parentElement.querySelectorAll("ol li");
     notes.forEach((item, i) => item.classList.toggle("current-step", i === noteSteps[name][index]));
     finished = false;
-    const [label, title, content] = scenes[name][index];
-    screen.innerHTML = `<div class="frame"><div class="app-title">‹　${title}</div>${content}</div>`;
+    const label = scenes[name][index];
+    renderScreen();
     caption.setAttribute("aria-live", paused ? "polite" : "off");
     const line = document.createElement("span");
     line.textContent = label;
@@ -208,7 +208,9 @@ if (instructions) {
   devices.setAttribute("role", "group");
   devices.setAttribute("aria-label", "시연 기기 선택");
   function setDevice(kind) {
+    if (player.dataset.device === kind) return;
     player.dataset.device = kind;
+    player.dispatchEvent(new Event("devicechange"));
     for (const button of devices.children) {
       button.setAttribute("aria-pressed", String(button.value === kind));
     }
@@ -242,5 +244,5 @@ if (instructions) {
   };
   selectTour("organize");
 
-  player.insertAdjacentHTML("beforeend", "<small>가상 사진을 사용한 시연</small>");
+  player.insertAdjacentHTML("beforeend", "<small>가상 사진으로 재구성한 기기별 시연</small>");
 }

@@ -1,12 +1,3 @@
-const poses = {
-  tram: ["29% 84%", -1.35, .85],
-  haru: ["50% 92%", 1.4, .9],
-  gaeul: ["36% 91%", -1.85, .8],
-  family: ["47% 90%", 1.45, 1.1],
-  dad: ["49% 88%", -1.25, 1.25],
-  moa: ["53% 95%", 1.3, 1.6]
-};
-
 function sceneLayer(parent, className) {
   const element = document.createElement("span");
   element.className = className;
@@ -18,20 +9,8 @@ function animateScene(name, picture, portrait, expressions, duration) {
   const stage = sceneLayer(picture, "scene");
   stage.setAttribute("aria-hidden", "true");
   const timing = {duration, iterations: Infinity};
-  const [pivot, turn, lift] = poses[name];
-  const group = sceneLayer(stage, "pose");
-  const image = portrait.cloneNode();
-  image.alt = "";
-  group.append(image);
-  group.style.transformOrigin = pivot;
-  group.animate([0, 1, -.45, .7, 0].map((lean, i) => ({
-    transform: "translateY(" + [0, -lift, 0, -lift * .8, 0][i] + "%) rotate(" + turn * lean + "deg)",
-    easing: "cubic-bezier(.42,0,.45,1)"
-  })), timing);
-
-  if (name === "tram") group.append(picture.querySelector(".blink").cloneNode());
   if (expressions) {
-    const layer = sceneLayer(group, "expressions");
+    const layer = sceneLayer(stage, "expressions");
     for (const [person, x, y, intervals] of expressions) {
       const face = new Image();
       face.alt = "";

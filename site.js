@@ -62,15 +62,6 @@ swap.hidden = false;
 swap.addEventListener("click", () => {
   scheduleSlide();
   const second = album.classList.toggle("swapped");
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (const photo of album.querySelectorAll("figure")) {
-      const direction = photo.classList.contains("print") ? -1 : 1;
-      photo.animate(
-        [{ translate: "0 0" }, { translate: `${direction * 15}% ${direction * -12}%` }, { translate: "0 0" }],
-        { duration: 520, easing: "ease-in-out" },
-      );
-    }
-  }
   swap.setAttribute("aria-label", second ? "첫날 사진 크게 보기" : "둘째 날 사진 크게 보기");
 });
 
@@ -136,7 +127,6 @@ function scheduleSlide() {
 }
 
 function displaySlide(position) {
-  const direction = position < current ? -1 : 1;
   current = (position + slides.length) % slides.length;
   const [name, title, headline, body, topic, action] = slides[current];
   hero.dataset.slide = name;
@@ -154,8 +144,8 @@ function displaySlide(position) {
   if (!motion.matches) {
     for (const item of [album, heading, description, cta]) {
       item.getAnimations().forEach(animation => animation.cancel());
-      item.animate([{opacity: .15, translate: direction * 45 + "px 0"}, {opacity: 1, translate: "0 0"}],
-        {duration: 650, easing: "cubic-bezier(.2,.75,.22,1)"});
+      item.animate([{opacity: .5}, {opacity: 1}],
+        {duration: 340, easing: "ease-out"});
     }
   }
   mountScene(name);

@@ -231,7 +231,6 @@ footer span { margin-right: auto; }
   footer { gap: 14px; font-size: .83rem; }
 }
 
-
 .permalink { display: inline-block; padding: 0 0 24px; }
 .feature-page { padding-block: 30px; }
 .feature-page h1 { font-size: clamp(2rem, 5vw, 3rem); }
@@ -239,22 +238,13 @@ footer span { margin-right: auto; }
 .feature-page .portrait { border-radius: 18px; width: 260px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slide="tram"] .album figure {
-    transition: transform .52s cubic-bezier(.45,0,.25,1), z-index .52s linear;
-    animation: settle .6s ease-out backwards;
-  }
-  .album .second { animation-delay: .1s; }
   .swap svg { transition: transform .5s ease; }
-  .story-frame, .primary span, summary::after { transition: transform .22s ease; }
+  .primary span, summary::after { transition: transform .22s ease; }
   .primary:is(:hover,:focus-visible) span { transform: translateX(5px); }
-  .card:is(:hover,:focus-visible) .story-frame { transform: translateY(-5px); }
   details[open] > :is(.lesson, p) { animation: reveal .26s ease-out; }
   @media (hover: hover) {
     .swap:hover svg { box-shadow: 0 5px 16px #20182955; }
   }
-}
-@keyframes settle {
-  from { translate: 0 16px; rotate: 4deg; opacity: .55; }
 }
 @keyframes reveal {
   from { transform: translateY(-8px); opacity: .4; }
@@ -312,11 +302,9 @@ footer span { margin-right: auto; }
   mask-image: radial-gradient(ellipse closest-side,black 85%,transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .live[data-slide="tram"] .pose .blink { animation: blink 3.6s steps(1) infinite; }
-  .live[data-slide="tram"] .folder { animation: drift 4s ease-in-out infinite; }
+  .live[data-slide="tram"] .picture > .blink { animation: blink 3.6s steps(1) infinite; }
   .pages button::before { transition: width .25s,opacity .25s; }
   @keyframes blink { 0%, 48%, 54%, 100% {opacity:0} 49%, 53% {opacity:1} }
-  @keyframes drift { 50% { translate: 0 -7px; rotate: 3deg; } }
 }
 @media (min-width: 741px) {
   .hero { padding-block: 24px; grid-template-columns: 49% 51%; }
@@ -350,29 +338,12 @@ footer span { margin-right: auto; }
 }
 .picture, .seascape { position: relative; overflow: hidden; border-radius: 3%; }
 .seascape img { aspect-ratio: 585 / 437; }
-.scene, .pose, .water {
+.scene, .water {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-.pose > img:first-child {
-  width: 100%;
-  height: 100%;
-  border-radius: 0;
-}
-[data-slide="tram"] .pose {
-  mask-image: linear-gradient(90deg, black 46%, transparent 50%);
-}
-[data-slide="gaeul"] .pose {
-  mask-image: linear-gradient(90deg, black 61%, transparent 66%);
-}
-[data-slide="family"] .pose {
-  mask-image: linear-gradient(90deg, black 89%, transparent 96%);
-}
-[data-slide="moa"] .pose {
-  mask-image: linear-gradient(90deg, transparent 11%, black 20% 86%, transparent 94%);
 }
 .scene :is(.petal,.lamp) { position: absolute; }
 .petal {
@@ -387,11 +358,8 @@ footer span { margin-right: auto; }
 @media (prefers-reduced-motion: reduce) {
   .scene { display: none; }
 }
-.picture > .blink { display: none; }
+
 .scene :is(.lamp,.petal) { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .picture:has(.scene) > img:first-child, .picture .scene { scale: 1.064; }
-}
 
 .story-frame { display: block; overflow: hidden; position: relative; }
 .story-art {
@@ -401,9 +369,7 @@ footer span { margin-right: auto; }
   aspect-ratio: 585 / 437;
 }
 .story-art > img { display: block; width: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  .story-art { scale: 1.065; }
-}
+
 @media (max-width: 740px) {
   .card:first-child .story-art { top: -3%; }
 }
