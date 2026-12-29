@@ -241,7 +241,6 @@ details p { margin: 0 0 24px; }
   .album { width: min(100%, 480px); margin: auto; }
   #stories { padding: 32px 0 42px; }
   .heading { margin-bottom: 18px; flex-wrap: wrap; gap: 8px; }
-  .heading a { font-size: .875rem; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
   .card, .card:nth-child(4) { grid-column: auto; }
   .card:first-child { grid-column: span 2; }
@@ -307,7 +306,6 @@ details p { margin: 0 0 24px; }
   font: 700 24px system-ui;
   border-radius: 50%;
 }
-.slides .auto { font-size: .89rem; background: var(--surface); border: 1px solid var(--rule); }
 .pages button { width: 24px; display: grid; place-items: center; }
 .pages button::before { content: ""; width: 8px; height: 8px; background: var(--accent); opacity: .32; border-radius: 9px; }
 .pages [aria-current="true"]::before { width: 22px; opacity: 1; }
@@ -448,7 +446,6 @@ details p { margin: 0 0 24px; }
   background: radial-gradient(ellipse at center, var(--tint), transparent 69%);
 }
 #updates img { border-radius: 25%; width: clamp(78px, 15svh, 128px); height: auto; filter: drop-shadow(0 12px 15px #654b6b20); }
-#updates h2 { font-size: 1.3rem; }
 #updates small {
   margin: 0;
   color: var(--text);

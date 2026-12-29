@@ -3,10 +3,13 @@ const sections = Array.from(document.querySelectorAll("main > section, #contact"
 const navigation = document.querySelectorAll("nav a, .rail a");
 const root = document.documentElement;
 
-new ResizeObserver(() => {
+const layoutObserver = new ResizeObserver(() => {
   root.style.setProperty("--bar", header.offsetHeight + "px");
+  root.style.setProperty("--page-width", root.clientWidth + "px");
   root.classList.add("header-measured");
-}).observe(header);
+});
+layoutObserver.observe(header);
+layoutObserver.observe(root);
 
 function requestedSection() {
   return location.hash.slice(1) || new URLSearchParams(location.search).get("mode");
@@ -28,7 +31,7 @@ function markLocation() {
 function followLink() {
   const id = requestedSection();
   if (!id) return;
-  const topic = Array.from(document.querySelectorAll("[data-topic]")).find(link => link.dataset.topic === id);
+  const topic = Array.from(document.querySelectorAll(".choices a")).find(link => link.dataset.topic === id);
   const target = topic || document.getElementById(id);
   if (!target) return;
   const guide = target.closest("#guide");
@@ -46,6 +49,10 @@ document.addEventListener("click", event => {
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   if (link.hash === "#main") return;
   event.preventDefault();
+  if (link.matches(".card[aria-haspopup=dialog]")) {
+    openStory(link);
+    return;
+  }
   if (link.hash !== location.hash) history.pushState(null, "", link.hash);
   followLink();
 });
@@ -68,7 +75,7 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const hero = document.querySelector(".hero");
 const controls = hero.querySelector(".slides");
 const pages = controls.querySelector(".pages");
-const [back, forward, auto] = controls.querySelectorAll("button");
+const [back, forward] = controls.querySelectorAll("button");
 const heading = hero.querySelector("h1");
 const description = hero.querySelector(".copy p");
 const cta = hero.querySelector(".primary");
@@ -84,7 +91,6 @@ const slides = [
 ];
 const originalAlt = portrait.alt;
 let current = 0;
-let paused = motion.matches;
 let onScreen = false;
 let timer;
 
@@ -93,18 +99,16 @@ const picture = portrait.parentElement;
 let scene;
 function mountScene(name) {
   scene?.remove();
-  scene = motion.matches && paused ? null : animateScene(name, picture, portrait);
+  scene = motion.matches ? null : animateScene(name, picture, portrait);
 }
 
 mountScene(hero.dataset.slide);
 function scheduleSlide() {
   clearTimeout(timer);
   const visible = onScreen && !document.hidden;
-  const running = !paused && visible;
+  const running = !motion.matches && visible;
   hero.classList.toggle("live", running);
   scene?.setPlaying(running);
-  auto.textContent = paused ? "▶" : "Ⅱ";
-  auto.setAttribute("aria-label", paused ? "자동 재생 시작" : "자동 재생 일시정지");
   if (running) timer = setTimeout(() => displaySlide(current + 1), slideDuration);
 }
 
@@ -144,15 +148,9 @@ slides.forEach((slide, n) => {
 controls.hidden = false;
 back.onclick = () => displaySlide(current - 1);
 forward.onclick = () => displaySlide(current + 1);
-auto.onclick = () => {
-  paused = !paused;
-  if (!paused && !scene) scene = animateScene(hero.dataset.slide, picture, portrait);
-  scheduleSlide();
-};
 cta.addEventListener("pointerenter", () => clearTimeout(timer));
 cta.addEventListener("pointerleave", () => scheduleSlide());
 motion.addEventListener("change", () => {
-  paused = motion.matches;
   mountScene(hero.dataset.slide);
   scheduleSlide();
 });
@@ -221,10 +219,23 @@ window.addEventListener("wheel", event => {
 }, {passive: false});
 
 const stories = document.querySelector("#stories");
+const storyDialog = document.querySelector(".story-dialog");
 let pointerCard, activeCard, effects;
 
+function openStory(card) {
+  stopTravel();
+  pointerCard = null;
+  showPhotoStory(card, storyDialog);
+  syncStory();
+}
+
+storyDialog.addEventListener("click", event => {
+  if (event.target === storyDialog || event.target.closest(".story-close")) storyDialog.close();
+});
+storyDialog.addEventListener("close", syncStory);
+
 function syncStory() {
-  const card = document.hidden ? null : pointerCard || stories.querySelector(".card:focus-visible");
+  const card = document.hidden || storyDialog.open ? null : pointerCard || stories.querySelector(".card:focus-visible");
   if (activeCard !== card || motion.matches) {
     effects?.remove();
     effects = null;
@@ -245,6 +256,12 @@ function syncStory() {
 }
 
 for (const card of stories.querySelectorAll(".card")) {
+  if (storyDialog.showModal) {
+    card.setAttribute("aria-haspopup", "dialog");
+    const cue = card.querySelector("small span");
+    cue.setAttribute("aria-hidden", "true");
+    cue.textContent = "›";
+  }
   const image = card.querySelector("img");
   const frame = document.createElement("span");
   frame.className = "story-frame";

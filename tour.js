@@ -53,28 +53,26 @@ function createPlayer(container, initial) {
   container.innerHTML = `
     <div class="device" aria-hidden="true"><div class="screen"></div></div>
     <div class="caption"></div>
-    <div class="timeline"></div>
     <div class="transport">
       <button type="button" aria-label="이전 단계">‹</button>
-      <button type="button" class="play"></button>
+      <div class="timeline" role="group" aria-label="시연 재생 위치"></div>
       <button type="button" aria-label="다음 단계">›</button>
     </div>`;
-  const [prev, play, next] = container.querySelectorAll("button");
+  const [prev, next] = container.querySelectorAll("button");
   const screen = container.querySelector(".screen");
   const caption = container.querySelector(".caption");
   const timeline = container.querySelector(".timeline");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let name, index, visible = false, paused, finished;
+  let name, index, visible = false;
   let progress;
   const interval = 5200;
   container.setAttribute("role", "group");
   container.setAttribute("aria-label", "사용법 시연");
 
   function schedule() {
-    const running = !paused && !finished && visible && !document.hidden;
-    play.textContent = finished ? "다시 보기" : paused ? "▶ 재생" : "Ⅱ 일시정지";
+    const running = visible && !document.hidden && !motion.matches;
     container.classList.toggle("running", running);
-    if (running) progress.play();
+    if (running) progress?.play();
     else progress?.pause();
   }
 
@@ -83,14 +81,14 @@ function createPlayer(container, initial) {
   }
   container.addEventListener("devicechange", renderScreen);
 
-  function show(position) {
-    index = position;
+  function show(position, fraction = 0) {
+    index = (position + scenes[name].length) % scenes[name].length;
+    const elapsed = interval * fraction;
     const notes = container.parentElement.querySelectorAll("ol li");
     notes.forEach((item, i) => item.classList.toggle("current-step", i === noteSteps[name][index]));
-    finished = false;
     const label = scenes[name][index];
     renderScreen();
-    caption.setAttribute("aria-live", paused ? "polite" : "off");
+    caption.setAttribute("aria-live", motion.matches ? "polite" : "off");
     const line = document.createElement("span");
     line.textContent = label;
     if (!motion.matches) {
@@ -101,69 +99,60 @@ function createPlayer(container, initial) {
         const glyph = document.createElement("span");
         glyph.textContent = letter;
         glyph.setAttribute("aria-hidden", "true");
-        glyph.style.animationDelay = i * Math.min(56, 2100 / letters.length) + "ms";
+        glyph.style.animationDelay = (i * Math.min(56, 2100 / letters.length) - elapsed) + "ms";
         return glyph;
       }));
     }
     caption.replaceChildren(line);
     container.dataset.topic = name;
-    timeline.innerHTML = scenes[name].map((_, i) =>
-      `<i class="${i <= index ? "filled" : ""}"></i>`).join("");
-    prev.disabled = index === 0;
-    next.disabled = index === scenes[name].length - 1;
-    progress?.cancel();
-    const segment = timeline.children[index];
-    if (motion.matches && paused) {
+    if (progress) {
+      progress.onfinish = null;
+      progress.cancel();
       progress = null;
-      schedule();
-      return;
     }
-    progress = segment.animate(
-      motion.matches ? [] : [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-      { duration: interval, fill: "both" },
-    );
-    progress.onfinish = () => {
-      if (index + 1 < scenes[name].length) show(index + 1);
-      else {
-        finished = true;
-        container.classList.remove("running");
-        play.textContent = "다시 보기";
+    Array.from(timeline.children).forEach((button, i) => {
+      button.classList.toggle("filled", i <= index);
+      button.setAttribute("aria-current", i === index ? "step" : "false");
+    });
+    if (!motion.matches) {
+      progress = timeline.children[index].firstElementChild.animate(
+        [{transform: "scaleX(0)"}, {transform: "scaleX(1)"}],
+        {duration: interval, fill: "both"}
+      );
+      progress.currentTime = elapsed;
+      progress.onfinish = () => show(index + 1);
+      for (const animation of screen.querySelector(".aim")?.getAnimations({subtree:true}) || []) {
+        animation.currentTime = elapsed;
       }
-    };
+    }
     schedule();
   }
 
   function load(key) {
     name = key;
-    paused = motion.matches;
+    timeline.replaceChildren(...scenes[name].map((label, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", (i + 1) + "단계 · " + label);
+      button.append(document.createElement("i"));
+      button.onclick = event => {
+        const rect = button.getBoundingClientRect();
+        const fraction = event.detail ? (event.clientX - rect.left) / rect.width : 0;
+        show(i, Math.max(0, Math.min(.999, fraction)));
+      };
+      return button;
+    }));
     show(0);
   }
-
-  function step(delta) {
-    paused = true;
-    show(index + delta);
-  }
-  prev.onclick = () => step(-1);
-  next.onclick = () => step(1);
-  play.onclick = () => {
-    if (finished || !progress) {
-      paused = false;
-      show(finished ? 0 : index);
-    } else {
-      paused = !paused;
-      schedule();
-    }
-  };
+  prev.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
   load(initial);
   new IntersectionObserver(entries => {
     visible = entries[entries.length - 1].intersectionRatio >= .5;
     schedule();
   }, { threshold: .5 }).observe(container);
   document.addEventListener("visibilitychange", schedule);
-  motion.addEventListener("change", () => {
-    paused = motion.matches;
-    show(index);
-  });
+  motion.addEventListener("change", () => show(index));
   return load;
 }
 
