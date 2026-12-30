@@ -251,11 +251,11 @@
   .story-lines { min-height: 142px; }
   .story-lines p { font-size: .92rem; }
 }
-@media (max-height: 550px) and (min-width: 590px) {
+@media (max-height: 600px) and (min-width: 560px) {
   .story-dialog { width: min(96vw, 900px); }
   .story-content {
     display: grid;
-    grid-template-columns: min(54%, 116dvh) 1fr;
+    grid-template-columns: min(54%, 116dvh, 100% - 284px) 1fr;
     grid-template-rows: auto 1fr auto;
     column-gap: 14px;
     padding: 10px;
