@@ -1,6 +1,6 @@
 function devicePreview(topic, step, device) {
   const icon = (key, aim = false) =>
-    `<span class="symbol${aim ? " aim" : ""}"><img alt="" src="assets/ui/${key}.png"></span>`;
+    `<span class="symbol${aim ? " aim" : ""}"><img loading="lazy" alt="" src="assets/ui/${key}.png"></span>`;
   const header = title => `<div class="bar">${icon("arrow_back")}<b>${title}</b>${topic === "search" ? icon("close") : ""}</div>`;
   const galleryBar = () => `<div class="bar gallery-bar">${device === "tablet" ? "" : icon("menu")}<b>모든 콘텐츠</b>${icon("search_empty", topic === "search")}${icon("viewer_more")}</div>`;
   const destinations = [

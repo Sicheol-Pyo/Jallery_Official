@@ -154,7 +154,7 @@ function createPlayer(container, initial) {
   new IntersectionObserver(entries => {
     visible = entries[entries.length - 1].intersectionRatio >= .5;
     schedule();
-  }, { threshold: .5 }).observe(container);
+  }, { threshold: .5 }).observe(matchMedia("(pointer: coarse)").matches ? screen : container);
   document.addEventListener("visibilitychange", schedule);
   motion.addEventListener("change", () => show(index));
   return load;

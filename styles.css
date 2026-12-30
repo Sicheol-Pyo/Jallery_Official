@@ -443,6 +443,7 @@ details p { margin: 0 0 24px; }
 
 .story-frame { display: block; overflow: hidden; position: relative; box-shadow: 0 6px 15px #40280e11; }
 .story-art { display: block; position: relative; height: 100%; }
+#stories.defer-photos .card img[loading="lazy"] { display: none; }
 .story-art > img, .story-art .performance {
   display: block;
   width: 100%;
@@ -647,6 +648,17 @@ input, textarea, [contenteditable=true], .destination b {
 @media (max-width: 740px) {
   header nav { gap: 4px; }
   header nav:lang(en) { font-size: clamp(.68rem, 3.25vw, .88rem); }
+}
+@media (max-width: 740px), (pointer: coarse) and (max-height: 550px) {
+  header nav a {
+    display: grid;
+    place-items: center;
+    flex: 1 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  header nav a::after { inset-inline: 12%; }
 }
 @media (min-width: 741px) and (max-width: 900px) {
   header .logo { width: 110px; }
