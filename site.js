@@ -91,14 +91,6 @@ const slides = [
   ["family", "엄마와 아들의 피크닉", "닮은 듯 다른<br><em>우리의 웃음</em>", "‘유사한 사진 찾기’에서 사진을 길게 눌러<br>두 사람의 표정을 크게 비교합니다.", "similar", "비슷한 사진 비교하기"],
   ["dad", "아빠의 휴대폰이 가득 찬 이유", "성장 사진으로 가득 찬<br><em>아빠의 휴대폰</em>", "‘사진 용량 줄이기’에서 화질을 고르고<br>예상 용량을 확인한 뒤 압축합니다.", "compress", "용량 줄이는 법 보기"]
 ];
-const playback = controls.querySelector(".playback");
-let paused = false;
-playback.onclick = () => {
-  paused = !paused;
-  playback.textContent = paused ? "▶" : "Ⅱ";
-  playback.setAttribute("aria-label", t(paused ? "자동 재생 시작" : "자동 재생 일시정지"));
-  scheduleSlide();
-};
 let current = 0;
 let onScreen = false;
 let timer;
@@ -131,8 +123,7 @@ function mountScene(name) {
 mountScene(hero.dataset.slide);
 function scheduleSlide() {
   clearTimeout(timer);
-  playback.hidden = motion.matches;
-  const running = !paused && onScreen && !document.hidden && !motion.matches;
+  const running = onScreen && !document.hidden && !motion.matches;
   hero.classList.toggle("live", running);
   scene?.setPlaying(running);
   if (running && !cta.matches(":focus-visible") && !(matchMedia("(hover: hover)").matches && cta.matches(":hover"))) {
@@ -146,7 +137,7 @@ function showMessage() {
   heading.innerHTML = headline;
   description.innerHTML = body;
   cta.href = "#" + topic;
-  cta.firstChild.textContent = action + " ";
+  cta.textContent = action;
 }
 
 function showAlbum() {
@@ -327,7 +318,7 @@ for (const card of stories.querySelectorAll(".card")) {
     card.setAttribute("aria-haspopup", "dialog");
     const cue = card.querySelector("small span");
     cue.setAttribute("aria-hidden", "true");
-    cue.textContent = "›";
+    cue.replaceChildren();
   }
   const image = card.querySelector("img");
   const frame = document.createElement("span");

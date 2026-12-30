@@ -66,9 +66,9 @@ function createPlayer(container, initial) {
     <div class="device" aria-hidden="true"><div class="screen"></div></div>
     <div class="caption"></div>
     <div class="transport">
-      <button type="button" aria-label="이전 단계">‹</button>
+      <button type="button" class="step-arrow previous" aria-label="이전 단계"></button>
       <div class="timeline" role="group" aria-label="시연 재생 위치"></div>
-      <button type="button" aria-label="다음 단계">›</button>
+      <button type="button" class="step-arrow" aria-label="다음 단계"></button>
     </div>`;
   const [prev, next] = container.querySelectorAll("button");
   const screen = container.querySelector(".screen");

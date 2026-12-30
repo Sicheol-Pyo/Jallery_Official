@@ -12,17 +12,17 @@
   <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
   <link rel="icon" href="assets/app-icon.png">
   <script src="theme.js?v=sand"></script>
-  <link rel="stylesheet" href="styles.css?v=jelly11">
-  <link rel="stylesheet" href="tour.css?v=jelly11">
-  <script src="translations.js?v=jelly11" defer></script>
-  <script src="locale.js?v=jelly11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=palette12">
+  <link rel="stylesheet" href="tour.css?v=palette12">
+  <script src="translations.js?v=palette12" defer></script>
+  <script src="locale.js?v=palette12" defer></script>
   <script src="device-demo.js?v=brand10" defer></script>
-  <script src="tour.js?v=brand10" defer></script>
+  <script src="tour.js?v=palette12" defer></script>
   <script src="water.js?v=brand10" defer></script>
   <script src="scene.js?v=brand10" defer></script>
-  <script src="story-pages.js?v=brand10" defer></script>
-  <script src="site.js?v=brand10" defer></script>
-  <script src="inquiry.js?v=features7" defer></script>
+  <script src="story-pages.js?v=palette12" defer></script>
+  <script src="site.js?v=palette12" defer></script>
+  <script src="inquiry.js?v=palette12" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
 <body>
@@ -50,7 +50,7 @@
     </div>
   </header>
   <a class="to-top" href="#about" aria-label="맨 위로" title="맨 위로" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M6 14l6-6 6 6M12 8v12"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M6 14l6-6 6 6M12 8v12"/></svg>
   </a>
   <aside class="rail" aria-label="페이지 위치">
     <a href="#about"><span>홈</span></a>
@@ -61,28 +61,44 @@
   </aside>
   <main id="main">
     <section id="about" class="welcome wrap" aria-labelledby="slogan">
+      <div class="jelly-lights" aria-hidden="true">
+        <i class="orb"></i><i class="orb"></i><i class="orb"></i><i class="orb"></i>
+        <i class="glint"></i><i class="glint"></i><i class="glint"></i><i class="glint"></i>
+      </div>
       <img class="hero-logo" src="assets/brand/logo.webp" width="1984" height="492" alt="Jallery" fetchpriority="high">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
-          <filter id="night-lettering" color-interpolation-filters="sRGB">
-            <feColorMatrix values=".72 0 .24 0 .54
-                                   -.86 1.48 .15 0 .55
-                                   -.66 .12 .62 0 .77
-                                    0 0 0 1 0"/>
+          <filter id="lettering-depth" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+            <feFlood result="ink"/>
+            <feFlood result="coral"/>
+            <feFlood result="teal"/>
+            <feFlood result="sky"/>
+            <feFlood result="orange"/>
+            <feMerge result="palette">
+              <feMergeNode in="ink"/>
+              <feMergeNode in="coral"/>
+              <feMergeNode in="teal"/>
+              <feMergeNode in="sky"/>
+              <feMergeNode in="orange"/>
+            </feMerge>
+            <feColorMatrix in="SourceGraphic" result="relief" values="-.47 .79 .78 0 .14
+                                                                     -.47 .79 .78 0 .14
+                                                                     -.47 .79 .78 0 .14
+                                                                        0 0 0 0 1"/>
+            <feBlend in="relief" in2="palette" mode="hard-light"/>
+            <feComposite in2="SourceAlpha" operator="in"/>
           </filter>
         </defs>
       </svg>
       <h1 id="slogan">J처럼 정리하고, 사진 관리는 더 편하게.</h1>
-      <a class="see-features" href="#features" aria-label="소개로 이동">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="m7 12 9 9 9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <a class="see-features step-arrow" href="#features" aria-label="소개로 이동"></a>
     </section>
     <section class="hero wrap" id="features" data-slide="haru" aria-label="Jallery 사진 이야기" aria-roledescription="슬라이드 쇼">
       <div class="copy">
         <div class="intro-message">
           <h2>마음에 든 사진은<br><em>즐겨찾기</em>에 담습니다</h2>
           <p>사진 아래 별표를 누르면<br>즐겨찾기에서 바로 다시 볼 수 있습니다.</p>
-          <a class="primary" href="#favorite">즐겨찾기 사용법 보기 <span>→</span></a>
+          <a class="primary" href="#favorite">즐겨찾기 사용법 보기</a>
         </div>
       </div>
       <div class="stage">
@@ -90,10 +106,9 @@
         <figure class="print"><div class="picture"><img src="assets/haru-hd.webp" width="1448" height="1086" alt="바닷가에서 여행 사진을 찍은 하루와 친구들"></div><figcaption>하루와 친구들</figcaption></figure>
       </div>
       <div class="slides" hidden>
-        <button type="button" aria-label="이전 이야기">‹</button>
+        <button type="button" class="step-arrow previous" aria-label="이전 이야기"></button>
         <span class="pages"></span>
-        <button type="button" aria-label="다음 이야기">›</button>
-        <button type="button" class="playback" aria-label="자동 재생 일시정지">Ⅱ</button>
+        <button type="button" class="step-arrow" aria-label="다음 이야기"></button>
       </div>
       </div>
     </section>
@@ -140,7 +155,7 @@
               <ol><li>콘텐츠 자동 정리에서 ‘정리할 콘텐츠 확인하기’를 누릅니다. 여행 사진이 있는 폴더를 고르고 ‘일별’을 선택한 뒤 ‘다음’을 누릅니다.</li><li>미리보기에서 폴더를 누르면 이동할 사진을 확인할 수 있습니다. 위치 정보 사용을 켜면 위치가 기록된 사진의 폴더 이름에 도시가 표시됩니다.</li><li>‘정리하기’를 누르고 안내 창에서 확인하면 사진이 이동합니다. 기기에서 추가 승인을 요청할 수 있습니다.</li></ol>
             </div>
           </div>
-          <a class="permalink" href="organize.html">날짜별 정리 안내만 보기 →</a>
+          <a class="permalink" href="organize.html">날짜별 정리 안내만 보기</a>
         </details>
         <details id="favorite">
           <summary>즐겨찾기</summary>
@@ -165,7 +180,7 @@
               <ol><li>갤러리에서 돋보기를 누르고 ‘5월’을 입력합니다.</li><li>다른 해에 찍은 사진도 보이면 ‘2026년 5월’처럼 연도를 함께 입력합니다.</li><li>파일 이름으로도 검색할 수 있습니다. 위치가 기록된 사진은 장소로도 찾을 수 있습니다.</li></ol>
             </div>
           </div>
-          <a class="permalink" href="search.html">소풍 사진 찾는 법 자세히 보기 →</a>
+          <a class="permalink" href="search.html">소풍 사진 찾는 법 자세히 보기</a>
         </details>
         <details id="similar">
           <summary>유사한 사진 찾기</summary>
@@ -174,7 +189,7 @@
               <ol><li>유사한 사진 찾기를 열면 비슷한 구도의 사진이 한데 모입니다.</li><li>사진을 비교한 뒤 휴지통에 보낼 사진만 고릅니다. 모두 남기려면 선택하지 않습니다.</li><li>내용이 같은 파일만 찾을 때는 중복 찾기를 이용합니다.</li></ol>
             </div>
           </div>
-          <a class="permalink" href="similar.html">유사 사진 안내만 보기 →</a>
+          <a class="permalink" href="similar.html">유사 사진 안내만 보기</a>
         </details>
         <details id="compress">
           <summary>사진 용량 줄이기</summary>
@@ -202,9 +217,9 @@
         <p></p>
       </div>
       <div class="story-controls">
-        <button type="button" class="story-prev">‹ 이전</button>
+        <button type="button" class="story-prev">이전</button>
         <span class="story-count"></span>
-        <button type="button" class="story-next">다음 ›</button>
+        <button type="button" class="story-next">다음</button>
       </div>
     </div>
   </dialog>

@@ -54,6 +54,19 @@ function translateTree(element) {
     lettering.alt = slogan.textContent;
     lettering.fetchPriority = "high";
     lettering.onload = () => slogan.replaceChildren(lettering);
+    const wordBounds = {
+      ko: {coral: [0, 0, .204, .55], teal: [.429, 0, 1, .55], sky: [0, .55, .224, 1], orange: [.54, .55, 1, 1]},
+      en: {teal: [0, 0, .206, 1], sky: [.206, 0, .527, 1], orange: [.773, 0, 1, 1]},
+      ja: {sky: [0, 0, .234, .5], teal: [.707, 0, 1, .5], orange: [.338, .5, 1, 1]},
+      zh: {teal: [.5245, 0, 1, .5], sky: [.315, .5, .664, 1], orange: [.664, .5, 1, 1]}
+    };
+    for (const region of document.querySelectorAll('#lettering-depth feFlood:not([result="ink"])')) {
+      const [left, top, right, bottom] = wordBounds[select.value][region.getAttribute("result")] || [0, 0, 0, 0];
+      region.setAttribute("x", left);
+      region.setAttribute("y", top);
+      region.setAttribute("width", right - left);
+      region.setAttribute("height", bottom - top);
+    }
     lettering.src = "assets/brand/" + select.value + ".webp";
   }
   document.title = t(document.title);

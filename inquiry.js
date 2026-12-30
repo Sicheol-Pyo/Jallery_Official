@@ -47,9 +47,9 @@
   dialog.setAttribute("aria-labelledby", "inquiry-heading");
   dialog.innerHTML = `
     <div class="inquiry-head">
-      <button type="button" class="return">← 이전</button>
+      <button type="button" class="return">이전으로</button>
       <span class="step"></span>
-      <button type="button" class="dismiss" aria-label="문의 닫기">×</button>
+      <button type="button" class="dismiss" aria-label="문의 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
     <h2 id="inquiry-heading" tabindex="-1"></h2>
     <div class="options"></div>

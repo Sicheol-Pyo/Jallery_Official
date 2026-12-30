@@ -168,7 +168,7 @@ function showPhotoStory(card, dialog, initial = 0) {
     }
     dialog.querySelector(".story-count").textContent = (index + 1) + " / " + pages.length;
     prev.disabled = index === 0;
-    next.textContent = index === pages.length - 1 ? t("사용법 보기") : t("다음 ›");
+    next.textContent = index === pages.length - 1 ? t("사용법 보기") : t("다음");
   }
 
   prev.onclick = () => display(index - 1);

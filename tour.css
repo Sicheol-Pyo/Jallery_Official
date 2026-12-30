@@ -357,16 +357,6 @@ li.current-step { background: var(--sky); color: var(--ink); }
 .timeline button::before { opacity: .22; }
 .timeline button:not(.filled) i { display: none; }
 .timeline button:is(:hover,:focus-visible)::before { opacity: .5; }
-.transport > button {
-  background: var(--surface);
-  color: var(--ink);
-  width: 44px;
-  height: 44px;
-  font: 700 22px system-ui;
-  cursor: pointer;
-  border: 0;
-  border-radius: 24px;
-}
 @media (prefers-reduced-motion: no-preference) {
   .rail a, .choices a { transition: background-color .25s, color .25s; }
   .frame { animation: appear .28s ease-out; }
@@ -447,9 +437,10 @@ li.current-step { background: var(--sky); color: var(--ink); }
   box-shadow: inset 0 1px 1px #fff9;
 }
 :root[data-theme="light"] .primary {
+  --button-tone: var(--tone, var(--accent));
   color: #fffaf0;
-  background: linear-gradient(115deg, var(--tone), color-mix(in srgb, var(--tone) 72%, #14263d));
-  box-shadow: inset 0 1px 1px #ffffff40, 0 8px 20px color-mix(in srgb, var(--tone) 17%, transparent);
+  background: linear-gradient(115deg, var(--button-tone), color-mix(in srgb, var(--button-tone) 72%, #14263d));
+  box-shadow: inset 0 1px 1px #ffffff40, 0 8px 20px color-mix(in srgb, var(--button-tone) 17%, transparent);
 }
 :root[data-theme="light"] #guide {
   background:
@@ -716,6 +707,68 @@ li.current-step { background: var(--sky); color: var(--ink); }
   padding-block: 32px clamp(84px, 13svh, 150px);
   gap: clamp(26px, 4.4svh, 54px);
 }
+.jelly-lights {
+  position: absolute;
+  inset: 6% 0 15%;
+  margin-inline: auto;
+  width: min(100%, 114svh, 1100px);
+  pointer-events: none;
+}
+[data-theme="dark"] .jelly-lights {
+  background: radial-gradient(ellipse 48% 49% at center, #51548640, transparent);
+}
+.jelly-lights i {
+  position: absolute;
+  width: clamp(12px, var(--size), 68px);
+  aspect-ratio: 1;
+  color: var(--hue);
+}
+.orb {
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 14% 10% at 30% 21%, #fffffff2 12%, transparent 100%),
+    radial-gradient(circle at 57% 69%, #ffffff73, transparent 36%),
+    radial-gradient(circle at 40% 38%, #ffffff70, transparent 68%),
+    color-mix(in srgb, currentColor 40%, transparent);
+  box-shadow:
+    inset 2px 2px 3px #ffffffb8,
+    inset -3px -4px 7px color-mix(in srgb, currentColor 65%, transparent),
+    0 6px 14px color-mix(in srgb, currentColor 16%, transparent);
+}
+.glint {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 0Q18 14 32 16Q18 18 16 32Q14 18 0 16Q14 14 16 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.jelly-lights i:nth-child(1) { --hue: #ff8790; --size: 5.1%; top: 12%; left: 10%; }
+.jelly-lights i:nth-child(2) { --hue: #50c7fa; --size: 3.2%; top: 5%; right: 18%; }
+.jelly-lights i:nth-child(3) { --hue: #47d6b1; --size: 3.8%; bottom: 18%; left: 7%; }
+.jelly-lights i:nth-child(4) { --hue: #ad8dfc; --size: 6.4%; bottom: 13%; right: 8%; }
+.jelly-lights i:nth-child(5) { --hue: #ffbd48; --size: 3.3%; top: 21%; right: 8%; }
+.jelly-lights i:nth-child(6) { --hue: #ff9c66; --size: 2.6%; bottom: 7%; left: 21%; }
+.jelly-lights i:nth-child(7) { --hue: #73b6fc; --size: 1.9%; top: 28%; left: 5%; }
+.jelly-lights i:nth-child(8) { --hue: #fb8e94; --size: 2.1%; bottom: 9%; right: 17%; }
+.welcome .hero-logo, .welcome h1 { position: relative; }
+@media (max-aspect-ratio: 5/4), (max-width: 840px) {
+  .jelly-lights { inset-block: 3% 12%; }
+  .jelly-lights i:nth-child(1) { top: 7%; }
+  .jelly-lights i:nth-child(3) { bottom: 11%; }
+  .jelly-lights i:nth-child(4) { bottom: 8%; }
+  .jelly-lights i:nth-child(5) { top: 12%; }
+  .jelly-lights i:nth-child(7) { top: 15%; }
+}
+@media (max-height: 550px) { .jelly-lights { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome .hero-logo { animation: brand-arrival .66s ease-out both; }
+  .welcome h1 { animation: brand-arrival .58s .18s ease-out both; }
+  .orb { animation: drift 6s ease-in-out infinite alternate; }
+  .glint { animation: twinkle 3.6s ease-in-out infinite alternate; }
+  .jelly-lights i:nth-child(even) { animation-delay: -3s; }
+  .jelly-lights i:nth-child(3n) { animation-delay: -1.5s; }
+  :root:not([data-section="about"]) .jelly-lights i { animation-play-state: paused; }
+  @keyframes brand-arrival { from { opacity: 0; translate: 0 8px; } }
+  @keyframes drift { from { translate: -2px 5px; } to { translate: 2px -6px; } }
+  @keyframes twinkle { from { opacity: .38; scale: .75; } to { opacity: 1; scale: 1.08; } }
+}
 .welcome .hero-logo { width: min(89%, 67svh, 630px); margin: 0; }
 .welcome h1 {
   width: min(94%, 63svh, 586px);
@@ -726,25 +779,25 @@ li.current-step { background: var(--sky); color: var(--ink); }
 }
 .welcome h1 img { width: 100%; }
 .welcome h1:lang(en) { width: min(98%, 78svh, 740px); }
-[data-theme="dark"] .welcome h1 img {
-  filter: url("#night-lettering");
-}
+#lettering-depth [result="ink"] { flood-color: #2f4050; }
+#lettering-depth [result="coral"] { flood-color: #ee4654; }
+#lettering-depth [result="teal"] { flood-color: #008575; }
+#lettering-depth [result="sky"] { flood-color: #1175c8; }
+#lettering-depth [result="orange"] { flood-color: #d55b0a; }
+[data-theme="dark"] #lettering-depth [result="ink"] { flood-color: #fff5e5; }
+[data-theme="dark"] #lettering-depth [result="coral"] { flood-color: #ff747f; }
+[data-theme="dark"] #lettering-depth [result="teal"] { flood-color: #5ee3bb; }
+[data-theme="dark"] #lettering-depth [result="sky"] { flood-color: #6dc8ff; }
+[data-theme="dark"] #lettering-depth [result="orange"] { flood-color: #ffb052; }
+#slogan img { filter: url("#lettering-depth"); }
 .see-features {
-  display: grid;
-  place-items: center;
   position: absolute;
   bottom: clamp(16px, 5svh, 60px);
   width: 56px;
   height: 56px;
-  border-radius: 50%;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--surface) 65%, transparent);
 }
-.see-features:hover { background: var(--surface); }
-@media (prefers-reduced-motion: no-preference) {
-  .see-features svg { animation: invite 2.6s ease-in-out infinite; }
-  @keyframes invite { 50% { transform: translateY(5px); } }
-}
+.see-features::before { transform: rotate(90deg); }
+
 .home .copy h2 { margin-block: 16px; }
 @media (max-width: 740px) {
   .welcome .hero-logo { width: min(95%, 74svh); }
