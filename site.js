@@ -4,11 +4,15 @@ const navigation = document.querySelectorAll("nav a, .rail a");
 const root = document.documentElement;
 let sectionStarts;
 
-const layoutObserver = new ResizeObserver(() => {
+function measureLayout() {
   root.style.setProperty("--bar", header.offsetHeight + "px");
   root.style.setProperty("--page-width", root.clientWidth + "px");
-  root.classList.add("header-measured");
   measureSections();
+}
+
+const layoutObserver = new ResizeObserver(() => {
+  measureLayout();
+  root.classList.add("header-measured");
 });
 layoutObserver.observe(header);
 layoutObserver.observe(root);
@@ -87,7 +91,6 @@ let wheelTarget;
 function finishScroll() {
   scrolling = false;
   wheelTarget = null;
-  root.classList.remove("scrolling");
   scheduleSlide();
   syncStory();
 }
@@ -95,7 +98,6 @@ function finishScroll() {
 function trackScroll() {
   if (!scrolling) {
     scrolling = true;
-    root.classList.add("scrolling");
     scheduleSlide();
     syncStory();
   }
@@ -140,19 +142,7 @@ function mountScene(name) {
   scene?.remove();
   scene = null;
   if (!onScreen || scrolling || document.hidden || motion.matches) return;
-  if (name === "moa" || name === "dad") {
-    const layer = sceneLayer(picture, "scene");
-    addAtmosphere(name, layer, true);
-    scene = {
-      remove: () => layer.remove(),
-      setPlaying(active) {
-        for (const animation of layer.getAnimations({subtree: true})) {
-          if (active) animation.play();
-          else animation.pause();
-        }
-      }
-    };
-  } else scene = animateScene(name, picture, portrait);
+  scene = animateScene(name, picture, portrait);
 }
 
 function scheduleSlide() {
@@ -286,6 +276,21 @@ window.addEventListener("wheel", event => {
 const stories = document.querySelector("#stories");
 const storyDialog = document.querySelector(".story-dialog");
 let pointerCard, effects, fadingEffects;
+let previewCard, previewScene, previewTimer;
+
+function previewStory(card) {
+  if (previewCard === card) return;
+  clearTimeout(previewTimer);
+  previewScene?.remove();
+  previewScene = null;
+  previewCard = card;
+  if (!card) return;
+  previewTimer = setTimeout(() => {
+    const artwork = card.querySelector(".story-art");
+    previewScene = animateScene(card.dataset.story, artwork, artwork.querySelector("img"), true);
+    previewScene.setPlaying(true);
+  }, 90);
+}
 
 function openStory(card, initial) {
   pointerCard = null;
@@ -300,6 +305,7 @@ storyDialog.addEventListener("close", syncStory);
 
 function syncStory() {
   const visible = !scrolling && !document.hidden && !storyDialog.open && root.dataset.section === "stories";
+  previewStory(visible && !motion.matches ? pointerCard : null);
   const card = visible ? pointerCard || stories.querySelector(".card:focus-visible") : null;
   const name = card?.dataset.story;
   if (name) stories.dataset.story = name;
@@ -359,4 +365,4 @@ for (const card of stories.querySelectorAll(".card")) {
 }
 document.addEventListener("visibilitychange", syncStory);
 motion.addEventListener("change", syncStory);
-measureSections();
+measureLayout();

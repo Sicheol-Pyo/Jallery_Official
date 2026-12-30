@@ -19,6 +19,9 @@
   top: 0;
   z-index: 4;
 }
+@media (min-height: 551px) {
+  .home .language select { scroll-margin-top: calc(-1 * var(--bar)); }
+}
 .home header::before {
   content: "";
   position: absolute;

@@ -120,9 +120,22 @@ function storyBackdrop(parent, name) {
   return stage;
 }
 
-function animateScene(name, picture, portrait) {
+function animateScene(name, picture, portrait, thumbnail = false) {
   const stage = sceneLayer(picture, "scene");
   stage.setAttribute("aria-hidden", "true");
+  if (name === "moa" || name === "dad") {
+    stage.classList.add("illustrated");
+    addAtmosphere(name, stage, true);
+    return {
+      remove: () => stage.remove(),
+      setPlaying(active) {
+        for (const animation of stage.getAnimations({subtree: true})) {
+          if (active) animation.play();
+          else animation.pause();
+        }
+      }
+    };
+  }
   const clip = document.createElement("video");
   clip.className = "performance";
   clip.defaultMuted = clip.muted = clip.loop = clip.playsInline = true;
@@ -132,9 +145,9 @@ function animateScene(name, picture, portrait) {
   clip.addEventListener("error", () => clip.classList.remove("ready"));
   stage.append(clip);
 
-  addAtmosphere(name, stage, false);
+  if (!thumbnail) addAtmosphere(name, stage, false);
   const surfaces = [];
-  if (waterRegions[name]) surfaces.push(waterSurface(stage, portrait, name));
+  if (!thumbnail && waterRegions[name]) surfaces.push(waterSurface(stage, portrait, name));
   if (name === "tram") {
     const coast = document.querySelector(".seascape");
     surfaces.push(waterSurface(coast, coast.querySelector("img"), "coast"));
