@@ -83,7 +83,6 @@
   .home header > .header-actions { justify-self: end; }
   .home .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home .copy { padding: 0; text-align: center; }
-  .home .hero-logo { margin-inline: auto; }
   .home .copy h2 { font-size: clamp(1.75rem, 3.35vw, 3.5rem); }
   .home .copy p { padding-inline: 10px; font-size: clamp(.93rem, 1.25vw, 1.12rem); }
 }
@@ -715,20 +714,21 @@ li.current-step { background: var(--sky); color: var(--ink); }
   justify-content: center;
   text-align: center;
   padding-block: 32px clamp(84px, 13svh, 150px);
-  gap: clamp(18px, 5svh, 54px);
+  gap: clamp(26px, 4.4svh, 54px);
 }
-.welcome .hero-logo { width: min(87%, 62svh, 588px); margin: 0; }
+.welcome .hero-logo { width: min(89%, 67svh, 630px); margin: 0; }
 .welcome h1 {
-  font-size: clamp(1.85rem, min(7.5vw, 8.2svh), 5.1rem);
-  line-height: 1.24;
-  letter-spacing: -.035em;
+  width: min(94%, 63svh, 586px);
+  font-size: clamp(1.6rem, 5.2vw, 3.8rem);
   margin: 0;
   word-break: keep-all;
   text-wrap: balance;
 }
-.welcome h1 span { display: block; }
-.welcome h1:lang(ko) span:first-child::first-letter { color: #bd394e; }
-[data-theme="dark"] .welcome h1:lang(ko) span:first-child::first-letter { color: #ff9b9b; }
+.welcome h1 img { width: 100%; }
+.welcome h1:lang(en) { width: min(98%, 78svh, 740px); }
+[data-theme="dark"] .welcome h1 img {
+  filter: url("#night-lettering");
+}
 .see-features {
   display: grid;
   place-items: center;
@@ -747,14 +747,12 @@ li.current-step { background: var(--sky); color: var(--ink); }
 }
 .home .copy h2 { margin-block: 16px; }
 @media (max-width: 740px) {
-  .home nav { gap: 4px; justify-content: space-between; }
-  .home nav:lang(en) { font-size: clamp(.68rem, 3.25vw, .88rem); }
-  .welcome h1 { font-size: clamp(1.65rem, 8.7vw, 3rem); }
-  .welcome h1:is(:lang(zh),:lang(ja)) { font-size: min(8vw, 3rem); }
+  .welcome .hero-logo { width: min(95%, 74svh); }
+  .welcome h1 { width: min(100%, 70svh); }
 }
 @media (max-height: 550px) {
   .welcome .hero-logo { width: min(55%, 48svh); }
-  .welcome h1 { font-size: min(7vw, 7svh); }
+  .welcome h1, .welcome h1:lang(en) { width: min(86%, 60svh); font-size: min(7vw, 7svh); }
   .welcome { padding-block: 12px 64px; gap: 8px; }
   .see-features { bottom: 4px; }
 }

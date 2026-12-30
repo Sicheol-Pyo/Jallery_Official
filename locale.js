@@ -49,13 +49,12 @@ function translateTree(element) {
   control.hidden = false;
   translateTree(document.body);
   const slogan = document.querySelector("#slogan");
-  if (slogan && select.value !== "en") {
-    const parts = slogan.textContent.split(/(?<=[,，。])\s*/u).filter(Boolean);
-    slogan.replaceChildren(...parts.map(part => {
-      const line = document.createElement("span");
-      line.textContent = part;
-      return line;
-    }));
+  if (slogan) {
+    const lettering = new Image();
+    lettering.alt = slogan.textContent;
+    lettering.fetchPriority = "high";
+    lettering.onload = () => slogan.replaceChildren(lettering);
+    lettering.src = "assets/brand/" + select.value + ".webp";
   }
   document.title = t(document.title);
   for (const tag of document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"]')) {

@@ -1,6 +1,6 @@
 const siteTranslations = {
-  "기능": ["Features", "功能", "機能"],
-  "기능 소개 보기": ["Explore features", "查看功能介绍", "機能紹介を見る"],
+  "홈": ["Home", "首页", "ホーム"],
+  "소개로 이동": ["Go to overview", "前往介绍", "紹介へ移動"],
   "J처럼 정리하고, 사진 관리는 더 편하게.": ["Tidy photos, made easy.", "像J人一样井井有条，管理照片更轻松。", "写真をすっきり整理。管理ももっと手軽に。"],
   "친구에게 꽃 목걸이를 선물하는 모아": ["Moa gives her friend a flower necklace", "小茉送给朋友一条花朵项链", "友達に花のネックレスを贈るモア"],
   "주얼리 숍에서 꽃 목걸이를 고르는 모아": ["Moa chooses a flower necklace at a jewelry shop", "小茉在珠宝店挑选花朵项链", "アクセサリー店で花のネックレスを選ぶモア"],
@@ -113,7 +113,7 @@ const siteTranslations = {
   "본문으로 건너뛰기": ["Skip to content", "跳到正文", "本文へスキップ"],
   "Jallery 홈": ["Jallery home", "Jallery 首页", "Jallery ホーム"],
   "주 메뉴": ["Main menu", "主菜单", "メインメニュー"],
-  "소개": ["About", "介绍", "紹介"],
+  "소개": ["Overview", "介绍", "紹介"],
   "사진 이야기": ["Photo stories", "照片故事", "写真の物語"],
   "미리보기": ["Preview", "预览", "プレビュー"],
   "출시 안내": ["Release", "发布消息", "リリース"],
