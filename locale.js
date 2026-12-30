@@ -17,7 +17,7 @@ function translateTree(element) {
     if (element.hasAttribute(key)) element.setAttribute(key, t(element.getAttribute(key)));
   }
   if (element.matches("script, style, option, textarea")) return;
-  if (element.matches(".copy h1, .copy p, .card strong")) {
+  if (element.matches(".copy h2, .copy p, .card strong")) {
     element.innerHTML = t(element.innerHTML);
     return;
   }
@@ -48,6 +48,15 @@ function translateTree(element) {
   control.querySelector("span").textContent = select.value.toUpperCase();
   control.hidden = false;
   translateTree(document.body);
+  const slogan = document.querySelector("#slogan");
+  if (slogan && select.value !== "en") {
+    const parts = slogan.textContent.split(/(?<=[,，。])\s*/u).filter(Boolean);
+    slogan.replaceChildren(...parts.map(part => {
+      const line = document.createElement("span");
+      line.textContent = part;
+      return line;
+    }));
+  }
   document.title = t(document.title);
   for (const tag of document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"]')) {
     tag.content = t(tag.content);

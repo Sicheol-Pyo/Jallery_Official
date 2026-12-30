@@ -1,4 +1,11 @@
 const siteTranslations = {
+  "기능": ["Features", "功能", "機能"],
+  "기능 소개 보기": ["Explore features", "查看功能介绍", "機能紹介を見る"],
+  "J처럼 정리하고, 사진 관리는 더 편하게.": ["Tidy photos, made easy.", "像J人一样井井有条，管理照片更轻松。", "写真をすっきり整理。管理ももっと手軽に。"],
+  "친구에게 꽃 목걸이를 선물하는 모아": ["Moa gives her friend a flower necklace", "小茉送给朋友一条花朵项链", "友達に花のネックレスを贈るモア"],
+  "주얼리 숍에서 꽃 목걸이를 고르는 모아": ["Moa chooses a flower necklace at a jewelry shop", "小茉在珠宝店挑选花朵项链", "アクセサリー店で花のネックレスを選ぶモア"],
+  "모아는 단짝의 생일 선물로 꽃 목걸이를 샀어요. 보석함을 열고 목걸이만 사진으로 남겼죠.": ["Moa buys her best friend a flower necklace for her birthday. She opens the box and takes a photo of just the necklace.", "小茉买了一条花朵项链作为好朋友的生日礼物。她打开首饰盒，给项链拍了张特写。", "モアは親友の誕生日に花のネックレスを買いました。箱を開けて、ネックレスだけを写真に残しました。"],
+
   "다시 보고 싶은 그날": ["A day to remember", "想重温的那一天", "もう一度会いたいあの日"],
   "“그때 참 재밌었는데…”": ["“What a trip that was…”", "“那时候真开心……”", "「あの時、楽しかったなあ」"],
   "기차 창밖의 푸른 바다를 보니 지난여름 친구들과 떠난 여행이 떠올랐어요.": ["The blue sea outside the train window brings back last summer’s trip with friends.", "列车窗外的蓝色大海让他想起去年夏天和朋友们的旅行。", "車窓に広がる青い海。去年の夏、友達と旅した日を思い出しました。"],

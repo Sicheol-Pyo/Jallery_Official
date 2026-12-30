@@ -332,7 +332,7 @@ details p { margin: 0 0 24px; }
 }
 @media (min-width: 741px) {
   .hero { padding-block: 24px; grid-template-columns: 49% 51%; }
-  .hero h1 { font-size: clamp(2rem, 4vw, 3.6rem); }
+  .hero h2 { font-size: clamp(2rem, 4vw, 3.6rem); }
   .copy p { min-height: 5.4em; }
 }
 @media (max-width: 740px) {

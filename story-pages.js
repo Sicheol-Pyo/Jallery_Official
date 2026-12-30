@@ -12,11 +12,11 @@ const photoStories = {
   moa: {
     title: "그 사진은 비밀이야!",
     pages: [
-      ["stories/gift0", "", "“이거라면 분명 좋아하겠지?”", "모아는 단짝의 생일 선물을 미리 사서 사진으로 남겼어요."],
+      ["stories/jeweler", "주얼리 숍에서 꽃 목걸이를 고르는 모아", "“이거라면 분명 좋아하겠지?”", "모아는 단짝의 생일 선물로 꽃 목걸이를 샀어요. 보석함을 열고 목걸이만 사진으로 남겼죠."],
       ["stories/gift1", "", "“어? 여기 ‘비밀’은 뭐야?”", "며칠 뒤 카페에서 도쿄 여행 사진을 보던 친구가 손을 멈췄어요."],
       ["stories/gift2", "", "“쉿! 비밀이야.” “더 궁금하잖아!”", "둘은 평소에도 사진을 자주 봐서 모아가 미리 선물 사진을 잠가 뒀어요."],
       ["@lock", "", "모아가 비밀을 지킨 방법", "화면 잠금 설정 후 자물쇠를 누르고 ‘비밀’을 입력해 잠갔어요. Jallery에서 열 때는 인증이 필요해요. 다른 앱에서는 원본이 보일 수 있어요."],
-      ["stories/gift3", "", "“생일 축하해!” “이게 그 비밀이었어?!”", "아직은 보여주고 싶지 않은 사진, Jallery의 사진 잠금으로 나만의 비밀을 간직하세요."]
+      ["stories/birthday", "친구에게 꽃 목걸이를 선물하는 모아", "“생일 축하해!” “이게 그 비밀이었어?!”", "아직은 보여주고 싶지 않은 사진, Jallery의 사진 잠금으로 나만의 비밀을 간직하세요."]
     ]
   },
   gaeul: {
@@ -64,13 +64,13 @@ function storyExample(action) {
   const view = (image, action) => `<div class="example-view">${shot(image)}
     <div>${["viewer_edit_light", "favorite_selected", "lock_open", "viewer_share", "viewer_trash"].map(id =>
       id === action ? focus(icon(id)) : icon(id)).join("")}</div></div>`;
-  const group = ["samples/family-look", "stories/family-1", "stories/picnic0", "stories/picnic1", "stories/picnic2", "stories/family-2"];
-  const friends = "haru";
+  const group = ["samples/family-look", "family", "stories/picnic0", "stories/picnic1", "stories/picnic2", "stories/family-2"];
+  const friends = "haru-hd";
   const example = {
     growth: () => '<div class="example-grid growth">' + Array.from({length: 7}, (_, i) => shot("stories/album" + i)).join("") + '</div>',
     star: () => view(friends, "favorite_selected"),
     saved: () => row(icon("favorite_selected"), "즐겨찾기") + gallery([friends]) + "<b>즐겨찾기에 추가했습니다</b>",
-    lock: () => row(icon("lock_open"), "잠금 썸네일에 표시할 글자") + row(shot("stories/gift0"), "비밀") + focus("잠금"),
+    lock: () => row(icon("lock_open"), "잠금 썸네일에 표시할 글자") + row(shot("stories/necklace"), "비밀") + focus("잠금"),
     cover: () => "<b>모든 콘텐츠</b>" + `<div class="example-grid">${shot("stories/album7")}<div class="example-cover">${icon("lock")}비밀</div>${shot("stories/album8")}</div>`,
     month: () => row(icon("search_empty"), "5월") + gallery(["gaeul", "stories/gaeul-2", "samples/scene_11"]),
     year: () => row(icon("search_empty"), "2026년 5월") + gallery(["gaeul", "stories/gaeul-2"]),
@@ -126,10 +126,14 @@ function showPhotoStory(card, dialog, initial = 0) {
       if (name === "moa") inset.append(storyExample("cover").querySelector(".example-grid"));
       else {
         const memory = new Image();
-        memory.src = "assets/haru.webp";
+        memory.src = "assets/haru-hd.webp";
         memory.alt = t("바닷가에서 여행 사진을 찍은 하루와 친구들");
         inset.append(memory);
       }
+    }
+    if (asset === "stories/jeweler") {
+      const inset = sceneLayer(scene, "story-inset necklace-photo");
+      inset.innerHTML = '<img src="assets/stories/necklace.webp" alt="">';
     }
     if (asset === "@star") {
       const inset = sceneLayer(scene, "story-inset");
@@ -144,7 +148,7 @@ function showPhotoStory(card, dialog, initial = 0) {
         if (asset.startsWith("stories/train") || asset === "stories/gaeul-school") {
           if (name === "gaeul") layer.classList.add("from-left");
           windowLight(layer);
-        } else addAtmosphere(name, layer, name !== "moa" || asset === "stories/gift3");
+        } else addAtmosphere(name, layer, name !== "moa" || asset === "stories/birthday");
       }
       if (direction) scene.animate([
         {transform: "translateX(" + (direction * 9) + "%)", opacity: .12},

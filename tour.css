@@ -84,7 +84,7 @@
   .home .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home .copy { padding: 0; text-align: center; }
   .home .hero-logo { margin-inline: auto; }
-  .home .copy h1 { font-size: clamp(1.75rem, 3.35vw, 3.5rem); }
+  .home .copy h2 { font-size: clamp(1.75rem, 3.35vw, 3.5rem); }
   .home .copy p { padding-inline: 10px; font-size: clamp(.93rem, 1.25vw, 1.12rem); }
 }
 .home .stage { margin-inline: auto; width: 100%; }
@@ -381,13 +381,14 @@ li.current-step { background: var(--sky); color: var(--ink); }
 @keyframes point { 0%,100% { transform: translate(3px, 0); } 55% { transform: translate(-3px,-2px) scale(.78); } }
 
 .timeline i { transform-origin: left; }
+[href$="#features"] { --tone: #225ca6; --pastel: #d6eaff; }
 #about, [href$="#about"] { --tone: #116450; --pastel: #c6efde; }
-#stories, [href$="#stories"], #about[data-slide="family"] { --tone: #a04a22; --pastel: #ffe1be; }
+#stories, [href$="#stories"], #features[data-slide="family"] { --tone: #a04a22; --pastel: #ffe1be; }
 #guide, [href$="#guide"], [data-topic="lock"] { --tone: #7645a3; --pastel: #ecddff; }
-#updates, [href$="#contact"], [data-topic="search"], #about[data-slide="haru"] { --tone: #225ca6; --pastel: #d6eaff; }
-#about[data-slide="moa"] { --tone: #963c1f; --pastel: #ffd5bc; }
-#about[data-slide="gaeul"] { --tone: #a4365a; --pastel: #ffdce9; }
-#about[data-slide="dad"] { --tone: #7c5911; --pastel: #ffe9a9; }
+#updates, [href$="#contact"], [data-topic="search"], #features[data-slide="haru"] { --tone: #225ca6; --pastel: #d6eaff; }
+#features[data-slide="moa"] { --tone: #963c1f; --pastel: #ffd5bc; }
+#features[data-slide="gaeul"] { --tone: #a4365a; --pastel: #ffdce9; }
+#features[data-slide="dad"] { --tone: #7c5911; --pastel: #ffe9a9; }
 #guide[data-topic="organize"], [data-topic="organize"] {
   --tone: #ad7001; --pastel: #fee5a7; --start: #fdf6ea; --end: #fbebd3; --label: #744904;
 }
@@ -403,12 +404,12 @@ li.current-step { background: var(--sky); color: var(--ink); }
 #guide[data-topic="search"] { --tone: #225ca6; --pastel: #d6eaff; }
 #guide[data-topic="lock"] { --tone: #7645a3; --pastel: #ecddff; }
 [data-topic="search"], [data-topic="lock"] { --label: var(--tone); }
-:is(#about,#stories,#guide,#updates,nav a,.rail a,[data-topic]) {
+:is(#about,#features,#stories,#guide,#updates,nav a,.rail a,[data-topic]) {
   --accent: var(--tone);
   --tint: color-mix(in srgb,var(--pastel) 63%,var(--surface));
   --wash: var(--pastel);
 }
-:root[data-theme="dark"] :is(#about,#stories,#guide,#updates,nav a,.rail a,[data-topic]) {
+:root[data-theme="dark"] :is(#about,#features,#stories,#guide,#updates,nav a,.rail a,[data-topic]) {
   --accent: var(--pastel);
   --tint: color-mix(in srgb,var(--tone) 32%,var(--surface));
   --wash: var(--tint);
@@ -440,7 +441,7 @@ li.current-step { background: var(--sky); color: var(--ink); }
   border-radius: clamp(20px, 3vw, 36px);
   box-shadow: inset 0 0 0 1px #fff9f182, 0 12px 36px #5d46540a;
 }
-:root[data-theme="light"] #about .album {
+:root[data-theme="light"] #features .album {
   background:
     radial-gradient(ellipse at 10% 5%, var(--pastel), transparent 76%),
     linear-gradient(135deg, #95cfcd, #baa9e4);
@@ -484,7 +485,7 @@ li.current-step { background: var(--sky); color: var(--ink); }
   .feature-page .device { width: clamp(156px, 25svh, 258px); }
   .caption { margin-top: 10px; font-size: .9rem; min-height: 3.1em; }
   .home .hero { padding-block: 16px 10px; gap: 18px; }
-  .home .copy h1 { font-size: clamp(1.56rem, 7.6vw, 2.1rem); }
+  .home .copy h2 { font-size: clamp(1.56rem, 7.6vw, 2.1rem); }
   nav { font-size: clamp(.76rem, 3.45vw, .875rem); }
 }
 @media (max-height: 550px) {
@@ -705,3 +706,66 @@ li.current-step { background: var(--sky); color: var(--ink); }
 .story-inset .example-cover .example-icon { width: 32%; height: auto; }
 .story-inset.reaction { top: 4%; bottom: auto; width: 22%; }
 .story-top .share-story { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.welcome {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: 32px clamp(84px, 13svh, 150px);
+  gap: clamp(18px, 5svh, 54px);
+}
+.welcome .hero-logo { width: min(87%, 62svh, 588px); margin: 0; }
+.welcome h1 {
+  font-size: clamp(1.85rem, min(7.5vw, 8.2svh), 5.1rem);
+  line-height: 1.24;
+  letter-spacing: -.035em;
+  margin: 0;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.welcome h1 span { display: block; }
+.welcome h1:lang(ko) span:first-child::first-letter { color: #bd394e; }
+[data-theme="dark"] .welcome h1:lang(ko) span:first-child::first-letter { color: #ff9b9b; }
+.see-features {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: clamp(16px, 5svh, 60px);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+}
+.see-features:hover { background: var(--surface); }
+@media (prefers-reduced-motion: no-preference) {
+  .see-features svg { animation: invite 2.6s ease-in-out infinite; }
+  @keyframes invite { 50% { transform: translateY(5px); } }
+}
+.home .copy h2 { margin-block: 16px; }
+@media (max-width: 740px) {
+  .home nav { gap: 4px; justify-content: space-between; }
+  .home nav:lang(en) { font-size: clamp(.68rem, 3.25vw, .88rem); }
+  .welcome h1 { font-size: clamp(1.65rem, 8.7vw, 3rem); }
+  .welcome h1:is(:lang(zh),:lang(ja)) { font-size: min(8vw, 3rem); }
+}
+@media (max-height: 550px) {
+  .welcome .hero-logo { width: min(55%, 48svh); }
+  .welcome h1 { font-size: min(7vw, 7svh); }
+  .welcome { padding-block: 12px 64px; gap: 8px; }
+  .see-features { bottom: 4px; }
+}
+
+.story-inset.necklace-photo { left: 4%; right: auto; width: 28%; }
+
+@media (max-width: 740px) and (max-height: 735px) {
+  .home .hero { gap: 8px; padding-block: 6px; }
+  .home .copy h2 { margin-block: 6px; font-size: clamp(1.45rem, 4.25svh, 1.95rem); }
+  .home .copy p { min-height: 3.4em; }
+  .home .primary { margin-top: 8px; padding-block: 9px; }
+  .home .stage { max-width: min(100%, max(246px, 100svh - 335px)); }
+  .home .slides { margin-top: 7%; }
+}

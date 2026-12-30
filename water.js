@@ -66,17 +66,22 @@ function waterSurface(parent, image, name) {
     }
   }
 
+  let texture;
   function draw(t) {
     if (!image.complete || !image.naturalWidth) return;
-    const sx = image.naturalWidth / 585;
-    const sy = image.naturalHeight / height;
+    if (!texture) {
+      texture = document.createElement("canvas");
+      texture.width = 585;
+      texture.height = height;
+      texture.getContext("2d").drawImage(image, 0, 0, 585, height);
+    }
     for (const row of rows) {
       const a = row.phase - 2.6 * t;
       const b = row.phase * 1.63 - 3.3 * t;
       const dy = row.amplitude * (.68 * Math.sin(a) + .32 * Math.sin(b));
       const dx = row.amplitude * (.72 * Math.cos(a) + .47 * Math.cos(b));
       const y = Math.max(0, Math.min(height - 1, row.y + dy));
-      ctx.drawImage(image, left * sx, y * sy, width * sx, sy, left - 7 + dx, row.y, width + 14, 1);
+      ctx.drawImage(texture, left, y, width, 1, left - 7 + dx, row.y, width + 14, 1);
     }
     ctx.lineCap = "round";
     for (const ripple of ripples) {

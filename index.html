@@ -12,16 +12,16 @@
   <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
   <link rel="icon" href="assets/app-icon.png">
   <script src="theme.js?v=sand"></script>
-  <link rel="stylesheet" href="styles.css?v=stories9">
-  <link rel="stylesheet" href="tour.css?v=stories9">
-  <script src="translations.js?v=stories9" defer></script>
-  <script src="locale.js?v=stories9" defer></script>
-  <script src="device-demo.js?v=stories9" defer></script>
-  <script src="tour.js?v=stories9" defer></script>
-  <script src="water.js?v=film4" defer></script>
-  <script src="scene.js?v=features7" defer></script>
-  <script src="story-pages.js?v=stories9" defer></script>
-  <script src="site.js?v=stories9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=brand10">
+  <link rel="stylesheet" href="tour.css?v=brand10">
+  <script src="translations.js?v=brand10" defer></script>
+  <script src="locale.js?v=brand10" defer></script>
+  <script src="device-demo.js?v=brand10" defer></script>
+  <script src="tour.js?v=brand10" defer></script>
+  <script src="water.js?v=brand10" defer></script>
+  <script src="scene.js?v=brand10" defer></script>
+  <script src="story-pages.js?v=brand10" defer></script>
+  <script src="site.js?v=brand10" defer></script>
   <script src="inquiry.js?v=features7" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
@@ -30,7 +30,7 @@
   <header class="wrap">
     <a href="#about" class="brand" aria-label="Jallery 홈"><img class="logo" src="assets/app-icon.png" alt="">Jallery</a>
     <nav aria-label="주 메뉴">
-      <a href="#about">소개</a><a href="#stories">사진 이야기</a><a href="#guide">미리보기</a><a href="#contact">출시 안내</a>
+      <a href="#about">소개</a><a href="#features">기능</a><a href="#stories">사진 이야기</a><a href="#guide">미리보기</a><a href="#contact">출시 안내</a>
     </nav>
     <div class="header-actions">
       <label class="language" hidden>
@@ -54,23 +54,30 @@
   </a>
   <aside class="rail" aria-label="페이지 위치">
     <a href="#about" aria-label="소개"><span>소개</span></a>
+    <a href="#features"><span>기능</span></a>
     <a href="#stories" aria-label="사진 이야기"><span>사진 이야기</span></a>
     <a href="#guide" aria-label="미리보기"><span>미리보기</span></a>
     <a href="#contact"><span>출시 안내</span></a>
   </aside>
   <main id="main">
-    <section class="hero wrap" id="about" data-slide="haru" aria-label="Jallery 사진 이야기" aria-roledescription="슬라이드 쇼">
+    <section id="about" class="welcome wrap" aria-labelledby="slogan">
+      <img class="hero-logo" src="assets/logo.png" width="703" height="218" alt="Jallery" fetchpriority="high">
+      <h1 id="slogan">J처럼 정리하고, 사진 관리는 더 편하게.</h1>
+      <a class="see-features" href="#features" aria-label="기능 소개 보기">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="m7 12 9 9 9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+    <section class="hero wrap" id="features" data-slide="haru" aria-label="Jallery 사진 이야기" aria-roledescription="슬라이드 쇼">
       <div class="copy">
-        <img class="hero-logo" src="assets/logo.png" width="703" height="218" alt="Jallery">
         <div class="intro-message">
-          <h1>마음에 든 사진은<br><em>즐겨찾기</em>에 담습니다</h1>
+          <h2>마음에 든 사진은<br><em>즐겨찾기</em>에 담습니다</h2>
           <p>사진 아래 별표를 누르면<br>즐겨찾기에서 바로 다시 볼 수 있습니다.</p>
           <a class="primary" href="#favorite">즐겨찾기 사용법 보기 <span>→</span></a>
         </div>
       </div>
       <div class="stage">
       <div class="album" data-slide="haru">
-        <figure class="print"><div class="picture"><img src="assets/haru.webp" fetchpriority="high" width="1080" height="720" alt="바닷가에서 여행 사진을 찍은 하루와 친구들"></div><figcaption>하루와 친구들</figcaption></figure>
+        <figure class="print"><div class="picture"><img src="assets/haru-hd.webp" width="1448" height="1086" alt="바닷가에서 여행 사진을 찍은 하루와 친구들"></div><figcaption>하루와 친구들</figcaption></figure>
       </div>
       <div class="slides" hidden>
         <button type="button" aria-label="이전 이야기">‹</button>
@@ -84,12 +91,12 @@
       <div class="heading"><h2>사진 이야기</h2></div>
       <div class="cards">
         <a class="card" data-story="haru" href="#favorite">
-          <img src="assets/haru.webp?v=4" alt="바닷가에서 여행 사진을 찍은 하루와 친구들">
+          <img src="assets/haru-hd.webp?v=4" alt="바닷가에서 여행 사진을 찍은 하루와 친구들">
           <small>즐겨찾기 <span>↗</span></small>
           <strong>“어? 그 사진이<br>어디에 있지?”</strong>
         </a>
         <a class="card" data-story="moa" href="#lock">
-          <img src="assets/stories/gift3.webp" alt="생일 선물을 든 모아">
+          <img src="assets/stories/birthday.webp" alt="친구에게 꽃 목걸이를 선물하는 모아">
           <small>사진 잠금 <span>↗</span></small>
           <strong>“쉿! 생일 전까진<br>비밀이야.”</strong>
         </a>

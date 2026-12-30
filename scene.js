@@ -86,7 +86,7 @@ function animateScene(name, picture, portrait) {
   clip.className = "performance";
   clip.defaultMuted = clip.muted = clip.loop = clip.playsInline = true;
   clip.preload = "none";
-  clip.src = "assets/films/" + name + ".mp4?v=4";
+  clip.src = "assets/films/" + (name === "haru" ? "haru-hd" : name) + ".mp4?v=4";
   clip.addEventListener("playing", () => clip.classList.add("ready"));
   clip.addEventListener("error", () => clip.classList.remove("ready"));
   stage.append(clip);

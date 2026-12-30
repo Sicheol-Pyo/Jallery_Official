@@ -79,7 +79,7 @@ const hero = document.querySelector(".hero");
 const controls = hero.querySelector(".slides");
 const pages = controls.querySelector(".pages");
 const [back, forward] = controls.querySelectorAll("button");
-const heading = hero.querySelector("h1");
+const heading = hero.querySelector("h2");
 const description = hero.querySelector(".copy p");
 const cta = hero.querySelector(".primary");
 const portrait = album.querySelector(".picture img");
@@ -238,7 +238,7 @@ function stopTravel() {
 function moveToSection(target, fromBelow = false) {
   stopTravel();
   if (motion.matches || innerHeight < 560) {
-    if (target === hero) window.scrollTo({top: 0, behavior: "instant"});
+    if (target === sections[0]) window.scrollTo({top: 0, behavior: "instant"});
     else target.scrollIntoView({behavior: "instant"});
     return;
   }
@@ -249,7 +249,7 @@ function moveToSection(target, fromBelow = false) {
     const rect = target.getBoundingClientRect();
     const top = header.offsetHeight;
     const adjustment = fromBelow && rect.height > innerHeight - top ? rect.bottom - innerHeight : rect.top - top;
-    const end = target === hero && !fromBelow ? 0 :
+    const end = target === sections[0] && !fromBelow ? 0 :
       Math.max(0, Math.min(scrollY + adjustment, root.scrollHeight - innerHeight));
     const t = Math.abs(end - start) <= 1 ? 1 : Math.min(1, Math.max(0, now - startTime) / 680);
     const eased = t * t * t * (10 + t * (6 * t - 15));

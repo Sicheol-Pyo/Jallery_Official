@@ -1,11 +1,11 @@
 const gallery = [23, 5, 4, 24, 17, 3, 9, 7, 8, 11, 14, 16];
 const photo = (number, cls = "") => {
   const source = {
-    4: "moa", 5: "gaeul", 8: "family", 18: "stories/album3", 19: "samples/family-look",
+    4: "stories/necklace", 5: "gaeul", 8: "family", 18: "stories/album3", 19: "samples/family-look",
     20: "samples/family-smile", 21: "haru", 22: "samples/haru-smile",
-    23: "haru", 24: "stories/gaeul-2", 25: "stories/album7", 26: "stories/album8",
-    27: "stories/gift0", 28: "stories/picnic1", 29: "stories/picnic2", 30: "stories/picnic0",
-    31: "stories/family-1", 32: "stories/family-2"
+    23: "haru-hd", 24: "stories/gaeul-2", 25: "stories/album7", 26: "stories/album8",
+    27: "stories/necklace", 28: "stories/picnic1", 29: "stories/picnic2", 30: "stories/picnic0",
+    31: "family", 32: "stories/family-2"
   }[number] || "samples/scene_" + number;
   return `<img class="${cls}" src="assets/${source}.webp?v=4" alt="">`;
 };
