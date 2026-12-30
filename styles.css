@@ -1,19 +1,28 @@
 @font-face {
-  font-family: "Jua";
-  src: url("assets/fonts/Jua-Regular.ttf") format("truetype");
+  font-family: "Jallery Display";
+  src: url("assets/fonts/JalleryDisplay-Regular.woff2") format("woff2"),
+       url("assets/fonts/Jua-Regular.ttf") format("truetype");
   font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jallery Sans";
+  src: url("assets/fonts/JallerySans-Regular.woff2") format("woff2"),
+       url("assets/fonts/Pretendard-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jallery Sans";
+  src: url("assets/fonts/JallerySans-Bold.woff2") format("woff2"),
+       url("assets/fonts/Pretendard-Bold.otf") format("opentype");
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Pretendard";
   src: url("assets/fonts/Pretendard-Regular.otf") format("opentype");
   font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Pretendard";
-  src: url("assets/fonts/Pretendard-Bold.otf") format("opentype");
-  font-weight: 700;
   font-display: swap;
 }
 :root {
@@ -45,7 +54,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 1rem/1.65 "Pretendard", system-ui, "Malgun Gothic", sans-serif;
+  font: 1rem/1.65 "Jallery Sans", system-ui, "Malgun Gothic", sans-serif;
   letter-spacing: -.035em;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -59,7 +68,7 @@ img { display: block; max-width: 100%; height: auto; }
 .skip:focus { top: 8px; }
 header, nav, footer, .heading { display: flex; align-items: center; }
 header { justify-content: space-between; padding: 17px 0; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 400 1.65rem "Jua", sans-serif; letter-spacing: -.035em; color: var(--ink); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 400 1.65rem "Jallery Display", sans-serif; letter-spacing: -.035em; color: var(--ink); }
 .brand:hover { text-decoration: none; }
 .logo { width: 138px; }
 nav { gap: clamp(18px, 3vw, 48px); }
@@ -398,7 +407,7 @@ details p { margin: 0 0 24px; }
 .story-art > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
 
 :is(h1, h2, h3, summary) {
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: "Jallery Display", "Jallery Sans", sans-serif;
   font-weight: 400;
   font-synthesis: none;
   letter-spacing: -.012em;
@@ -429,7 +438,7 @@ details p { margin: 0 0 24px; }
 }
 #updates p {
   margin: 0;
-  font: 400 clamp(1.65rem, 3.2vw, 2.9rem)/1.35 "Jua", "Pretendard", sans-serif;
+  font: 400 clamp(1.65rem, 3.2vw, 2.9rem)/1.35 "Jallery Display", "Jallery Sans", sans-serif;
   color: var(--ink);
   text-wrap: balance;
   letter-spacing: -.02em;
@@ -496,7 +505,7 @@ html:has(.inquiry[open]) { overflow: hidden; scrollbar-gutter: stable; }
   border: 0;
   border-radius: 13px;
   color: var(--accent);
-  font: 700 1rem "Pretendard", sans-serif;
+  font: 700 1rem "Jallery Sans", sans-serif;
   cursor: pointer;
   min-height: 44px;
 }
@@ -526,7 +535,7 @@ html:has(.inquiry[open]) { overflow: hidden; scrollbar-gutter: stable; }
   width: 100%;
   margin-top: 6px;
   padding: 12px;
-  font: 1rem/1.5 "Pretendard", sans-serif;
+  font: 1rem/1.5 "Jallery Sans", "Pretendard", sans-serif;
   min-height: 44px;
   border: 1px solid var(--rule);
   border-radius: 12px;

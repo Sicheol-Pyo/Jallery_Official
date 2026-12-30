@@ -104,7 +104,7 @@ let scene;
 function mountScene(name) {
   scene?.remove();
   scene = null;
-  if (motion.matches) return;
+  if (!onScreen || document.hidden || motion.matches) return;
   if (name === "moa" || name === "dad") {
     const layer = sceneLayer(picture, "scene");
     addAtmosphere(name, layer, true);
@@ -120,10 +120,10 @@ function mountScene(name) {
   } else scene = animateScene(name, picture, portrait);
 }
 
-mountScene(hero.dataset.slide);
 function scheduleSlide() {
   clearTimeout(timer);
   const running = onScreen && !document.hidden && !motion.matches;
+  if (running && !scene) mountScene(album.dataset.slide);
   hero.classList.toggle("live", running);
   scene?.setPlaying(running);
   if (running && !cta.matches(":focus-visible") && !(matchMedia("(hover: hover)").matches && cta.matches(":hover"))) {

@@ -34,4 +34,6 @@ GitHub Pages는 `site` 브랜치 루트에서 게시합니다. 로컬에서 `ind
 
 ## 글꼴
 
-상단의 Jallery 이름과 제목에는 주아체를 사용합니다. 메뉴, 사진 이야기 대사, 본문, 시연 자막과 앱 화면에는 프리텐다드를 사용합니다. 앱에 포함된 원본 파일과 SIL Open Font License 1.1을 함께 배포합니다. [주아체 라이선스](assets/fonts/Jua-OFL.txt)와 [프리텐다드 라이선스](assets/fonts/Pretendard-OFL.txt)에서 이용 조건을 확인할 수 있습니다.
+상단 워드마크와 홈 로고는 이미지입니다. 홈 슬로건과 본문은 프리텐다드 기반의 Jallery Sans, 섹션 제목은 주아체 기반의 Jallery Display로 표시합니다. 두 웹 글꼴은 [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/)로 배포하며, 원본과 라이선스도 함께 보관합니다. 문의 입력란은 웹 글꼴에 없는 글자에 프리텐다드 원본을 사용합니다.
+
+문구가 바뀌면 HTML·JS·CSS의 네 언어 문자와 기본 영문·숫자·기호를 원본 글꼴에서 추려 WOFF2 세 파일을 갱신합니다. 내부 글꼴 이름과 저작권·라이선스 정보, 기존 문구의 줄바꿈을 확인합니다. [주아체 라이선스](assets/fonts/Jua-OFL.txt)와 [프리텐다드 라이선스](assets/fonts/Pretendard-OFL.txt)에서 이용 조건을 확인할 수 있습니다.

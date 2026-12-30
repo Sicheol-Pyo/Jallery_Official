@@ -153,7 +153,7 @@
 .story-dialog button {
   background: transparent;
   border: 0;
-  font: 700 .98rem "Pretendard", sans-serif;
+  font: 700 .98rem "Jallery Sans", sans-serif;
   color: inherit;
   min-height: 44px;
   min-width: 44px;
@@ -222,7 +222,7 @@
 .example-view .example-icon { flex: none; max-width: none; }
 .example-grid > img:only-child { width: 40cqw; }
 .story-lines { display: grid; align-content: center; gap: 6px; text-wrap: balance; text-align: center; min-height: 104px; padding: 10px 0; }
-.story-lines strong { font: 400 clamp(1.15rem, 3.4vw, 1.55rem)/1.3 "Jua", sans-serif; }
+.story-lines strong { font: 400 clamp(1.15rem, 3.4vw, 1.55rem)/1.3 "Jallery Display", sans-serif; }
 .story-lines p span { display: inline-block; }
 .story-lines p { white-space: pre-line; text-wrap: balance; margin: 0; font-size: 1rem; line-height: 1.5; }
 .story-count { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -737,7 +737,7 @@
 .welcome .hero-logo { width: min(89%, 67svh, 630px); margin: 0; }
 .welcome h1 {
   margin: 0;
-  font: 700 min(8.7vw, 6.25svh, 3.7rem)/1.32 "Pretendard", system-ui, sans-serif;
+  font: 700 min(8.7vw, 6.25svh, 3.7rem)/1.32 "Jallery Sans", system-ui, sans-serif;
   letter-spacing: -.05em;
   text-wrap: balance;
 }

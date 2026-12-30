@@ -126,19 +126,19 @@ function showPhotoStory(card, dialog, initial = 0) {
       if (name === "moa") inset.append(storyExample("cover").querySelector(".example-grid"));
       else {
         const memory = new Image();
-        memory.src = "assets/haru-hd.webp";
+        memory.src = "assets/haru-hd.webp?v=4";
         memory.alt = t("바닷가에서 여행 사진을 찍은 하루와 친구들");
         inset.append(memory);
       }
     }
     if (asset === "stories/jeweler") {
       const inset = sceneLayer(scene, "story-inset necklace-photo");
-      inset.innerHTML = '<img src="assets/stories/necklace.webp" alt="">';
+      inset.innerHTML = '<img src="assets/stories/necklace.webp?v=4" alt="">';
     }
     if (asset === "@star") {
       const inset = sceneLayer(scene, "story-inset");
       inset.classList.add("reaction");
-      inset.innerHTML = '<img src="assets/stories/train2.webp" alt="">';
+      inset.innerHTML = '<img src="assets/stories/train2.webp?v=4" alt="">';
     }
     viewport.replaceChildren(scene);
     if (!motion.matches) {
