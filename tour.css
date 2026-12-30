@@ -63,13 +63,15 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 11px 10px;
+  padding: 13px 14px;
+  min-height: 48px;
   color: var(--text);
   border-radius: 24px;
-  font-size: .8rem;
+  font-size: .95rem;
+  font-weight: 650;
   white-space: nowrap;
 }
-.rail a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.rail a::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
 .rail a:is(:hover,:focus-visible,[aria-current]) { color: var(--accent); background: var(--tint); text-decoration: none; }
 .rail [aria-current]::before { box-shadow: 0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent); }
 @media (min-width: 1180px) {
@@ -681,3 +683,25 @@ li.current-step { background: var(--sky); color: var(--ink); }
 [data-device="phone"] .demo .sheet strong { font-size: 5.5cqw; }
 [data-device="phone"] .demo .tile { font-size: 3.7cqw; }
 [data-device="phone"] .demo .pill { font-size: 4.4cqw; }
+
+.story-top .share-story { margin-left: auto; font-size: .82rem; color: var(--story-ink); }
+.story-controls .story-next { padding-inline: 12px; }
+.story-controls { flex-wrap: wrap; }
+.story-return { color: var(--accent); font: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--rule); border-radius: 22px; padding: 8px 14px; }
+.example-grid:has(> :nth-child(6)) { display: grid; grid-template-columns: repeat(3, 21cqw); }
+.example-grid:has(> :nth-child(6)) img { width: 21cqw; height: 19cqw; }
+.example-grid.growth { grid-template-columns: repeat(4, 23cqw); }
+.growth.growth:has(> :nth-child(6)) img { width: 23cqw; height: 23cqw; }
+.story-inset { position: absolute; bottom: 4%; right: 4%; width: 34%; border: 3px solid white; border-radius: 9px; transform: rotate(-4deg); }
+.story-inset img { width: 100%; border-radius: 6px; }
+.story-inset .example-grid { background: white; gap: 2px; }
+.story-inset .example-grid > * { width: 32%; height: auto; aspect-ratio: 1; font-size: .69rem; }
+.story-inset:has(.example-grid) { width: 51%; transform: none; }
+
+.demo .cluster { flex-wrap: wrap; }
+
+.story-page { position: relative; }
+.story-inset .example-cover { color: #322d40; gap: 2px; }
+.story-inset .example-cover .example-icon { width: 32%; height: auto; }
+.story-inset.reaction { top: 4%; bottom: auto; width: 22%; }
+.story-top .share-story { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

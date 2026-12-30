@@ -13,13 +13,13 @@ function devicePreview(topic, step, device) {
   const modal = (title, body, yes) =>
     `<div class="veil"><div class="sheet"><strong>${title}</strong>${body}<div class="pair">취소 ${button(yes)}</div></div></div>`;
   const tile = (id, aim = false) =>
-    `<div class="tile${aim ? " aim" : ""}">${id === "cover" ? icon("lock") + "<b>생일 선물</b>" : photo(id)}</div>`;
+    `<div class="tile${aim ? " aim" : ""}">${id === "cover" ? icon("lock") + "<b>비밀</b>" : photo(id)}</div>`;
   const tiles = (ids, target) => `<div class="tiles">${ids.map(id => tile(id, id === target)).join("")}</div>`;
   const viewer = (id, tool) => {
     const saved = topic === "favorite" && step === 2;
     const actions = ["viewer_edit_light", saved ? "favorite_selected" : "favorite_unselected", "lock_open", "viewer_share", "viewer_trash"];
     const count = topic === "search" ? 6 : gallery.length;
-    const bar = `<div class="bar">${icon("arrow_back")}<b>${gallery.indexOf(id) + 1} / ${count}<span>2026. 5. 5.</span></b>
+    const bar = `<div class="bar">${icon("arrow_back")}<b>${topic === "lock" ? 3 : gallery.indexOf(id) + 1} / ${count}<span>2026. 5. 5.</span></b>
       ${icon("screen_cast")}${device === "phone" ? icon("screen_rotate") : ""}${icon("viewer_more")}</div>`;
     return `<div class="viewer">${photo(id, "original")}${bar}${saved ? '<div class="favorite-toast">즐겨찾기에 추가했습니다</div>' : ""}<div class="tools">${actions.map(key => icon(key, key === tool)).join("")}</div></div>`;
   };
@@ -60,16 +60,16 @@ function devicePreview(topic, step, device) {
     return title + `<div class="compression"><div>${options}</div><div class="candidates">⊟　전체 선택　 1개 선택됨 · 8 MB${files}</div></div>`;
   };
   const similar = () => {
-    if (step === 1) return `<div class="viewer">${photo(8,"original")}<div class="bar">${icon("close")}<b class="counter">1 / 3</b></div><b class="tools">★　대표 사진</b></div>`;
+    if (step === 1) return `<div class="viewer">${photo(19,"original")}<div class="bar">${icon("close")}<b class="counter">1 / 6</b></div><b class="tools">★　대표 사진</b></div>`;
     const cluster = ids => `<div><b>높은 유사도　 ${ids.length}장 · ${ids.length * 3} MB</b>
-      <div class="cluster">${ids.map(id => tile(id, step === 0 && id === 8)).join("")}</div></div>`;
+      <div class="cluster">${ids.map(id => tile(id, step === 0 && id === 19)).join("")}</div></div>`;
     return header("유사한 사진 찾기") +
       `<div class="summary">
         <div class="hint">짧게 누르면 선택/해제, 길게 누르면 크게 보거나<br>대표 사진으로 정할 수 있습니다.</div>
         ${button("휴지통 보내기", step === 2)}
         ${step >= 2 ? "⊟　전체 선택　 1장 선택됨 · 3 MB" : "☐　전체 선택"}
       </div>
-      <div class="groups${step >= 2 ? " picked" : ""}">${cluster([8, 19, 20])}${cluster([21, 22])}</div>` +
+      <div class="groups${step >= 2 ? " picked" : ""}">${cluster([19, 31, 30, 28, 29, 32])}${cluster([21, 22])}</div>` +
       (step === 3 ? modal("선택한 사진을 휴지통으로 보내시겠습니까?", "선택한 사진 1장을 휴지통으로 보냅니다.<br>영구 삭제되면 약 3 MB의 저장공간을 확보할 수 있습니다.", "휴지통 보내기") : "");
   };
   const search = () => {
@@ -85,10 +85,11 @@ function devicePreview(topic, step, device) {
     return viewer(23, step === 1 ? "favorite_unselected" : null);
   };
   const lock = () => {
-    if (!step) return galleryView(gallery, 4);
-    if (step === 3) return galleryView(gallery.map(id => id === 4 ? "cover" : id));
-    return viewer(4, step === 1 ? "lock_open" : null) +
-      (step === 2 ? modal("잠금 썸네일에 표시할 글자", "생일 선물", "잠금") : "");
+    const gallery = [23, 25, 27, 26, 17, 3, 9, 7, 8, 11, 14, 16];
+    if (!step) return galleryView(gallery, 27);
+    if (step === 3) return galleryView(gallery.map(id => id === 27 ? "cover" : id));
+    return viewer(27, step === 1 ? "lock_open" : null) +
+      (step === 2 ? modal("잠금 썸네일에 표시할 글자", "비밀", "잠금") : "");
   };
   return '<div class="frame demo">' + ({organize, compress, similar, search, favorite, lock})[topic]() + '</div>';
 }

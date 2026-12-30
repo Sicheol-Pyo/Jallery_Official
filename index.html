@@ -6,22 +6,22 @@
   <meta name="theme-color" content="#efe4d1">
   <title>Jallery · 사진 정리와 검색을 위한 안드로이드 갤러리</title>
   <meta name="description" content="여행 사진을 날짜별로 나누고, 비슷한 사진을 비교하고, 촬영한 달로 사진을 검색합니다. Jallery 사용법과 출시 소식입니다.">
-  <meta property="og:title" content="Jallery · 여행 사진을 날짜별로 정리하는 법">
+  <meta property="og:title" content="Jallery · 사진 정리와 검색을 위한 안드로이드 갤러리">
   <meta property="og:description" content="사진을 옮기기 전에 새 폴더에 어떤 사진이 담길지 확인할 수 있습니다.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
   <link rel="icon" href="assets/app-icon.png">
   <script src="theme.js?v=sand"></script>
-  <link rel="stylesheet" href="styles.css?v=slow8">
-  <link rel="stylesheet" href="tour.css?v=features7">
-  <script src="translations.js?v=features7" defer></script>
-  <script src="locale.js?v=features7" defer></script>
-  <script src="device-demo.js?v=features7" defer></script>
-  <script src="tour.js?v=features7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=stories9">
+  <link rel="stylesheet" href="tour.css?v=stories9">
+  <script src="translations.js?v=stories9" defer></script>
+  <script src="locale.js?v=stories9" defer></script>
+  <script src="device-demo.js?v=stories9" defer></script>
+  <script src="tour.js?v=stories9" defer></script>
   <script src="water.js?v=film4" defer></script>
   <script src="scene.js?v=features7" defer></script>
-  <script src="story-pages.js?v=features7" defer></script>
-  <script src="site.js?v=slow8" defer></script>
+  <script src="story-pages.js?v=stories9" defer></script>
+  <script src="site.js?v=stories9" defer></script>
   <script src="inquiry.js?v=features7" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
@@ -59,69 +59,61 @@
     <a href="#contact"><span>출시 안내</span></a>
   </aside>
   <main id="main">
-    <section class="hero wrap" id="about" data-slide="tram" aria-label="Jallery 사진 이야기" aria-roledescription="슬라이드 쇼">
+    <section class="hero wrap" id="about" data-slide="haru" aria-label="Jallery 사진 이야기" aria-roledescription="슬라이드 쇼">
       <div class="copy">
         <img class="hero-logo" src="assets/logo.png" width="703" height="218" alt="Jallery">
         <div class="intro-message">
-          <h1>여행 사진을<br><em>날짜별로</em> 정리합니다</h1>
-          <p>‘콘텐츠 자동 정리’에서 일별을 선택해<br>전차와 등대 사진을 날짜별로 옮깁니다.</p>
-          <a class="primary" href="#organize">정리하는 법 보기 <span>→</span></a>
+          <h1>마음에 든 사진은<br><em>즐겨찾기</em>에 담습니다</h1>
+          <p>사진 아래 별표를 누르면<br>즐겨찾기에서 바로 다시 볼 수 있습니다.</p>
+          <a class="primary" href="#favorite">즐겨찾기 사용법 보기 <span>→</span></a>
         </div>
       </div>
       <div class="stage">
-      <div class="album" data-slide="tram">
-        <figure class="print"><div class="picture"><img src="assets/tram.webp" fetchpriority="high" width="1080" height="720" alt="해안 전차 창가에서 카메라를 든 모아"></div><figcaption>바다 여행 · 첫날</figcaption></figure>
-        <figure class="second"><div class="seascape"><img src="assets/coast.webp" width="585" height="437" alt="수국 너머로 보이는 등대와 돛단배"></div><figcaption>바다 여행 · 둘째 날</figcaption></figure>
-        <button class="swap" type="button" aria-label="둘째 날 사진 크게 보기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>
-        </button>
-        <img class="folder" src="assets/feature-organize.png" alt="">
+      <div class="album" data-slide="haru">
+        <figure class="print"><div class="picture"><img src="assets/haru.webp" fetchpriority="high" width="1080" height="720" alt="바닷가에서 여행 사진을 찍은 하루와 친구들"></div><figcaption>하루와 친구들</figcaption></figure>
       </div>
       <div class="slides" hidden>
         <button type="button" aria-label="이전 이야기">‹</button>
         <span class="pages"></span>
         <button type="button" aria-label="다음 이야기">›</button>
+        <button type="button" class="playback" aria-label="자동 재생 일시정지">Ⅱ</button>
       </div>
       </div>
     </section>
     <section id="stories" class="wrap">
       <div class="heading"><h2>사진 이야기</h2></div>
       <div class="cards">
-        <a class="card" href="#organize">
-          <img src="assets/tram.webp?v=4" alt="해안 전차 창가에서 카메라를 든 모아">
-          <small>날짜별 정리 <span>↗</span></small>
-          <strong>“전차는 첫날,<br>등대는 둘째 날!”</strong>
-        </a>
-        <a class="card" href="#favorite">
+        <a class="card" data-story="haru" href="#favorite">
           <img src="assets/haru.webp?v=4" alt="바닷가에서 여행 사진을 찍은 하루와 친구들">
           <small>즐겨찾기 <span>↗</span></small>
-          <strong>“우리 셋이 웃는 사진,<br>별표 해 둘까?”</strong>
+          <strong>“어? 그 사진이<br>어디에 있지?”</strong>
         </a>
-        <a class="card" href="#lock">
-          <img src="assets/moa.webp?v=4" alt="생일 선물을 든 모아">
+        <a class="card" data-story="moa" href="#lock">
+          <img src="assets/stories/gift3.webp" alt="생일 선물을 든 모아">
           <small>사진 잠금 <span>↗</span></small>
-          <strong>“생일 전까진<br>선물 사진 잠가 둘래.”</strong>
+          <strong>“쉿! 생일 전까진<br>비밀이야.”</strong>
         </a>
-        <a class="card" href="#search">
+        <a class="card" data-story="gaeul" href="#search">
           <img src="assets/gaeul.webp" alt="놀이공원으로 봄 소풍을 간 가을이 호숫가에서 웃는 모습">
           <small>사진 검색 <span>↗</span></small>
           <strong>“우리 소풍 간 날,<br>5월 며칠이었지?”</strong>
         </a>
-        <a class="card" href="#similar">
+        <a class="card" data-story="family" href="#similar">
           <img src="assets/family.webp?v=4" alt="엄마와 아들">
           <small>유사한 사진 찾기 <span>↗</span></small>
-          <strong>“세 장 다 웃었네!<br>어떤 게 제일 좋아?”</strong>
+          <strong>“여섯 장이나 찍혔네!<br>어떤 게 제일 좋아?”</strong>
         </a>
-        <a class="card" href="#compress">
-          <img src="assets/dad.webp" alt="아빠와 딸">
+        <a class="card" data-story="dad" href="#compress">
+          <img src="assets/stories/dance0.webp" alt="아빠와 딸">
           <small>사진 용량 줄이기 <span>↗</span></small>
-          <strong>“원본은 남겨 두고<br>용량을 줄여 볼까?”</strong>
+          <strong>“우리 딸 사진으로<br>가득 찼네!”</strong>
         </a>
       </div>
     </section>
     <section id="guide" class="wrap">
       <div class="guide-menu">
         <h2>미리보는 Jallery</h2>
+        <button class="story-return" type="button" hidden>이야기로 돌아가기</button>
       </div>
       <div class="instructions">
         <details id="organize">
@@ -182,6 +174,7 @@
     <div class="story-content">
       <div class="story-top">
         <div><span class="story-feature"></span><h2 id="story-title"></h2></div>
+        <button class="share-story" type="button">링크 복사</button>
         <button class="story-close" type="button" aria-label="사진 이야기 닫기" autofocus>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
         </button>
@@ -210,7 +203,7 @@
         <a href="https://www.instagram.com/jallery_official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
         <a href="https://sites.google.com/view/jallery-privacy">개인정보처리방침 ↗</a>
       </div>
-      <p>© 2026 Jallery. All rights reserved.</p>
+      <p>© 2026 Jallery. All rights reserved.<br>본 사이트의 모든 콘텐츠는 무단 복제 및 배포를 금지합니다.</p>
     </footer>
   </div>
 </body>

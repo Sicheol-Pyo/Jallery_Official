@@ -35,6 +35,16 @@ function translateTree(element) {
   const select = control.querySelector("select");
   select.selectedIndex = siteLocale;
   document.documentElement.lang = select.selectedOptions[0].lang;
+  const names = [
+    ["한국어", "영어", "중국어(간체)", "일본어"],
+    ["Korean", "English", "Chinese (Simplified)", "Japanese"],
+    ["韩语", "英语", "简体中文", "日语"],
+    ["韓国語", "英語", "中国語（簡体字）", "日本語"]
+  ];
+  for (const option of select.options) {
+    option.lang = document.documentElement.lang;
+    option.textContent = names[siteLocale][option.index];
+  }
   control.querySelector("span").textContent = select.value.toUpperCase();
   control.hidden = false;
   translateTree(document.body);
@@ -58,4 +68,20 @@ function translateTree(element) {
     if (section) url.hash = section === "guide" ? document.querySelector("#guide").dataset.topic : section;
     location.replace(url.href);
   };
+})();
+
+(() => {
+  const editable = "input, textarea, [contenteditable=true], .destination b";
+  function protect(event) {
+    if (event.target.closest?.(editable)) return;
+    const selection = getSelection();
+    if (event.type === "copy" && selection.rangeCount &&
+        selection.getRangeAt(0).commonAncestorContainer.parentElement?.closest(".destination b")) return;
+    event.preventDefault();
+  }
+  for (const type of ["contextmenu", "dragstart", "copy"]) document.addEventListener(type, protect);
+  document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey &&
+        event.key.toLowerCase() === "a" && !event.target.closest("select")) protect(event);
+  });
 })();

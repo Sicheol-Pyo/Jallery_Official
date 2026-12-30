@@ -1,31 +1,22 @@
 const photoStories = {
-  tram: {
-    title: "모아의 바다 여행",
-    pages: [
-      ["tram", "해안 전차에서 사진을 찍는 모아", "“전차는 첫날, 등대는 둘째 날!”", "여행이 끝나고 보니 이틀 동안 찍은 사진이 카메라 폴더에 섞여 있습니다."],
-      ["@dates", "카메라 폴더와 일별을 선택한 화면", "“하루씩 나눠 놓으면 찾기 쉽겠다.”", "모아는 Jallery의 ‘콘텐츠 자동 정리’에서 사진이 든 폴더와 ‘일별’을 선택합니다."],
-      ["@folders", "첫날과 둘째 날의 폴더 미리보기", "“옮기기 전에 한 번 열어 볼까?”", "두 폴더를 확인한 모아가 ‘정리하기’를 누르고 이동을 승인합니다."],
-      ["coast", "노을이 지는 바닷가의 빨간 등대", "“여기 있네. 돌아오는 배에서 본 노을!”", "모아는 새로 생긴 둘째 날 폴더에서 등대 사진을 바로 찾았습니다."]
-    ]
-  },
   haru: {
-    title: "하루와 친구들, 등대 앞에서",
+    title: "다시 보고 싶은 그날",
     pages: [
-      ["haru", "바닷가에서 나란히 웃는 하루와 두 친구", "“내일은 저 등대 앞에서도 찍자!”", "여행 첫날, 세 사람은 파도 소리에 맞춰 셔터를 눌렀습니다."],
-      ["stories/haru-1", "돌아오는 기차에서 사진을 찾는 하루", "“다 같이 눈 감은 사진, 어디 갔지?”", "기차에서 한참을 넘겨 겨우 찾은 사진입니다. 다음엔 바로 꺼내 보고 싶습니다."],
-      ["@star", "등대 사진 아래 즐겨찾기 별표", "“이 사진엔 별표를 해 둬야지.”", "하루가 Jallery에서 사진 아래 별표를 누르자 별이 노랗게 채워집니다."],
-      ["@saved", "즐겨찾기에 담긴 세 친구의 사진", "“이제 사진첩을 다 뒤질 필요가 없네!”", "하루는 목록으로 돌아가 메뉴에서 ‘즐겨찾기’를 엽니다. 표시해 둔 사진이 보입니다."],
-      ["stories/haru-2", "등대 앞에서 눈을 감고 웃는 세 친구", "“우리 셋 다 똑같이 웃었네.”", "또렷하게 나온 사진도 많지만, 친구들이 다시 보고 싶어 한 건 이 한 장이었습니다."]
+      ["stories/train0", "", "“그때 참 재밌었는데…”", "기차 창밖의 푸른 바다를 보니 지난여름 친구들과 떠난 여행이 떠올랐어요."],
+      ["stories/train1", "", "“어? 그 사진이 어디에 있지?”", "푸른 바다 앞에서 셋이 웃던 사진을 한참 찾았어요."],
+      ["@star", "", "“찾았다! 별표를 해 둬야지.”", "사진 아래 별표를 눌러 즐겨찾기에 추가했어요."],
+      ["@saved", "", "다시 보고 싶을 땐, 즐겨찾기에서", "별표를 표시한 사진과 동영상을 한곳에서 볼 수 있어요."],
+      ["stories/train3", "", "“다음 여름에도 같이 가자.”", "소중한 추억이 담긴 사진, Jallery의 즐겨찾기로 언제든 다시 만나보세요."]
     ]
   },
   moa: {
-    title: "모아의 깜짝 선물",
+    title: "그 사진은 비밀이야!",
     pages: [
-      ["moa", "빨간 리본을 맨 노란 선물 상자를 든 모아", "“리본 묶는 데만 한 시간! 사진으로 남겨야지.”", "모아는 생일 선물을 찍어 두고 상자를 찬장에 숨겼습니다."],
-      ["stories/moa-1", "문 쪽을 돌아보며 깜짝 놀란 모아", "“벌써 왔어? 어제 찍은 사진 보여 달라고?”", "상자는 숨겼지만 사진이 남았습니다. 모아는 휴대폰에 화면 잠금이 설정돼 있는지 확인합니다."],
-      ["@lock", "선물 사진 아래 자물쇠와 잠금 표시 문구", "“사진 대신 뭐라고 써 둘까?”", "Jallery에서 선물 사진을 열고 자물쇠를 누릅니다. ‘생일 선물’이라고 적고 ‘잠금’을 선택합니다."],
-      ["@cover", "사진 대신 생일 선물이라는 글자가 보이는 목록", "“열려면 내가 인증해야 해.”", "Jallery 목록에는 글자만 표시됩니다. 다른 갤러리에서는 원본이 보일 수 있습니다."],
-      ["stories/moa-2", "선물을 보고 기뻐하는 친구와 모아", "“짜잔! 이제 보여 줘도 돼. 생일 축하해!”", "친구는 리본을 풀기 전에 모아와 선물 상자를 한 장 더 찍었습니다."]
+      ["stories/gift0", "", "“이거라면 분명 좋아하겠지?”", "모아는 단짝의 생일 선물을 미리 사서 사진으로 남겼어요."],
+      ["stories/gift1", "", "“어? 여기 ‘비밀’은 뭐야?”", "며칠 뒤 카페에서 도쿄 여행 사진을 보던 친구가 손을 멈췄어요."],
+      ["stories/gift2", "", "“쉿! 비밀이야.” “더 궁금하잖아!”", "둘은 평소에도 사진을 자주 봐서 모아가 미리 선물 사진을 잠가 뒀어요."],
+      ["@lock", "", "모아가 비밀을 지킨 방법", "화면 잠금 설정 후 자물쇠를 누르고 ‘비밀’을 입력해 잠갔어요. Jallery에서 열 때는 인증이 필요해요. 다른 앱에서는 원본이 보일 수 있어요."],
+      ["stories/gift3", "", "“생일 축하해!” “이게 그 비밀이었어?!”", "아직은 보여주고 싶지 않은 사진, Jallery의 사진 잠금으로 나만의 비밀을 간직하세요."]
     ]
   },
   gaeul: {
@@ -39,24 +30,27 @@ const photoStories = {
     ]
   },
   family: {
-    title: "엄마와 아들, 웃음이 터진 순간",
+    title: "내가 제일 좋아하는 사진",
     pages: [
       ["samples/family-look", "장난스럽게 엄마를 바라보는 아이", "“엄마, 나 안 웃을 수 있어!”", "꽃밭에 돗자리를 펴고 둘만의 웃음 참기 대회가 시작됐습니다."],
       ["stories/family-1", "아이의 콧등에 내려앉은 노란 나비", "“엄마… 코가 간질간질해.”", "그때 노란 나비 한 마리가 살포시 내려앉았습니다."],
-      ["stories/family-2", "나비가 날아오르자 엄마와 아이가 함께 웃는 모습", "“푸하하! 엄마도 웃었잖아!”", "나비가 날아오르자 둘 다 웃음을 터뜨렸습니다. 그사이 사진이 세 장 더 찍혔습니다."],
-      ["@group", "유사한 사진 찾기에 모인 세 장", "“세 장 다 웃었네! 어떤 게 제일 좋아?”", "엄마가 Jallery의 ‘유사한 사진 찾기’를 열자 비슷한 구도의 사진이 한 그룹에 모입니다."],
-      ["@compare", "크게 보면서 표정을 비교하는 사진", "“이건 네가 나를 보고 웃는 사진이네.”", "사진을 길게 누르고 ‘사진 크게 보기’를 선택합니다. 한 장씩 넘기며 표정을 비교합니다."],
-      ["samples/family-smile", "두 눈을 감고 활짝 웃는 엄마와 아들", "“다 좋아! 엄마가 다 웃고 있잖아.”", "엄마는 휴지통에 보낼 사진을 고르지 않고 세 장 모두 간직했습니다."]
+      ["stories/family-2", "나비가 날아오르자 엄마와 아이가 함께 웃는 모습", "“푸하하! 엄마도 웃었잖아!”", "나비가 날아오르자 둘 다 웃음을 터뜨렸어요. 연속 사진에 그 순간이 담겼어요."],
+      ["@group", "", "“여섯 장이나 찍혔네! 어떤 게 제일 좋아?”", "‘유사한 사진 찾기’로 비슷한 사진을 한곳에 모아 봤어요."],
+      ["stories/picnic1", "", "“엄마는 네가 활짝 웃는 이 사진이 제일 맘에 드는데?”", "엄마가 고른 건 눈이 반달이 되도록 웃는 아들 사진이었어요."],
+      ["stories/picnic2", "", "“나는 엄마가 이쁘게 웃는 이 사진이 좋아!”", "아이가 고른 사진 속에서는 엄마가 환하게 웃고 있었어요."],
+      ["stories/picnic3", "", "두 장 다 간직하기로 했어요.", "비슷해 보여도 저마다 다른 소중한 순간. Jallery의 유사한 사진 찾기로 마음에 드는 사진을 골라보세요."]
     ]
   },
   dad: {
-    title: "아빠와 딸의 기념사진",
+    title: "아빠의 휴대폰이 가득 찬 이유",
     pages: [
-      ["stories/dad-1", "소파에 앉아 아빠를 올려다보는 딸", "“아빠, 우리 웃는 사진 할머니도 보여 드리자.”", "잠들기 전, 딸은 할머니에게 보낼 사진을 직접 골랐습니다."],
-      ["dad", "창가에서 마주 보고 웃는 아빠와 딸", "“이 사진은 크게 뽑아서 우리 집에도 두자.”", "사진을 보내기엔 용량이 큽니다. 아빠는 인화할 원본도 남기고 싶습니다."],
-      ["@quality", "기념사진과 균형 화질을 선택한 화면", "“먼저 얼마나 작아지는지 볼까?”", "아빠는 Jallery의 ‘사진 용량 줄이기’에서 화질과 사진을 고르고 ‘압축 후 용량 확인하기’를 누릅니다."],
-      ["@copy", "압축한 사본과 원본을 남기는 선택", "“작은 사본만 보내고 원본은 남기자.”", "예상 용량을 확인하고 ‘사진 압축하기’를 누릅니다. 압축 후 ‘나중에’를 선택해 원본도 남깁니다."],
-      ["stories/dad-2", "아빠 곁에서 잠든 딸", "“너 웃는 게 아빠 어릴 때랑 똑같구나.”", "아빠가 사본을 보내고 할머니의 답장이 도착했을 때, 딸은 벌써 꿈나라였습니다."]
+      ["stories/dance0", "", "“아빠! 나 사진 찍어줘!”", "거실에서 춤추던 딸이 두 팔을 활짝 펼쳤어요."],
+      ["stories/dance1", "", "“벌써 용량이 다 찼다고?”", "딸이 포즈를 잡은 순간, 저장 공간 부족 알림이 떴어요."],
+      ["@growth", "", "“첫돌, 첫걸음… 어떻게 하나를 지우지?”", "처음 품에 안은 겨울부터 지난가을까지, 온통 딸의 사진이에요."],
+      ["@quality", "", "“사진 용량을 줄여 볼까?”", "사진과 화질을 고르고 예상 용량을 확인한 뒤 ‘사진 압축하기’를 눌러요."],
+      ["@copy", "", "“작게 만든 사진도 확인해 봐야지.”", "압축본을 확인하고 원본 보관 여부를 직접 정해요. 휴지통의 원본이 완전히 삭제돼야 공간이 확보될 수 있어요."],
+      ["stories/dance2", "", "“아빠! 예쁘게 찍어줘야 해!”", "나중에 공간을 확보한 아빠는 오늘의 미소도 사진으로 남겼어요."],
+      ["stories/dance3", "", "“아빠, 이게 나야?” “그럼!”", "소중한 추억은 간직하고 새로운 추억을 위한 공간을 만들어 보세요. Jallery 사진 용량 줄이기."]
     ]
   }
 };
@@ -70,21 +64,19 @@ function storyExample(action) {
   const view = (image, action) => `<div class="example-view">${shot(image)}
     <div>${["viewer_edit_light", "favorite_selected", "lock_open", "viewer_share", "viewer_trash"].map(id =>
       id === action ? focus(icon(id)) : icon(id)).join("")}</div></div>`;
-  const group = ["family", "samples/family-look", "samples/family-smile"];
-  const friends = "stories/haru-2";
+  const group = ["samples/family-look", "stories/family-1", "stories/picnic0", "stories/picnic1", "stories/picnic2", "stories/family-2"];
+  const friends = "haru";
   const example = {
-    dates: () => row(shot("tram"), "Camera　 ✓") + '<div>' + focus("✓ 일별") + "　월별</div>" + focus("다음 (1개 폴더)"),
-    folders: () => "<b>정리할 폴더 미리보기</b>" + row(shot("tram"), "2026-05-04") + row(shot("coast"), "2026-05-05") + focus("정리하기"),
+    growth: () => '<div class="example-grid growth">' + Array.from({length: 7}, (_, i) => shot("stories/album" + i)).join("") + '</div>',
     star: () => view(friends, "favorite_selected"),
     saved: () => row(icon("favorite_selected"), "즐겨찾기") + gallery([friends]) + "<b>즐겨찾기에 추가했습니다</b>",
-    lock: () => row(icon("lock_open"), "잠금 썸네일에 표시할 글자") + row(shot("moa"), "생일 선물") + focus("잠금"),
-    cover: () => "<b>모든 콘텐츠</b>" + `<div class="example-grid">${shot("gaeul")}<div class="example-cover">${icon("lock")}생일 선물</div>${shot("stories/gaeul-2")}</div>`,
+    lock: () => row(icon("lock_open"), "잠금 썸네일에 표시할 글자") + row(shot("stories/gift0"), "비밀") + focus("잠금"),
+    cover: () => "<b>모든 콘텐츠</b>" + `<div class="example-grid">${shot("stories/album7")}<div class="example-cover">${icon("lock")}비밀</div>${shot("stories/album8")}</div>`,
     month: () => row(icon("search_empty"), "5월") + gallery(["gaeul", "stories/gaeul-2", "samples/scene_11"]),
     year: () => row(icon("search_empty"), "2026년 5월") + gallery(["gaeul", "stories/gaeul-2"]),
     group: () => "<b>높은 유사도</b>" + gallery(group) + focus("사진 크게 보기"),
-    compare: () => '<div class="example-view">' + shot("family") + '<div>1 / 3</div></div>',
-    quality: () => row(shot("dad"), "IMG_0018.jpg　 8 MB") + "<div>높음　" + focus("균형 · 추천") + "　절약</div>" + focus("압축 후 용량 확인하기"),
-    copy: () => row(shot("dad"), "8 MB → 2 MB") + "<b>원본을 휴지통으로 보내 저장공간을 확보하시겠습니까?</b>" + focus("나중에")
+    quality: () => row(shot("stories/album3"), "IMG_0018.jpg　 8 MB") + "<div>높음　" + focus("균형 · 추천") + "　절약</div>" + focus("압축 후 용량 확인하기"),
+    copy: () => row(shot("stories/album3"), "8 MB → 2 MB") + "<b>원본을 휴지통으로 보내 저장공간을 확보하시겠습니까?</b>" + '<div>' + focus("나중에") + " " + focus("휴지통으로 보내기") + "</div>"
   };
   const panel = document.createElement("div");
   panel.className = "story-example";
@@ -94,7 +86,7 @@ function storyExample(action) {
   return panel;
 }
 
-function showPhotoStory(card, dialog) {
+function showPhotoStory(card, dialog, initial = 0) {
   const name = card.querySelector(".story-art").dataset.story;
   const {title, pages} = photoStories[name];
   const viewport = dialog.querySelector(".story-window");
@@ -102,6 +94,7 @@ function showPhotoStory(card, dialog) {
   const next = dialog.querySelector(".story-next");
   let index = 0;
   let start;
+  let touchIndex;
   dialog.dataset.story = name;
   dialog.dataset.topic = card.hash.slice(1);
   const feature = document.querySelector('.choices [data-topic="' + dialog.dataset.topic + '"]').title;
@@ -125,18 +118,33 @@ function showPhotoStory(card, dialog) {
     scene.className = "story-page";
     if (asset.startsWith("@")) {
       scene.setAttribute("role", "group");
-      scene.setAttribute("aria-label", t(alt));
+      scene.setAttribute("aria-label", t(alt || quote));
     }
     scene.append(frames[index]);
+    if (["stories/train0", "stories/train3", "stories/gift1"].includes(asset)) {
+      const inset = sceneLayer(scene, "story-inset");
+      if (name === "moa") inset.append(storyExample("cover").querySelector(".example-grid"));
+      else {
+        const memory = new Image();
+        memory.src = "assets/haru.webp";
+        memory.alt = t("바닷가에서 여행 사진을 찍은 하루와 친구들");
+        inset.append(memory);
+      }
+    }
+    if (asset === "@star") {
+      const inset = sceneLayer(scene, "story-inset");
+      inset.classList.add("reaction");
+      inset.innerHTML = '<img src="assets/stories/train2.webp" alt="">';
+    }
     viewport.replaceChildren(scene);
     if (!motion.matches) {
       if (!asset.startsWith("@")) {
         const layer = sceneLayer(scene, "ambience");
         layer.setAttribute("aria-hidden", "true");
-        if (asset === "stories/haru-1" || asset === "stories/gaeul-school") {
+        if (asset.startsWith("stories/train") || asset === "stories/gaeul-school") {
           if (name === "gaeul") layer.classList.add("from-left");
           windowLight(layer);
-        } else addAtmosphere(name === "tram" ? "haru" : name, layer, name !== "moa" || asset === "stories/moa-2");
+        } else addAtmosphere(name, layer, name !== "moa" || asset === "stories/gift3");
       }
       if (direction) scene.animate([
         {transform: "translateX(" + (direction * 9) + "%)", opacity: .12},
@@ -156,21 +164,49 @@ function showPhotoStory(card, dialog) {
     }
     dialog.querySelector(".story-count").textContent = (index + 1) + " / " + pages.length;
     prev.disabled = index === 0;
-    next.textContent = index === pages.length - 1 ? t("마침") : t("다음 ›");
+    next.textContent = index === pages.length - 1 ? t("사용법 보기") : t("다음 ›");
   }
 
   prev.onclick = () => display(index - 1);
-  next.onclick = () => index === pages.length - 1 ? dialog.close() : display(index + 1);
+  const share = dialog.querySelector(".share-story");
+  share.textContent = t("링크 복사");
+  share.onclick = async () => {
+    const url = location.protocol === "file:"
+      ? new URL("../", document.querySelector('meta[property="og:image"]').content)
+      : new URL(location.pathname, location.origin);
+    url.searchParams.set("lang", document.querySelector(".language select").value);
+    url.hash = "story-" + name;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (dialog.dataset.story === name) share.textContent = t("복사됨");
+    } catch {
+      window.prompt(t("링크 복사"), url.href);
+    }
+  };
+  next.onclick = () => {
+    if (index < pages.length - 1) return display(index + 1);
+    dialog.close();
+    const resume = document.querySelector(".story-return");
+    resume.hidden = false;
+    resume.onclick = () => {
+      resume.hidden = true;
+      document.querySelector("#stories").scrollIntoView();
+      openStory(card, index);
+    };
+    history.pushState(null, "", card.hash);
+    followLink();
+  };
   dialog.onkeydown = event => {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     event.preventDefault();
     display(index + (event.key === "ArrowRight" ? 1 : -1));
   };
   viewport.ontouchstart = event => {
+    touchIndex = index;
     start = event.touches.length === 1 ? event.touches[0] : null;
   };
   viewport.ontouchend = event => {
-    if (!start) return;
+    if (!start || touchIndex !== index) return;
     const end = event.changedTouches[0];
     const dx = start.clientX - end.clientX;
     if (Math.abs(dx) > Math.max(36, Math.abs(start.clientY - end.clientY) * 1.5)) display(index + Math.sign(dx));
@@ -178,12 +214,14 @@ function showPhotoStory(card, dialog) {
   };
   const syncMotion = () => display(index);
   motion.addEventListener("change", syncMotion);
-  dialog.onclose = () => {
+  dialog.addEventListener("close", () => {
     motion.removeEventListener("change", syncMotion);
+    if (dialog.open) return;
     viewport.replaceChildren();
-    card.focus({preventScroll: true});
-  };
-  display(0);
+    if (location.hash === "#story-" + name) history.replaceState(null, "", "#stories");
+    if (!document.querySelector(".choices a:focus")) card.focus({preventScroll: true});
+  }, {once: true});
+  display(initial);
   dialog.showModal();
   dialog.scrollTop = 0;
 }

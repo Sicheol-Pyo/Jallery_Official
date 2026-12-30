@@ -30,7 +30,14 @@ function markLocation() {
 
 function followLink() {
   const id = requestedSection();
+  if (storyDialog.open) storyDialog.close();
   if (!id) return;
+  const artwork = Array.from(document.querySelectorAll(".story-art")).find(item => id === "story-" + item.dataset.story);
+  if (artwork) {
+    stories.scrollIntoView();
+    openStory(artwork.closest(".card"));
+    return;
+  }
   const topic = Array.from(document.querySelectorAll(".choices a")).find(link => link.dataset.topic === id);
   const target = topic || document.getElementById(id);
   if (!target) return;
@@ -67,14 +74,6 @@ markLocation();
 window.addEventListener("load", followLink, { once: true });
 
 const album = document.querySelector(".album");
-const swap = album.querySelector(".swap");
-swap.hidden = false;
-swap.addEventListener("click", () => {
-  scheduleSlide();
-  const second = album.classList.toggle("swapped");
-  swap.setAttribute("aria-label", second ? t("첫날 사진 크게 보기") : t("둘째 날 사진 크게 보기"));
-});
-
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const hero = document.querySelector(".hero");
 const controls = hero.querySelector(".slides");
@@ -86,14 +85,20 @@ const cta = hero.querySelector(".primary");
 const portrait = album.querySelector(".picture img");
 const label = album.querySelector("figcaption");
 const slides = [
-  ["tram", "모아의 바다 여행", heading.innerHTML, description.innerHTML, "organize", "정리하는 법 보기"],
   ["haru", "하루와 친구들", "마음에 든 사진은<br><em>즐겨찾기</em>에 담습니다", "사진 아래 별표를 누르면<br>즐겨찾기에서 바로 다시 볼 수 있습니다.", "favorite", "즐겨찾기 사용법 보기"],
+  ["moa", "모아의 깜짝 선물", "생일 전까진<br><em>우리만의 비밀</em>", "사진 아래 자물쇠를 눌러 잠그면<br>Jallery에서 사진 대신 글자가 보입니다.", "lock", "사진 잠금 보기"],
   ["gaeul", "가을이의 봄 소풍", "소풍 사진을<br><em>촬영한 달</em>로 찾습니다", "정확한 날짜를 모를 때는<br>‘5월’만 입력해 사진을 찾을 수 있습니다.", "search", "사진 검색 보기"],
-  ["family", "엄마와 아들의 피크닉", "닮은 듯 다른<br><em>아이의 웃음</em>", "‘유사한 사진 찾기’에서 사진을 길게 눌러<br>두 사람의 표정을 크게 비교합니다.", "similar", "비슷한 사진 비교하기"],
-  ["dad", "아빠와 딸의 기념사진", "원본은 그대로,<br><em>사본은 가볍게</em>", "‘사진 용량 줄이기’에서 화질을 고르고<br>예상 용량을 확인한 뒤 압축합니다.", "compress", "용량 줄이는 법 보기"],
-  ["moa", "모아의 깜짝 선물", "생일 전까진<br><em>우리만의 비밀</em>", "사진 아래 자물쇠를 눌러 잠그면<br>Jallery에서 사진 대신 글자가 보입니다.", "lock", "사진 잠금 보기"]
+  ["family", "엄마와 아들의 피크닉", "닮은 듯 다른<br><em>우리의 웃음</em>", "‘유사한 사진 찾기’에서 사진을 길게 눌러<br>두 사람의 표정을 크게 비교합니다.", "similar", "비슷한 사진 비교하기"],
+  ["dad", "아빠의 휴대폰이 가득 찬 이유", "성장 사진으로 가득 찬<br><em>아빠의 휴대폰</em>", "‘사진 용량 줄이기’에서 화질을 고르고<br>예상 용량을 확인한 뒤 압축합니다.", "compress", "용량 줄이는 법 보기"]
 ];
-const originalAlt = portrait.alt;
+const playback = controls.querySelector(".playback");
+let paused = false;
+playback.onclick = () => {
+  paused = !paused;
+  playback.textContent = paused ? "▶" : "Ⅱ";
+  playback.setAttribute("aria-label", t(paused ? "자동 재생 시작" : "자동 재생 일시정지"));
+  scheduleSlide();
+};
 let current = 0;
 let onScreen = false;
 let timer;
@@ -106,13 +111,28 @@ const picture = portrait.parentElement;
 let scene;
 function mountScene(name) {
   scene?.remove();
-  scene = motion.matches ? null : animateScene(name, picture, portrait);
+  scene = null;
+  if (motion.matches) return;
+  if (name === "moa" || name === "dad") {
+    const layer = sceneLayer(picture, "scene");
+    addAtmosphere(name, layer, true);
+    scene = {
+      remove: () => layer.remove(),
+      setPlaying(active) {
+        for (const animation of layer.getAnimations({subtree: true})) {
+          if (active) animation.play();
+          else animation.pause();
+        }
+      }
+    };
+  } else scene = animateScene(name, picture, portrait);
 }
 
 mountScene(hero.dataset.slide);
 function scheduleSlide() {
   clearTimeout(timer);
-  const running = onScreen && !document.hidden && !motion.matches;
+  playback.hidden = motion.matches;
+  const running = !paused && onScreen && !document.hidden && !motion.matches;
   hero.classList.toggle("live", running);
   scene?.setPlaying(running);
   if (running && !cta.matches(":focus-visible") && !(matchMedia("(hover: hover)").matches && cta.matches(":hover"))) {
@@ -132,12 +152,8 @@ function showMessage() {
 function showAlbum() {
   const [name, title] = slides[current];
   album.dataset.slide = name;
-  album.classList.remove("swapped");
-  swap.hidden = current !== 0;
-  swap.setAttribute("aria-label", t("둘째 날 사진 크게 보기"));
-  portrait.src = "assets/" + name + ".webp?v=4";
-  portrait.alt = current ? title : originalAlt;
-  label.textContent = current ? title : t("바다 여행 · 첫날");
+  portrait.src = document.querySelector('.card[data-story="' + name + '"] img').src;
+  portrait.alt = label.textContent = title;
   mountScene(name);
   scene?.setPlaying(hero.classList.contains("live"));
 }
@@ -150,11 +166,11 @@ function cancelFade(element) {
   }
 }
 
-function fadeThrough(element, update, delay, duration) {
+function fadeThrough(element, update, duration) {
   const opacity = getComputedStyle(element).opacity;
   cancelFade(element);
   const fade = element.animate([{opacity}, {opacity: 0}], {
-    duration: duration * .4, delay, easing: "ease-in", fill: "both"
+    duration: duration * .4, easing: "ease-in", fill: "both"
   });
   fade.onfinish = () => {
     update();
@@ -183,8 +199,8 @@ function displaySlide(position, manual = false) {
     return;
   }
   const duration = manual ? 850 : 1150;
-  fadeThrough(message, showMessage, 0, duration);
-  fadeThrough(album, showAlbum, manual ? 370 : 530, duration);
+  fadeThrough(message, showMessage, duration);
+  fadeThrough(album, showAlbum, duration);
 }
 
 slides.forEach((slide, n) => {
@@ -273,10 +289,10 @@ const stories = document.querySelector("#stories");
 const storyDialog = document.querySelector(".story-dialog");
 let pointerCard, activeCard, effects;
 
-function openStory(card) {
+function openStory(card, initial) {
   stopTravel();
   pointerCard = null;
-  showPhotoStory(card, storyDialog);
+  showPhotoStory(card, storyDialog, initial);
   syncStory();
 }
 
@@ -302,7 +318,7 @@ function syncStory() {
   if (!motion.matches && !effects) {
     effects = sceneLayer(artwork, "ambience");
     effects.setAttribute("aria-hidden", "true");
-    addAtmosphere(name === "tram" ? "haru" : name, effects, true);
+    addAtmosphere(name, effects, true);
   }
 }
 
@@ -317,7 +333,7 @@ for (const card of stories.querySelectorAll(".card")) {
   const frame = document.createElement("span");
   frame.className = "story-frame";
   const artwork = sceneLayer(frame, "story-art");
-  artwork.dataset.story = image.getAttribute("src").split("/").pop().split(".")[0];
+  artwork.dataset.story = card.dataset.story;
   image.replaceWith(frame);
   artwork.append(image);
   card.addEventListener("pointerenter", event => {

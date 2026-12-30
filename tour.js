@@ -1,9 +1,11 @@
 const gallery = [23, 5, 4, 24, 17, 3, 9, 7, 8, 11, 14, 16];
 const photo = (number, cls = "") => {
   const source = {
-    4: "moa", 5: "gaeul", 8: "family", 18: "dad", 19: "samples/family-look",
+    4: "moa", 5: "gaeul", 8: "family", 18: "stories/album3", 19: "samples/family-look",
     20: "samples/family-smile", 21: "haru", 22: "samples/haru-smile",
-    23: "stories/haru-2", 24: "stories/gaeul-2"
+    23: "haru", 24: "stories/gaeul-2", 25: "stories/album7", 26: "stories/album8",
+    27: "stories/gift0", 28: "stories/picnic1", 29: "stories/picnic2", 30: "stories/picnic0",
+    31: "stories/family-1", 32: "stories/family-2"
   }[number] || "samples/scene_" + number;
   return `<img class="${cls}" src="assets/${source}.webp?v=4" alt="">`;
 };
@@ -15,7 +17,7 @@ const scenes = {
     "정리한 사진 수를 확인하고 ‘완료’를 누릅니다.",
   ],
   favorite: [
-    "등대 앞에서 세 친구가 함께 웃는 사진을 엽니다.",
+    "푸른 바다 앞에서 세 친구가 함께 웃는 사진을 엽니다.",
     "사진 아래에 있는 별표를 누릅니다.",
     "노란 별과 즐겨찾기 추가 안내를 확인합니다.",
     "목록으로 돌아가 메뉴에서 즐겨찾기를 열면 표시한 사진이 보입니다."
