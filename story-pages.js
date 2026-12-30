@@ -86,7 +86,12 @@ function storyExample(action) {
   return panel;
 }
 
+let storyEvents;
+
 function showPhotoStory(card, dialog, initial = 0) {
+  storyEvents?.abort();
+  storyEvents = new AbortController();
+  const {signal} = storyEvents;
   const name = card.querySelector(".story-art").dataset.story;
   const {title, pages} = photoStories[name];
   const viewport = dialog.querySelector(".story-window");
@@ -190,26 +195,26 @@ function showPhotoStory(card, dialog, initial = 0) {
     event.preventDefault();
     display(index + (event.key === "ArrowRight" ? 1 : -1));
   };
-  viewport.ontouchstart = event => {
+  viewport.addEventListener("touchstart", event => {
     touchIndex = index;
     start = event.touches.length === 1 ? event.touches[0] : null;
-  };
-  viewport.ontouchend = event => {
+  }, {passive: true, signal});
+  viewport.addEventListener("touchcancel", () => { start = null; }, {signal});
+  viewport.addEventListener("touchend", event => {
     if (!start || touchIndex !== index) return;
     const end = event.changedTouches[0];
     const dx = start.clientX - end.clientX;
     if (Math.abs(dx) > Math.max(36, Math.abs(start.clientY - end.clientY) * 1.5)) display(index + Math.sign(dx));
     start = null;
-  };
-  const syncMotion = () => display(index);
-  motion.addEventListener("change", syncMotion);
+  }, {signal});
+  motion.addEventListener("change", () => display(index), {signal});
   dialog.addEventListener("close", () => {
-    motion.removeEventListener("change", syncMotion);
     if (dialog.open) return;
+    storyEvents.abort();
     viewport.replaceChildren();
     if (location.hash === "#story-" + name) history.replaceState(null, "", "#stories");
     if (!document.querySelector(".choices a:focus")) card.focus({preventScroll: true});
-  }, {once: true});
+  }, {signal});
   display(initial);
   dialog.showModal();
   dialog.scrollTop = 0;
