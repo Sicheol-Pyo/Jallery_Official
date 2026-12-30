@@ -177,6 +177,11 @@ if (instructions) {
   };
   const menu = document.querySelector(".guide-menu");
   const player = document.createElement("div");
+  let hoveredChoice;
+  function syncGuideColor() {
+    const choice = hoveredChoice || choices.querySelector("a:focus-visible") || choices.querySelector("[aria-current]");
+    document.documentElement.dataset.guideColor = choice.dataset.topic;
+  }
   for (const detail of instructions.querySelectorAll("details")) {
     const summary = detail.querySelector("summary");
     const link = document.createElement("a");
@@ -188,6 +193,19 @@ if (instructions) {
     const title = document.createElement("span");
     title.textContent = summary.textContent;
     link.append(title);
+    link.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch") return;
+      hoveredChoice = link;
+      syncGuideColor();
+    });
+    function resetChoice() {
+      if (hoveredChoice === link) hoveredChoice = null;
+      syncGuideColor();
+    }
+    link.addEventListener("pointerleave", resetChoice);
+    link.addEventListener("pointercancel", resetChoice);
+    link.addEventListener("focus", syncGuideColor);
+    link.addEventListener("blur", syncGuideColor);
     choices.append(link);
   }
   const devices = document.createElement("div");
@@ -222,6 +240,7 @@ if (instructions) {
       else link.removeAttribute("aria-current");
     }
     instructions.closest("section").dataset.topic = id;
+    syncGuideColor();
     const selected = choices.querySelector("[aria-current]");
     choices.scrollLeft = selected.offsetLeft - (choices.clientWidth - selected.offsetWidth) / 2;
     if (load) load(id);

@@ -218,7 +218,7 @@ figcaption { color: #554b41; font-size: clamp(.74rem, 1.1vw, 1rem); padding: 2% 
 small { display: block; font-size: .92rem; font-weight: 700; color: var(--accent); margin: 14px 0 6px; }
 small span { float: right; }
 strong { font-size: 1.13rem; line-height: 1.5; }
-#guide { padding: 54px 6%; border-radius: 32px; background: var(--surface); border: 1px solid var(--rule); }
+#guide { padding: 54px 6%; }
 p { margin-top: 14px; }
 .instructions { margin: 28px 0; border-top: 1px solid var(--rule); }
 details { border-bottom: 1px solid var(--rule); }
@@ -257,7 +257,7 @@ details p { margin: 0 0 24px; }
   .card > img, .story-frame { border-radius: 14px; }
   strong { font-size: 1rem; }
   small { margin: 9px 0 4px; font-size: .85rem; }
-  #guide { padding: 28px 6%; border-radius: 20px; }
+  #guide { padding: 28px 6%; }
   p, li { font-size: 1rem; }
   .lesson { display: block; }
   .lesson img { width: 200px; margin: 24px auto 0; }
