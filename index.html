@@ -12,16 +12,16 @@
   <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
   <link rel="icon" href="assets/app-icon.png">
   <script src="theme.js?v=sand"></script>
-  <link rel="stylesheet" href="styles.css?v=palette12">
-  <link rel="stylesheet" href="tour.css?v=palette12">
-  <script src="translations.js?v=palette12" defer></script>
-  <script src="locale.js?v=palette12" defer></script>
+  <link rel="stylesheet" href="styles.css?v=copy13">
+  <link rel="stylesheet" href="tour.css?v=copy13">
+  <script src="translations.js?v=copy13" defer></script>
+  <script src="locale.js?v=copy13" defer></script>
   <script src="device-demo.js?v=brand10" defer></script>
-  <script src="tour.js?v=palette12" defer></script>
+  <script src="tour.js?v=copy13" defer></script>
   <script src="water.js?v=brand10" defer></script>
   <script src="scene.js?v=brand10" defer></script>
-  <script src="story-pages.js?v=palette12" defer></script>
-  <script src="site.js?v=palette12" defer></script>
+  <script src="story-pages.js?v=copy13" defer></script>
+  <script src="site.js?v=copy13" defer></script>
   <script src="inquiry.js?v=palette12" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
@@ -61,10 +61,7 @@
   </aside>
   <main id="main">
     <section id="about" class="welcome wrap" aria-labelledby="slogan">
-      <div class="jelly-lights" aria-hidden="true">
-        <i class="orb"></i><i class="orb"></i><i class="orb"></i><i class="orb"></i>
-        <i class="glint"></i><i class="glint"></i><i class="glint"></i><i class="glint"></i>
-      </div>
+      <div class="ambient" aria-hidden="true"></div>
       <img class="hero-logo" src="assets/brand/logo.webp" width="1984" height="492" alt="Jallery" fetchpriority="high">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
@@ -96,14 +93,14 @@
     <section class="hero wrap" id="features" data-slide="haru" aria-label="Jallery 사진 이야기" aria-roledescription="슬라이드 쇼">
       <div class="copy">
         <div class="intro-message">
-          <h2>마음에 든 사진은<br><em>즐겨찾기</em>에 담습니다</h2>
-          <p>사진 아래 별표를 누르면<br>즐겨찾기에서 바로 다시 볼 수 있습니다.</p>
+          <h2>내가 좋아하는 사진은<br><em>즐겨찾기</em>로 표시합니다.</h2>
+          <p>사진 아래 별표 버튼을 누르면<br>즐겨찾기에서 쉽게 찾을 수 있습니다.</p>
           <a class="primary" href="#favorite">즐겨찾기 사용법 보기</a>
         </div>
       </div>
       <div class="stage">
       <div class="album" data-slide="haru">
-        <figure class="print"><div class="picture"><img src="assets/haru-hd.webp" width="1448" height="1086" alt="바닷가에서 여행 사진을 찍은 하루와 친구들"></div><figcaption>하루와 친구들</figcaption></figure>
+        <figure class="print"><div class="picture"><img src="assets/haru-hd.webp" width="1448" height="1086" alt="바닷가에서 여행 사진을 찍은 하루와 친구들"></div><figcaption>하루와 친구들의 추억</figcaption></figure>
       </div>
       <div class="slides" hidden>
         <button type="button" class="step-arrow previous" aria-label="이전 이야기"></button>
@@ -113,12 +110,12 @@
       </div>
     </section>
     <section id="stories" class="wrap">
-      <div class="heading"><h2>사진 이야기</h2></div>
+      <div class="heading"><h2>우리들의 사진 이야기</h2></div>
       <div class="cards">
         <a class="card" data-story="haru" href="#favorite">
           <img src="assets/haru-hd.webp?v=4" alt="바닷가에서 여행 사진을 찍은 하루와 친구들">
           <small>즐겨찾기 <span>↗</span></small>
-          <strong>“어? 그 사진이<br>어디에 있지?”</strong>
+          <strong>“어? 그때 친구들과 찍은 사진이<br>어디에 저장되어 있지?”</strong>
         </a>
         <a class="card" data-story="moa" href="#lock">
           <img src="assets/stories/birthday.webp" alt="친구에게 꽃 목걸이를 선물하는 모아">
@@ -128,12 +125,12 @@
         <a class="card" data-story="gaeul" href="#search">
           <img src="assets/gaeul.webp" alt="놀이공원으로 봄 소풍을 간 가을이 호숫가에서 웃는 모습">
           <small>사진 검색 <span>↗</span></small>
-          <strong>“우리 소풍 간 날,<br>5월 며칠이었지?”</strong>
+          <strong>“학교에서 소풍 간 날,<br>그게 5월이었나?”</strong>
         </a>
         <a class="card" data-story="family" href="#similar">
           <img src="assets/family.webp?v=4" alt="엄마와 아들">
           <small>유사한 사진 찾기 <span>↗</span></small>
-          <strong>“여섯 장이나 찍혔네!<br>어떤 게 제일 좋아?”</strong>
+          <strong>“벌써 여섯 장이나 찍혔네!<br>어떤 사진이 제일 좋아?”</strong>
         </a>
         <a class="card" data-story="dad" href="#compress">
           <img src="assets/stories/dance0.webp" alt="아빠와 딸">
@@ -155,7 +152,6 @@
               <ol><li>콘텐츠 자동 정리에서 ‘정리할 콘텐츠 확인하기’를 누릅니다. 여행 사진이 있는 폴더를 고르고 ‘일별’을 선택한 뒤 ‘다음’을 누릅니다.</li><li>미리보기에서 폴더를 누르면 이동할 사진을 확인할 수 있습니다. 위치 정보 사용을 켜면 위치가 기록된 사진의 폴더 이름에 도시가 표시됩니다.</li><li>‘정리하기’를 누르고 안내 창에서 확인하면 사진이 이동합니다. 기기에서 추가 승인을 요청할 수 있습니다.</li></ol>
             </div>
           </div>
-          <a class="permalink" href="organize.html">날짜별 정리 안내만 보기</a>
         </details>
         <details id="favorite">
           <summary>즐겨찾기</summary>
@@ -180,7 +176,6 @@
               <ol><li>갤러리에서 돋보기를 누르고 ‘5월’을 입력합니다.</li><li>다른 해에 찍은 사진도 보이면 ‘2026년 5월’처럼 연도를 함께 입력합니다.</li><li>파일 이름으로도 검색할 수 있습니다. 위치가 기록된 사진은 장소로도 찾을 수 있습니다.</li></ol>
             </div>
           </div>
-          <a class="permalink" href="search.html">소풍 사진 찾는 법 자세히 보기</a>
         </details>
         <details id="similar">
           <summary>유사한 사진 찾기</summary>
@@ -189,7 +184,6 @@
               <ol><li>유사한 사진 찾기를 열면 비슷한 구도의 사진이 한데 모입니다.</li><li>사진을 비교한 뒤 휴지통에 보낼 사진만 고릅니다. 모두 남기려면 선택하지 않습니다.</li><li>내용이 같은 파일만 찾을 때는 중복 찾기를 이용합니다.</li></ol>
             </div>
           </div>
-          <a class="permalink" href="similar.html">유사 사진 안내만 보기</a>
         </details>
         <details id="compress">
           <summary>사진 용량 줄이기</summary>
@@ -206,7 +200,6 @@
     <div class="story-content">
       <div class="story-top">
         <div><span class="story-feature"></span><h2 id="story-title"></h2></div>
-        <button class="share-story" type="button">링크 복사</button>
         <button class="story-close" type="button" aria-label="사진 이야기 닫기" autofocus>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
         </button>

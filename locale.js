@@ -73,12 +73,6 @@ function translateTree(element) {
   for (const tag of document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"]')) {
     tag.content = t(tag.content);
   }
-  for (const link of document.querySelectorAll('a[href*=".html"]')) {
-    if (!link.getAttribute("href").startsWith(link.pathname.split("/").pop())) continue;
-    const url = new URL(link.href);
-    url.searchParams.set("lang", select.value);
-    link.href = url.href;
-  }
   select.onchange = () => {
     try {
       localStorage.setItem("jallery-site-language", select.value);
