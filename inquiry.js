@@ -3,31 +3,18 @@
   if (!trigger || !window.HTMLDialogElement?.prototype.showModal) return;
 
   const address = trigger.getAttribute("href").slice(7).split("?")[0];
-  const features = ["갤러리·사진 보기", "콘텐츠 자동 정리", "사진 잠금", "사진 검색", "유사한 사진 찾기", "사진 용량 줄이기", "즐겨찾기", "그 밖의 기능"];
   const categories = [
     {
       title: "오류 신고",
       question: "오류가 발생한 기능을 선택합니다",
-      options: ["앱 실행·설치", ...features],
+      options: ["앱 실행·설치", "갤러리·사진 보기", "콘텐츠 자동 정리", "사진 잠금", "사진 검색", "유사한 사진 찾기", "사진 용량 줄이기", "즐겨찾기", "그 밖의 기능"],
       fields: ["발생한 문제", "문제가 생기기 전까지의 순서", "기대했던 동작", "기기 모델", "Android 버전", "Jallery 버전"]
-    },
-    {
-      title: "사용 방법",
-      question: "궁금한 기능을 선택합니다",
-      options: features,
-      fields: ["하고 싶은 일", "진행이 어려웠던 단계", "기기 모델", "Jallery 버전"]
     },
     {
       title: "기능 제안",
       question: "제안 유형을 선택합니다",
       options: ["새 기능", "기존 기능 개선", "화면·디자인", "접근성"],
       fields: ["제안 내용", "사용하면서 불편했던 점", "원하는 개선 방향"]
-    },
-    {
-      title: "비공개 테스트",
-      question: "도움이 필요한 항목을 선택합니다",
-      options: ["참여 방법", "설치·업데이트", "테스트 의견", "참여 종료"],
-      fields: ["문의 내용", "현재 진행 단계", "기기 모델", "Android 버전"]
     },
     {
       title: "기타 문의",
@@ -68,6 +55,17 @@
     </div>`;
   translateTree(dialog);
   document.body.append(dialog);
+  const exitPrompt = document.createElement("dialog");
+  exitPrompt.className = "inquiry inquiry-exit";
+  exitPrompt.setAttribute("aria-labelledby", "inquiry-exit-title");
+  exitPrompt.innerHTML = `
+    <h2 id="inquiry-exit-title">창을 닫으면 작성한 내용이 사라집니다. 종료하시겠습니까?</h2>
+    <div class="exit-actions">
+      <button type="button" class="resume" autofocus>계속 작성</button>
+      <button type="button" class="discard">종료</button>
+    </div>`;
+  translateTree(exitPrompt);
+  document.body.append(exitPrompt);
   const get = selector => dialog.querySelector(selector);
   const back = get(".return");
   const heading = get("h2");
@@ -149,7 +147,25 @@
     }
   };
   back.onclick = () => show(step - 1);
-  get(".dismiss").onclick = () => dialog.close();
+  function requestClose() {
+    for (const values of drafts.values()) {
+      if (values.some(value => value.trim())) {
+        exitPrompt.showModal();
+        return;
+      }
+    }
+    dialog.close();
+  }
+  get(".dismiss").onclick = requestClose;
+  dialog.oncancel = event => {
+    event.preventDefault();
+    requestClose();
+  };
+  exitPrompt.querySelector(".resume").onclick = () => exitPrompt.close();
+  exitPrompt.querySelector(".discard").onclick = () => {
+    exitPrompt.close();
+    dialog.close();
+  };
   dialog.onclose = () => {
     drafts.clear();
     questions.replaceChildren();
