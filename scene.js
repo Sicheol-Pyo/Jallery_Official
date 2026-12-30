@@ -140,7 +140,8 @@ function animateScene(name, picture, portrait, thumbnail = false) {
   clip.className = "performance";
   clip.defaultMuted = clip.muted = clip.loop = clip.playsInline = true;
   clip.preload = "none";
-  clip.src = "assets/films/" + (name === "haru" ? "haru-hd" : name) + ".mp4?v=4";
+  const useHaruHD = name === "haru" && (!thumbnail || picture.clientWidth * devicePixelRatio > 584);
+  clip.src = "assets/films/" + (useHaruHD ? "haru-hd" : name) + ".mp4?v=4";
   clip.addEventListener("playing", () => clip.classList.add("ready"));
   clip.addEventListener("error", () => clip.classList.remove("ready"));
   stage.append(clip);
