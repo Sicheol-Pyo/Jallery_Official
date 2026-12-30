@@ -2,23 +2,34 @@ const header = document.querySelector("header");
 const sections = Array.from(document.querySelectorAll("main > section, #contact"));
 const navigation = document.querySelectorAll("nav a, .rail a");
 const root = document.documentElement;
+let sectionStarts;
 
 const layoutObserver = new ResizeObserver(() => {
   root.style.setProperty("--bar", header.offsetHeight + "px");
   root.style.setProperty("--page-width", root.clientWidth + "px");
   root.classList.add("header-measured");
+  measureSections();
 });
 layoutObserver.observe(header);
 layoutObserver.observe(root);
+for (const section of sections) layoutObserver.observe(section);
 
 function requestedSection() {
   return location.hash.slice(1) || new URLSearchParams(location.search).get("mode");
 }
 
-function markLocation() {
+function measureSections() {
   const middle = (innerHeight + header.offsetHeight) / 2;
-  const current = sections.filter(item => item.getBoundingClientRect().top <= middle).pop() || sections[0];
-  const active = current.id;
+  const origin = scrollY - middle;
+  sectionStarts = sections.map(section => section.getBoundingClientRect().top + origin);
+  markLocation();
+}
+
+function markLocation() {
+  const top = scrollY;
+  let index = 0;
+  while (index + 1 < sections.length && top >= sectionStarts[index + 1]) index++;
+  const active = sections[index].id;
   if (root.dataset.section === active) return;
   root.dataset.section = active;
   syncStory();
@@ -49,7 +60,6 @@ function followLink() {
   }
   const destination = guide || target.closest("#contact") || target;
   moveToSection(destination);
-  markLocation();
 }
 
 document.addEventListener("click", event => {
@@ -69,8 +79,33 @@ document.addEventListener("click", event => {
   followLink();
 });
 window.addEventListener("hashchange", followLink);
-window.addEventListener("scroll", markLocation, { passive: true });
-window.addEventListener("resize", markLocation);
+
+let scrolling = false;
+let scrollTimer;
+let wheelTarget;
+
+function finishScroll() {
+  scrolling = false;
+  wheelTarget = null;
+  root.classList.remove("scrolling");
+  scheduleSlide();
+  syncStory();
+}
+
+function trackScroll() {
+  if (!scrolling) {
+    scrolling = true;
+    root.classList.add("scrolling");
+    scheduleSlide();
+    syncStory();
+  }
+  markLocation();
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(finishScroll, 95);
+}
+
+window.addEventListener("scroll", trackScroll, { passive: true });
+window.addEventListener("resize", measureSections);
 window.addEventListener("load", followLink, { once: true });
 
 const album = document.querySelector(".album");
@@ -104,7 +139,7 @@ let scene;
 function mountScene(name) {
   scene?.remove();
   scene = null;
-  if (!onScreen || document.hidden || motion.matches) return;
+  if (!onScreen || scrolling || document.hidden || motion.matches) return;
   if (name === "moa" || name === "dad") {
     const layer = sceneLayer(picture, "scene");
     addAtmosphere(name, layer, true);
@@ -122,7 +157,7 @@ function mountScene(name) {
 
 function scheduleSlide() {
   clearTimeout(timer);
-  const running = onScreen && !document.hidden && !motion.matches;
+  const running = onScreen && !scrolling && !document.hidden && !motion.matches;
   if (running && !scene) mountScene(album.dataset.slide);
   hero.classList.toggle("live", running);
   scene?.setPlaying(running);
@@ -219,61 +254,33 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: 0 }).observe(album);
 scheduleSlide();
 
-let travel;
-function stopTravel() {
-  cancelAnimationFrame(travel);
-  travel = null;
-  root.style.removeProperty("scroll-snap-type");
+function moveToSection(target, fromBelow = false) {
+  target.scrollIntoView({block: fromBelow ? "end" : "start", inline: "nearest"});
 }
 
-function moveToSection(target, fromBelow = false) {
-  stopTravel();
-  if (motion.matches || innerHeight < 560) {
-    if (target === sections[0]) window.scrollTo({top: 0, behavior: "instant"});
-    else target.scrollIntoView({behavior: "instant"});
-    return;
-  }
-  const start = scrollY;
-  const startTime = performance.now();
-  root.style.scrollSnapType = "none";
-  function tick(now) {
-    const rect = target.getBoundingClientRect();
-    const top = header.offsetHeight;
-    const adjustment = fromBelow && rect.height > innerHeight - top ? rect.bottom - innerHeight : rect.top - top;
-    const end = target === sections[0] && !fromBelow ? 0 :
-      Math.max(0, Math.min(scrollY + adjustment, root.scrollHeight - innerHeight));
-    const t = Math.abs(end - start) <= 1 ? 1 : Math.min(1, Math.max(0, now - startTime) / 680);
-    const eased = t * t * t * (10 + t * (6 * t - 15));
-    window.scrollTo({top: start + (end - start) * eased, behavior: "instant"});
-    if (t < 1) travel = requestAnimationFrame(tick);
-    else stopTravel();
-  }
-  travel = requestAnimationFrame(tick);
-}
-window.addEventListener("touchstart", stopTravel, {passive: true});
-window.addEventListener("keydown", stopTravel);
-motion.addEventListener("change", stopTravel);
+let fineWheelTime = -Infinity;
 window.addEventListener("wheel", event => {
-  if (document.querySelector("dialog[open]")) return;
-  if (motion.matches || event.ctrlKey || event.shiftKey || event.deltaX || !event.cancelable ||
-      innerHeight < 560 || (event.deltaMode === 0 && Math.abs(event.deltaY) < 80)) {
-    if (travel) stopTravel();
+  if (motion.matches || innerHeight < 560 || event.ctrlKey || event.shiftKey || !event.deltaY ||
+      !event.cancelable || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+  if (event.deltaX || (!event.deltaMode && (Math.abs(event.deltaY) < 80 || event.timeStamp - fineWheelTime < 150))) {
+    fineWheelTime = event.timeStamp;
+    wheelTarget = null;
     return;
   }
-  if (travel) {
-    event.preventDefault();
-    return;
-  }
-  const direction = Math.sign(event.deltaY);
+  const down = event.deltaY > 0;
   const top = header.offsetHeight;
-  const index = sections.findIndex(section => {
+  const ordered = down ? sections : sections.slice().reverse();
+  for (const section of ordered) {
     const box = section.getBoundingClientRect();
-    return direction > 0 ? Math.abs(box.bottom - innerHeight) < 6 : Math.abs(box.top - top) < 6;
-  });
-  const target = sections[index + direction];
-  if (index < 0 || !target || !direction) return;
-  event.preventDefault();
-  moveToSection(target, direction < 0);
+    if (down ? box.bottom <= innerHeight + 1 : box.top >= top - 1) continue;
+    if (down ? box.top < top - 1 : box.bottom > innerHeight + 1) return;
+    event.preventDefault();
+    if (wheelTarget !== section) {
+      wheelTarget = section;
+      moveToSection(section, !down);
+    }
+    return;
+  }
 }, {passive: false});
 
 const stories = document.querySelector("#stories");
@@ -281,7 +288,6 @@ const storyDialog = document.querySelector(".story-dialog");
 let pointerCard, effects, fadingEffects;
 
 function openStory(card, initial) {
-  stopTravel();
   pointerCard = null;
   showPhotoStory(card, storyDialog, initial);
   syncStory();
@@ -293,7 +299,7 @@ storyDialog.addEventListener("click", event => {
 storyDialog.addEventListener("close", syncStory);
 
 function syncStory() {
-  const visible = !document.hidden && !storyDialog.open && root.dataset.section === "stories";
+  const visible = !scrolling && !document.hidden && !storyDialog.open && root.dataset.section === "stories";
   const card = visible ? pointerCard || stories.querySelector(".card:focus-visible") : null;
   const name = card?.dataset.story;
   if (name) stories.dataset.story = name;
@@ -353,4 +359,4 @@ for (const card of stories.querySelectorAll(".card")) {
 }
 document.addEventListener("visibilitychange", syncStory);
 motion.addEventListener("change", syncStory);
-markLocation();
+measureSections();

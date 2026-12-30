@@ -83,7 +83,10 @@
   scroll-snap-stop: always;
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
-  .home.header-measured { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  .home.header-measured { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (pointer: coarse) {
+  .home.header-measured { scroll-snap-type: y mandatory; }
 }
 #stories, #guide { display: flex; flex-direction: column; justify-content: center; }
 @media (min-width: 741px) { #stories { padding-block: 24px; } }
