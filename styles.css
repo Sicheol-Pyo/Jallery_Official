@@ -84,11 +84,19 @@ nav a::after {
   transform: scaleX(0);
   transition: transform .23s ease;
 }
-nav a:is(:hover,:focus-visible,[aria-current]) { color: var(--accent); text-decoration: none; }
-nav a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1); }
+nav a:hover { text-decoration: none; }
+nav a:is(:focus-visible,[aria-current]) { color: var(--accent); }
+nav a:is(:focus-visible,[aria-current])::after { transform: scaleX(1); }
+@media (hover: hover) {
+  nav a:hover { color: var(--accent); }
+  nav a:hover::after { transform: scaleX(1); }
+}
 @media (prefers-reduced-motion: no-preference) {
   nav a { transition: translate .22s ease, color .22s ease; }
-  nav a:is(:hover,:focus-visible) { translate: 0 -3px; }
+  nav a:focus-visible { translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  nav a:hover { translate: 0 -3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   nav a::after { transition: none; }
