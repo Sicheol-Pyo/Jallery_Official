@@ -18,7 +18,7 @@
   function applyTheme() {
     const dark = selectedTheme ? selectedTheme === "dark" : systemTheme.matches;
     page.dataset.theme = dark ? "dark" : "light";
-    browserColor.content = dark ? "#1c1b1a" : "#faf8f5";
+    browserColor.content = dark ? "#1c1b1a" : "#efe4d1";
     toggle?.setAttribute("aria-pressed", String(dark));
   }
 
