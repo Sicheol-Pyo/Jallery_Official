@@ -92,6 +92,12 @@
   .home main > section, #contact { min-height: calc(100dvh - var(--bar)); }
   .home #about { scroll-margin-top: 0; }
 }
+@media (max-width: 740px) and (min-height: 560px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .home main > section {
+    min-height: calc(100svh - var(--bar));
+    margin-bottom: calc(100lvh - 100svh);
+  }
+}
 #stories, #guide { display: flex; flex-direction: column; justify-content: center; }
 @media (min-width: 741px) { #stories { padding-block: 24px; } }
 .rail {
