@@ -736,25 +736,17 @@
 }
 .welcome .hero-logo { width: min(89%, 67svh, 630px); margin: 0; }
 .welcome h1 {
-  width: min(94%, 63svh, 586px);
-  font-size: clamp(1.6rem, 5.2vw, 3.8rem);
   margin: 0;
-  word-break: keep-all;
+  font: 700 min(8.7vw, 6.25svh, 3.7rem)/1.32 "Pretendard", system-ui, sans-serif;
+  letter-spacing: -.05em;
   text-wrap: balance;
 }
-.welcome h1 img { width: 100%; }
-.welcome h1:lang(en) { width: min(98%, 78svh, 740px); }
-#lettering-depth [result="ink"] { flood-color: #2f4050; }
-#lettering-depth [result="coral"] { flood-color: #ee4654; }
-#lettering-depth [result="teal"] { flood-color: #008575; }
-#lettering-depth [result="sky"] { flood-color: #1175c8; }
-#lettering-depth [result="orange"] { flood-color: #d55b0a; }
-[data-theme="dark"] #lettering-depth [result="ink"] { flood-color: #fff5e5; }
-[data-theme="dark"] #lettering-depth [result="coral"] { flood-color: #ff747f; }
-[data-theme="dark"] #lettering-depth [result="teal"] { flood-color: #5ee3bb; }
-[data-theme="dark"] #lettering-depth [result="sky"] { flood-color: #6dc8ff; }
-[data-theme="dark"] #lettering-depth [result="orange"] { flood-color: #ffb052; }
-#slogan img { filter: url("#lettering-depth"); }
+.welcome h1:lang(en) { font-size: min(7.35vw, 6.25svh, 3.7rem); }
+.welcome h1:is(:lang(zh), :lang(ja)) { font-size: min(8.4vw, 5.7svh, 3.4rem); letter-spacing: -.025em; }
+.welcome h1 span { color: #cf4353; }
+.welcome h1:lang(ko) span { font-size: 1.1em; line-height: 1; letter-spacing: .015em; }
+[data-theme="dark"] .welcome h1 span { color: #ff8590; }
+.welcome h1 em { background: none; }
 .see-features {
   position: absolute;
   bottom: clamp(16px, 5svh, 60px);
@@ -766,11 +758,9 @@
 .home .copy h2 { margin-block: 16px; }
 @media (max-width: 740px) {
   .welcome .hero-logo { width: min(95%, 74svh); }
-  .welcome h1 { width: min(100%, 70svh); }
 }
 @media (max-height: 550px) {
   .welcome .hero-logo { width: min(55%, 48svh); }
-  .welcome h1, .welcome h1:lang(en) { width: min(86%, 60svh); font-size: min(7vw, 7svh); }
   .welcome { padding-block: 12px 64px; gap: 8px; }
   .see-features { bottom: 4px; }
 }

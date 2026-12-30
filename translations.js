@@ -1,7 +1,7 @@
 const siteTranslations = {
   "홈": ["Home", "首页", "ホーム"],
   "소개로 이동": ["Go to overview", "前往介绍", "紹介へ移動"],
-  "J처럼 정리하고, 사진 관리는 더 편하게.": ["Tidy photos, made easy.", "像J人一样井井有条，管理照片更轻松。", "写真をすっきり整理。管理ももっと手軽に。"],
+  "<span>J</span>처럼 정리하고, <br>사진 관리는 <em>더 편하게.</em>": ["<span>Tidy</span> photos, made <em>easy.</em>", "像<span>J</span>人一样井井有条，<br>管理照片<em>更轻松。</em>", "<span>写真</span>をすっきり整理。<br>管理も<em>もっと手軽に。</em>"],
   "친구에게 꽃 목걸이를 선물하는 모아": ["Moa gives her friend a flower necklace", "小茉送给朋友一条花朵项链", "友達に花のネックレスを贈るモア"],
   "주얼리 숍에서 꽃 목걸이를 고르는 모아": ["Moa chooses a flower necklace at a jewelry shop", "小茉在珠宝店挑选花朵项链", "アクセサリー店で花のネックレスを選ぶモア"],
   "모아는 단짝의 생일 선물로 꽃 목걸이를 샀어요. 보석함을 열고 목걸이만 사진으로 남겼죠.": ["Moa buys her best friend a flower necklace for her birthday. She opens the box and takes a photo of just the necklace.", "小茉买了一条花朵项链作为好朋友的生日礼物。她打开首饰盒，给项链拍了张特写。", "モアは親友の誕生日に花のネックレスを買いました。箱を開けて、ネックレスだけを写真に残しました。"],
