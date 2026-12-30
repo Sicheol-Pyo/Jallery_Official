@@ -7,14 +7,14 @@
 }
 @font-face {
   font-family: "Jallery Sans";
-  src: url("assets/fonts/JallerySans-Regular.woff2") format("woff2"),
+  src: url("assets/fonts/JallerySans-Regular.woff2?v=stories24") format("woff2"),
        url("assets/fonts/Pretendard-Regular.otf") format("opentype");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Jallery Sans";
-  src: url("assets/fonts/JallerySans-Bold.woff2") format("woff2"),
+  src: url("assets/fonts/JallerySans-Bold.woff2?v=stories24") format("woff2"),
        url("assets/fonts/Pretendard-Bold.otf") format("opentype");
   font-weight: 700;
   font-display: swap;
