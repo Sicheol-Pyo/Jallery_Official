@@ -449,7 +449,7 @@ details p { margin: 0 0 24px; }
     transform-origin: 34% 32%;
   }
   .card:nth-child(even) .story-art > img {
-    animation-direction: alternate-reverse;
+    animation-delay: -4s;
     transform-origin: 66% 32%;
   }
   .card:nth-child(3n) .story-art > img { animation-duration: 6s; }
