@@ -52,24 +52,6 @@ function translateTree(element) {
   for (const tag of document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"]')) {
     tag.content = t(tag.content);
   }
-  const positionKey = "jallery-language-position";
-  function sectionOffset(section) {
-    if (section.id === "about") return scrollY;
-    const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    return top - section.getBoundingClientRect().top;
-  }
-
-  window.addEventListener("pageshow", () => {
-    let saved;
-    try {
-      saved = JSON.parse(sessionStorage.getItem(positionKey));
-      sessionStorage.removeItem(positionKey);
-    } catch {}
-    if (!saved || saved.lang !== select.value || saved.hash !== location.hash) return;
-    const section = document.getElementById(saved.section);
-    if (!section || !Number.isFinite(saved.offset)) return;
-    window.scrollBy({top: saved.offset - sectionOffset(section), behavior: "instant"});
-  }, {once: true});
 
   select.onchange = () => {
     try {
@@ -77,17 +59,8 @@ function translateTree(element) {
     } catch {}
     const url = new URL(location.href);
     url.searchParams.set("lang", select.value);
-    const section = document.documentElement.dataset.section;
-    if (section) {
-      const current = document.getElementById(section);
-      url.hash = section === "guide" ? current.dataset.topic : section;
-      const offset = sectionOffset(current);
-      if (Math.abs(offset) > 1) {
-        try {
-          sessionStorage.setItem(positionKey, JSON.stringify({lang: select.value, hash: url.hash, section, offset}));
-        } catch {}
-      }
-    }
+    url.searchParams.delete("mode");
+    url.hash = "";
     location.replace(url.href);
   };
 })();
