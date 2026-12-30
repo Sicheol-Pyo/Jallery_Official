@@ -21,6 +21,7 @@ function markLocation() {
   const active = current.id;
   if (root.dataset.section === active) return;
   root.dataset.section = active;
+  syncStory();
   for (const link of navigation) {
     const selected = link.hash === "#" + active;
     if (selected) link.setAttribute("aria-current", "location");
@@ -70,7 +71,6 @@ document.addEventListener("click", event => {
 window.addEventListener("hashchange", followLink);
 window.addEventListener("scroll", markLocation, { passive: true });
 window.addEventListener("resize", markLocation);
-markLocation();
 window.addEventListener("load", followLink, { once: true });
 
 const album = document.querySelector(".album");
@@ -278,7 +278,7 @@ window.addEventListener("wheel", event => {
 
 const stories = document.querySelector("#stories");
 const storyDialog = document.querySelector(".story-dialog");
-let pointerCard, activeCard, effects;
+let pointerCard, effects, fadingEffects;
 
 function openStory(card, initial) {
   stopTravel();
@@ -293,23 +293,33 @@ storyDialog.addEventListener("click", event => {
 storyDialog.addEventListener("close", syncStory);
 
 function syncStory() {
-  const card = document.hidden || storyDialog.open ? null : pointerCard || stories.querySelector(".card:focus-visible");
-  if (activeCard !== card || motion.matches) {
+  const visible = !document.hidden && !storyDialog.open && root.dataset.section === "stories";
+  const card = visible ? pointerCard || stories.querySelector(".card:focus-visible") : null;
+  const name = card?.dataset.story;
+  if (name) stories.dataset.story = name;
+  else delete stories.dataset.story;
+  if (!visible || motion.matches) {
     effects?.remove();
-    effects = null;
-  }
-  activeCard = card;
-  if (!card) {
-    delete stories.dataset.story;
+    fadingEffects?.remove();
+    effects = fadingEffects = null;
     return;
   }
-  const artwork = card.querySelector(".story-art");
-  const name = artwork.dataset.story;
-  stories.dataset.story = name;
-  if (!motion.matches && !effects) {
-    effects = sceneLayer(artwork, "ambience");
-    effects.setAttribute("aria-hidden", "true");
-    addAtmosphere(name, effects, true);
+  if (effects?.dataset.story === name) return;
+  if (effects) {
+    fadingEffects?.remove();
+    const outgoing = effects;
+    fadingEffects = outgoing;
+    const opacity = getComputedStyle(outgoing).opacity;
+    const fade = outgoing.animate([{opacity}, {opacity: 0}], {duration: 320, easing: "ease-out"});
+    fade.onfinish = () => {
+      outgoing.remove();
+      if (fadingEffects === outgoing) fadingEffects = null;
+    };
+    effects = null;
+  }
+  if (name) {
+    effects = storyBackdrop(stories, name);
+    effects.animate([{opacity: 0}, {opacity: 1}], {duration: 360, easing: "ease-out"});
   }
 }
 
@@ -343,3 +353,4 @@ for (const card of stories.querySelectorAll(".card")) {
 }
 document.addEventListener("visibilitychange", syncStory);
 motion.addEventListener("change", syncStory);
+markLocation();

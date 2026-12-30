@@ -5,19 +5,20 @@ function sceneLayer(parent, className) {
   return element;
 }
 
-function scatterConfetti(stage) {
+function scatterConfetti(stage, pairs = 14) {
+  const backdrop = stage.classList.contains("story-backdrop");
   const colors = ["#f64f43", "#ffbc19", "#0eaf98", "#ff7596", "#528ad9", "#fff3a6"];
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < pairs; i++) {
       const piece = sceneLayer(stage, "confetti");
       const seed = i * 17 + side * 3 + 6;
       const peak = 4 + (seed * 13 % 35);
-      const spread = 4 + (seed * 7 % 25);
+      const spread = 4 + (seed * 7 % (backdrop ? 19 : 25));
       const fall = 1.9 + (seed % 11) * .11;
       const rise = .36 + (seed % 6) * .032;
       const duration = rise + fall;
       piece.style.backgroundColor = colors[seed % colors.length];
-      piece.style.width = (1.6 + seed % 4 * .48) + "%";
+      piece.style.width = backdrop ? (6 + seed % 8) + "px" : (1.6 + seed % 4 * .48) + "%";
       const path = [];
       for (let j = 0; j <= 36; j++) {
         const time = j * duration / 36;
@@ -32,7 +33,7 @@ function scatterConfetti(stage) {
           transform: "translate(" + x + "cqw," + y + "cqh) rotate(" + turn + "deg) rotateX(" + (turn * 1.9) + "deg)"
         });
       }
-      piece.animate(path, {duration: duration * 1000, delay: seed % 7 * 12});
+      piece.animate(path, {duration: duration * (backdrop ? 1550 : 1000), delay: seed % 7 * (backdrop ? 36 : 12)});
     }
   }
 }
@@ -77,6 +78,46 @@ function addAtmosphere(name, stage, card) {
       {opacity:0, transform:"scale(.45)"}
     ], {duration: 3200, delay: -i * 710, iterations: Infinity, easing: "ease-in-out"});
   });
+}
+
+function storyBackdrop(parent, name) {
+  const stage = sceneLayer(parent, "ambience story-backdrop");
+  stage.setAttribute("aria-hidden", "true");
+  stage.dataset.story = name;
+  const pairs = Math.max(8, Math.min(18, Math.round(innerWidth * innerHeight / 64000)));
+  if (name === "moa") {
+    scatterConfetti(stage, pairs);
+    return stage;
+  }
+  if (name === "dad") sceneLayer(stage, "sunbeam");
+  const type = {dad: "sun-dust", haru: "lamp"}[name] || "petal";
+  for (let i = 0; i < pairs * 2; i++) {
+    const side = i % 2 ? -1 : 1;
+    const distance = 2 + (i * 13 % 21);
+    const x = side === 1 ? distance : 100 - distance;
+    const row = Math.floor(i / 2) + .5 + .33 * Math.sin(i * 7);
+    const y = (row * 100 / pairs + (side < 0 ? 31 : 0)) % 100;
+    const size = .65 + (i * 13 % 9) / 10;
+    const particle = sceneLayer(stage, type);
+    particle.style.left = x + "%";
+    particle.style.scale = size;
+    if (type === "petal") {
+      const duration = (name === "family" ? 10500 : 8300) + i * 719 % 3600;
+      const path = Array.from({length: 9}, (_, j) => {
+        const sway = Math.sin(j * 1.6 + i) * 2.6 + j * .45;
+        const tilt = Math.sin(i + j * 1.25) * 54;
+        return {
+          opacity: j === 0 || j === 8 ? 0 : .85,
+          transform: `translate(${side * sway}cqw, ${j * 14 - 6}cqh) rotate(${i * 37 + j * 61}deg) rotateX(${tilt}deg)`
+        };
+      });
+      particle.animate(path, {duration, delay: -duration * y / 100, iterations: Infinity});
+    } else {
+      particle.style.top = y + "%";
+      particle.style.animationDelay = -i * .87 + "s";
+    }
+  }
+  return stage;
 }
 
 function animateScene(name, picture, portrait) {
