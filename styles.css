@@ -649,7 +649,7 @@ input, textarea, [contenteditable=true], .destination b {
   header nav { gap: 4px; }
   header nav:lang(en) { font-size: clamp(.68rem, 3.25vw, .88rem); }
 }
-@media (max-width: 740px), (pointer: coarse) and (max-height: 550px) {
+@media (max-width: 740px), (pointer: coarse) {
   header nav a {
     display: grid;
     place-items: center;
