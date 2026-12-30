@@ -450,7 +450,6 @@ details p { margin: 0 0 24px; }
   object-fit: cover;
   object-position: 50% 24%;
 }
-.story-art .performance { transition: opacity .16s ease-out; }
 
 :is(h1, h2, h3, summary) {
   font-family: "Jallery Display", "Jallery Sans", sans-serif;

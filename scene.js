@@ -120,33 +120,34 @@ function storyBackdrop(parent, name) {
   return stage;
 }
 
+function sceneFilm(name, picture, thumbnail) {
+  if (name === "moa") return "birthday";
+  if (name === "dad") return "dance";
+  if (name !== "haru") return name;
+  if (thumbnail) {
+    const width = picture.clientWidth * devicePixelRatio;
+    if (width < 256) return "haru-small";
+    if (width < 610) return "haru-card";
+  }
+  return "haru-hd";
+}
+
 function animateScene(name, picture, portrait, thumbnail = false) {
   const stage = sceneLayer(picture, "scene");
   stage.setAttribute("aria-hidden", "true");
-  if (name === "moa" || name === "dad") {
-    stage.classList.add("illustrated");
-    addAtmosphere(name, stage, true);
-    return {
-      remove: () => stage.remove(),
-      setPlaying(active) {
-        for (const animation of stage.getAnimations({subtree: true})) {
-          if (active) animation.play();
-          else animation.pause();
-        }
-      }
-    };
-  }
   const clip = document.createElement("video");
   clip.className = "performance";
   clip.defaultMuted = clip.muted = clip.loop = clip.playsInline = true;
   clip.preload = "none";
-  const useHaruHD = name === "haru" && (!thumbnail || picture.clientWidth * devicePixelRatio > 584);
-  clip.src = "assets/films/" + (useHaruHD ? "haru-hd" : name) + ".mp4?v=4";
+  clip.src = "assets/films/" + sceneFilm(name, picture, thumbnail) + ".mp4?v=4";
   clip.addEventListener("playing", () => clip.classList.add("ready"));
   clip.addEventListener("error", () => clip.classList.remove("ready"));
   stage.append(clip);
 
-  if (!thumbnail) addAtmosphere(name, stage, false);
+  if (name === "moa" || name === "dad") {
+    stage.classList.add("illustrated");
+    addAtmosphere(name, stage, true);
+  } else if (!thumbnail) addAtmosphere(name, stage, false);
   const surfaces = [];
   if (!thumbnail && waterRegions[name]) surfaces.push(waterSurface(stage, portrait, name));
   if (name === "tram") {
