@@ -107,7 +107,22 @@ function trackScroll() {
 }
 
 window.addEventListener("scroll", trackScroll, { passive: true });
-window.addEventListener("resize", measureSections);
+const landscape = matchMedia("(orientation: landscape)");
+let wasLandscape = landscape.matches;
+let viewportWidth = root.clientWidth;
+window.addEventListener("resize", () => {
+  const rotated = wasLandscape !== landscape.matches && viewportWidth !== root.clientWidth;
+  wasLandscape = landscape.matches;
+  viewportWidth = root.clientWidth;
+  if (!rotated || !matchMedia("(pointer: coarse)").matches) {
+    measureSections();
+    return;
+  }
+  const active = document.getElementById(root.dataset.section);
+  measureLayout();
+  if (active === sections[0]) window.scrollTo({ top: 0, behavior: "instant" });
+  else active?.scrollIntoView({ block: "start", behavior: "instant" });
+});
 window.addEventListener("load", followLink, { once: true });
 
 const album = document.querySelector(".album");
@@ -137,11 +152,12 @@ for (const slide of slides) {
 }
 const slideDuration = 10000;
 const picture = portrait.parentElement;
+const saveData = navigator.connection?.saveData === true;
 let scene;
 function mountScene(name) {
   scene?.remove();
   scene = null;
-  if (!onScreen || scrolling || document.hidden || motion.matches) return;
+  if (!onScreen || scrolling || document.hidden || motion.matches || saveData) return;
   scene = animateScene(name, picture, portrait);
 }
 
@@ -305,7 +321,7 @@ storyDialog.addEventListener("close", syncStory);
 
 function syncStory() {
   const visible = !scrolling && !document.hidden && !storyDialog.open && root.dataset.section === "stories";
-  previewStory(visible && !motion.matches ? pointerCard : null);
+  previewStory(visible && !motion.matches && !saveData ? pointerCard : null);
   const card = visible ? pointerCard || stories.querySelector(".card:focus-visible") : null;
   const name = card?.dataset.story;
   if (name) stories.dataset.story = name;

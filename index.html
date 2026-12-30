@@ -11,18 +11,19 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sicheol-pyo.github.io/Jallery_Official/assets/share.png">
   <link rel="icon" href="assets/app-icon.png">
+  <link rel="preload" href="assets/brand/logo.webp" as="image" fetchpriority="high">
   <script src="theme.js?v=sand"></script>
   <link rel="preload" href="assets/fonts/JallerySans-Bold.woff2?v=stories25" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=mobile28">
-  <link rel="stylesheet" href="tour.css?v=mobile28">
+  <link rel="stylesheet" href="styles.css?v=mobile29">
+  <link rel="stylesheet" href="tour.css?v=mobile29">
   <script src="translations.js?v=stories25" defer></script>
   <script src="locale.js?v=home27" defer></script>
-  <script src="device-demo.js?v=brand10" defer></script>
-  <script src="tour.js?v=proof22" defer></script>
+  <script src="device-demo.js?v=mobile29" defer></script>
+  <script src="tour.js?v=mobile29" defer></script>
   <script src="water.js?v=brand10" defer></script>
   <script src="scene.js?v=cast21" defer></script>
   <script src="story-pages.js?v=stories26" defer></script>
-  <script src="site.js?v=hover20" defer></script>
+  <script src="site.js?v=mobile29" defer></script>
   <script src="inquiry.js?v=palette12" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
@@ -87,6 +88,18 @@
       </div>
     </section>
     <section id="stories" class="wrap">
+      <script>
+        if (matchMedia("(pointer: coarse)").matches && "IntersectionObserver" in window) {
+          const section = document.currentScript.parentElement;
+          const photos = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            section.classList.remove("defer-photos");
+            photos.disconnect();
+          }, { rootMargin: "360px 0px" });
+          photos.observe(section);
+          section.classList.add("defer-photos");
+        }
+      </script>
       <div class="heading"><h2>우리들의 사진 이야기</h2></div>
       <div class="cards">
         <a class="card" data-story="haru" href="#favorite">
