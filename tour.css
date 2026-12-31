@@ -594,6 +594,14 @@
     .story-slide { view-timeline-name: --story; }
     @media (max-width: 740px) and (min-height: 560px) and (pointer: coarse) {
       .story-slide { view-timeline-inset: var(--bar) calc(100% - 100lvh); }
+      @keyframes turn-mobile-photo {
+        entry 0% { opacity: 0; transform: translateX(4%) rotate(2deg) scale(.96); }
+        entry 76%, exit 12% { opacity: 1; transform: none; }
+        exit 82%, exit 100% { opacity: 0; transform: translateX(-2%) scale(.97); }
+      }
+      .story-slide:not(:first-of-type) > .story-frame { animation-name: turn-mobile-photo; }
+      .story-slide .scene { transition: opacity .14s ease-out; }
+      .story-slide.paused .scene { opacity: 0; }
     }
     .story-slide > .story-frame {
       transform-origin: 10% 50%;
@@ -629,6 +637,9 @@
         animation-range: entry 0% entry 35%;
       }
       #features:has(+ #stories.expanded) > .stage { animation-range-end: entry 12%; }
+      @media (max-width: 740px) and (min-height: 560px) and (pointer: coarse) {
+        #features:has(+ #stories.expanded) > .copy { animation: none; }
+      }
       #features:has(+ #stories.expanded) .picture {
         animation-range-end: entry 1%;
         animation-timing-function: step-end;
