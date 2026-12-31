@@ -413,7 +413,9 @@ function measureStoryZoom() {
   const x = photo.left + photo.width / 2 - box.left - frame.offsetLeft - frame.offsetWidth / 2;
   const y = photo.top + photo.height / 2 - box.top - frame.offsetTop - frame.offsetHeight / 2;
   const scale = picture.offsetWidth / frame.clientWidth;
+  const captionY = photo.bottom - box.top - frame.offsetTop - frame.offsetHeight + frame.clientTop * scale;
   frame.style.setProperty("--intro-photo", `translate(${x}px, ${y}px) rotate(-3deg) scale(${scale})`);
+  slide.querySelector(".story-copy").style.setProperty("--intro-caption-y", `${captionY}px`);
 }
 
 function orderStories() {
