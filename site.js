@@ -401,16 +401,17 @@ storyDialog.addEventListener("click", event => {
 storyDialog.addEventListener("close", syncStory);
 
 function syncStory() {
-  const visible = !scrolling && !document.hidden && !storyDialog.open && root.dataset.section === "stories";
-  const slide = activeSection?.classList.contains("story-slide") ? activeSection : null;
-  const card = visible ? slide || pointerCard || stories.querySelector(".card:focus-visible") : null;
-  previewStory(visible && !motion.matches && !saveData ? slide || pointerCard : null);
+  const inStories = !document.hidden && !storyDialog.open && root.dataset.section === "stories";
+  const settled = inStories && !scrolling;
+  const slide = inStories && activeSection?.classList.contains("story-slide") ? activeSection : null;
+  const card = slide || (settled ? pointerCard || stories.querySelector(".card:focus-visible") : null);
+  previewStory(settled && !motion.matches && !saveData ? slide || pointerCard : null);
   const name = card?.dataset.story;
   if (stories.dataset.story !== name) {
     if (name) stories.dataset.story = name;
     else delete stories.dataset.story;
   }
-  if (!visible || motion.matches) {
+  if (!settled || motion.matches) {
     effects?.remove();
     fadingEffects?.remove();
     effects = fadingEffects = null;
