@@ -53,6 +53,7 @@ function markLocation() {
 }
 
 function followLink() {
+  resetIntroSwipe();
   const id = requestedSection();
   if (storyDialog.open) storyDialog.close();
   if (!id) return;
@@ -94,6 +95,7 @@ window.addEventListener("hashchange", followLink);
 
 let scrolling = false;
 let touchHeld = false;
+let introSwipe;
 let scrollTimer;
 let wheelTarget;
 
@@ -102,8 +104,21 @@ function scheduleScrollEnd() {
   if (!touchHeld) scrollTimer = setTimeout(finishScroll, storySlides.length ? 280 : 95);
 }
 
+function resetIntroSwipe() {
+  if (introSwipe?.pastIntro) sections[0].style.removeProperty("scroll-snap-align");
+  introSwipe = null;
+}
+
 function trackTouch(event) {
   const held = storySlides.length > 0 && event.touches?.length > 0;
+  if (event.type !== "touchend") resetIntroSwipe();
+  if (held && event.type === "touchstart" && event.touches.length === 1 &&
+      activeSection === hero && !motion.matches && innerHeight >= 560 &&
+      matchMedia("(pointer: coarse)").matches && !storyDialog.open &&
+      (window.visualViewport?.scale ?? 1) === 1 &&
+      Math.abs(hero.getBoundingClientRect().top - header.offsetHeight) <= 2) {
+    introSwipe = { top: scrollY, threshold: innerHeight * .2, pastIntro: false };
+  }
   if (held === touchHeld) return;
   touchHeld = held;
   if (scrolling) scheduleScrollEnd();
@@ -115,6 +130,7 @@ for (const type of ["touchstart", "touchend", "touchcancel"]) {
 window.addEventListener("blur", trackTouch);
 
 function finishScroll() {
+  resetIntroSwipe();
   scrolling = false;
   wheelTarget = null;
   scheduleSlide();
@@ -122,6 +138,14 @@ function finishScroll() {
 }
 
 function trackScroll() {
+  if (touchHeld && introSwipe) {
+    const distance = scrollY - introSwipe.top;
+    if (distance < -introSwipe.threshold) resetIntroSwipe();
+    else if (!introSwipe.pastIntro && distance > introSwipe.threshold) {
+      introSwipe.pastIntro = true;
+      sections[0].style.scrollSnapAlign = "none";
+    }
+  }
   if (!scrolling) {
     scrolling = true;
     if (storySlides.length && onScreen && album.getAnimations().length) settleSlide();
@@ -145,6 +169,7 @@ window.addEventListener("resize", () => {
     return;
   }
   const active = activeSection;
+  resetIntroSwipe();
   measureLayout();
   if (active === sections[0]) window.scrollTo({ top: 0, behavior: "instant" });
   else active?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -332,6 +357,7 @@ const hoverDelay = 55;
 const previewDelay = 90;
 let pointerCard, effects, fadingEffects;
 let previewCard, previewScene, previewTimer, hoverTimer;
+let previewPaused = false;
 
 function storyTarget(card) {
   return storySlides.find(slide => slide.dataset.story === card.dataset.story) || stories;
@@ -430,7 +456,20 @@ function arrangeStories() {
   measureLayout();
 }
 
-function previewStory(card) {
+function previewStory(card, pause = false) {
+  if (pause && previewScene) {
+    if (!previewPaused) {
+      previewScene.setPlaying(false);
+      previewCard.classList.add("paused");
+      previewPaused = true;
+    }
+    return;
+  }
+  if (previewPaused) {
+    previewPaused = false;
+    previewCard.classList.remove("paused");
+    if (card === previewCard) previewScene.setPlaying(true);
+  }
   if (previewCard === card) return;
   clearTimeout(previewTimer);
   previewScene?.remove();
@@ -461,32 +500,34 @@ function syncStory() {
   const settled = inStories && !scrolling;
   const slide = inStories && activeSection?.classList.contains("story-slide") ? activeSection : null;
   const card = slide || (settled ? pointerCard || stories.querySelector(".card:focus-visible") : null);
-  previewStory(settled && !motion.matches && !saveData ? slide || pointerCard : null);
+  const pause = scrolling && storySlides.length > 0 && !motion.matches && !document.hidden && !storyDialog.open;
+  previewStory(settled && !motion.matches && !saveData ? slide || pointerCard : null, pause);
   const name = card?.dataset.story;
   if (stories.dataset.story !== name) {
     if (name) stories.dataset.story = name;
     else delete stories.dataset.story;
   }
-  if (!settled || motion.matches) {
+  if ((!settled && !pause) || motion.matches) {
     effects?.remove();
     fadingEffects?.remove();
     effects = fadingEffects = null;
     return;
   }
-  if (effects?.dataset.story === name) return;
+  const effectName = settled ? name : undefined;
+  if (effects?.dataset.story === effectName) return;
   if (effects) {
     fadingEffects?.remove();
     const outgoing = effects;
     fadingEffects = outgoing;
-    const fade = outgoing.animate({opacity: 0}, {duration: 320, easing: "ease-out", fill: "forwards"});
+    const fade = outgoing.animate({opacity: 0}, {duration: pause ? 110 : 320, easing: "ease-out", fill: "forwards"});
     fade.onfinish = () => {
       outgoing.remove();
       if (fadingEffects === outgoing) fadingEffects = null;
     };
     effects = null;
   }
-  if (name) {
-    effects = storyBackdrop(stories, name);
+  if (effectName) {
+    effects = storyBackdrop(stories, effectName);
     effects.animate([{opacity: 0}, {opacity: 1}], {duration: 360, easing: "ease-out"});
   }
 }
