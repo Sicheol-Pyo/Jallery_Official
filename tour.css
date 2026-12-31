@@ -30,7 +30,7 @@
   background: var(--daylight, var(--bg));
   background-size: 100% 100lvh;
 }
-.home[data-section="stories"] {
+.home[data-section="stories"] :is(body, header)::after {
   --page-day: var(--story-day, #ffdec9);
   --page-night: var(--story-night, #332923);
 }
@@ -77,7 +77,7 @@
 }
 .home main > section:not(#about), #contact, #contact section { scroll-margin: 0; }
 .home #about { scroll-margin-top: var(--bar); }
-.home main > section, #contact {
+.home main > section, #contact, .story-slide {
   min-height: calc(100svh - var(--bar));
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -93,7 +93,7 @@
   .home #about { scroll-margin-top: 0; }
 }
 @media (max-width: 740px) and (min-height: 560px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  .home main > section {
+  .home main > section, .story-slide {
     min-height: calc(100svh - var(--bar));
     margin-bottom: calc(100lvh - 100svh);
   }
@@ -447,12 +447,18 @@
   --tint: color-mix(in srgb,var(--tone) 32%,var(--surface));
   --wash: var(--tint);
 }
-:root:has(#stories[data-story="tram"]), .story-dialog[data-story="tram"] { --story-day: #bdeedf; --story-night: #174039; --story-ink: #155344; }
-:root:has(#stories[data-story="haru"]), .story-dialog[data-story="haru"] { --story-day: #cdeafe; --story-night: #163747; --story-ink: #184f75; }
-:root:has(#stories[data-story="moa"]), .story-dialog[data-story="moa"] { --story-day: #ffd0bc; --story-night: #4b2928; --story-ink: #862e15; }
-:root:has(#stories[data-story="gaeul"]), .story-dialog[data-story="gaeul"] { --story-day: #fcd6e6; --story-night: #492537; --story-ink: #83244c; }
-:root:has(#stories[data-story="family"]), .story-dialog[data-story="family"] { --story-day: #d9edc0; --story-night: #253d2a; --story-ink: #30521f; }
-:root:has(#stories[data-story="dad"]), .story-dialog[data-story="dad"] { --story-day: #ffe6a6; --story-night: #45361e; --story-ink: #694408; }
+:root:has(#stories[data-story="tram"]) :is(body, header)::after,
+:is(#stories, .story-slide, .story-dialog)[data-story="tram"] { --story-day: #bdeedf; --story-night: #174039; --story-ink: #155344; }
+:root:has(#stories[data-story="haru"]) :is(body, header)::after,
+:is(#stories, .story-slide, .story-dialog)[data-story="haru"] { --story-day: #cdeafe; --story-night: #163747; --story-ink: #184f75; }
+:root:has(#stories[data-story="moa"]) :is(body, header)::after,
+:is(#stories, .story-slide, .story-dialog)[data-story="moa"] { --story-day: #ffd0bc; --story-night: #4b2928; --story-ink: #862e15; }
+:root:has(#stories[data-story="gaeul"]) :is(body, header)::after,
+:is(#stories, .story-slide, .story-dialog)[data-story="gaeul"] { --story-day: #fcd6e6; --story-night: #492537; --story-ink: #83244c; }
+:root:has(#stories[data-story="family"]) :is(body, header)::after,
+:is(#stories, .story-slide, .story-dialog)[data-story="family"] { --story-day: #d9edc0; --story-night: #253d2a; --story-ink: #30521f; }
+:root:has(#stories[data-story="dad"]) :is(body, header)::after,
+:is(#stories, .story-slide, .story-dialog)[data-story="dad"] { --story-day: #ffe6a6; --story-night: #45361e; --story-ink: #694408; }
 :root[data-theme="light"] #stories { --accent: var(--story-ink, #883d1e); }
 :root[data-theme="dark"] #stories {
   --accent: var(--story-day, #ffe1be);
@@ -461,6 +467,71 @@
   #stories :is(h2,.card small) { transition: color .25s ease; }
 }
 #stories h2, #guide h2 { color: var(--accent); }
+.home main > #stories.expanded {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  scroll-snap-align: none;
+}
+#stories.expanded > :is(.heading, .cards) { display: none; }
+.story-slide {
+  --tone: var(--story-ink);
+  --accent: var(--story-ink);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(16px, 4svh, 38px);
+  padding: 22px 6% 10px;
+  text-align: center;
+}
+[data-theme="dark"] .story-slide { --accent: var(--story-day); }
+.story-slide .story-frame {
+  width: min(100%, 590px, max(192px, (100svh - var(--bar) - clamp(296px, 64vw, 326px)) * 4 / 3));
+  aspect-ratio: 4 / 3;
+  border: 5px solid #fffaf4;
+  border-radius: clamp(20px, 6vw, 32px);
+  box-shadow: 0 16px 32px #30233320, 0 3px 8px #30233312;
+}
+.story-copy { width: min(100%, 520px); }
+.story-copy h2 { font-size: clamp(1.65rem, 7.4vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+.story-copy strong {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(1rem, 4.4vw, 1.24rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.home .story-read.primary {
+  min-height: 48px;
+  margin-top: clamp(16px, 3svh, 30px);
+  padding: 10px 24px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.story-steps { margin-top: 8px; }
+#stories .story-steps button { width: 44px; height: 44px; }
+@media (max-height: 660px) {
+  .story-slide { gap: 14px; padding-block: 12px 4px; }
+  .story-copy strong { margin-top: 6px; }
+  .home .story-read.primary { margin-top: 12px; }
+  .story-steps { margin-top: 0; }
+}
+@media (min-width: 540px) and (max-height: 610px) {
+  .story-slide {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4%;
+    padding-inline: 4%;
+    padding-block: 8px;
+  }
+  .story-slide .story-frame { width: min(100%, (100svh - var(--bar) - 24px) * 4 / 3); }
+  .story-copy h2 { font-size: clamp(1.4rem, 6svh, 1.8rem); }
+  .story-copy strong { font-size: 1rem; line-height: 1.35; }
+  .home .story-read.primary { min-height: 44px; padding-block: 6px; }
+}
 :root[data-theme="light"] #features .album {
   background:
     radial-gradient(ellipse at 10% 5%, var(--pastel), transparent 76%),
@@ -501,10 +572,12 @@
 @media (max-height: 550px) {
   .home header { position: relative; }
   .home { scroll-padding-top: 0; }
+  .story-slide { min-height: 100svh; }
+  .story-slide .story-frame { width: min(100%, (100svh - 28px) * 4 / 3); }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .home main > section, #contact {
+    .home main > section:not(.expanded), #contact, .story-slide {
       animation: arrive linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;

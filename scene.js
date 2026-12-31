@@ -5,6 +5,13 @@ function sceneLayer(parent, className) {
   return element;
 }
 
+function edgeOpacity(x) {
+  const distance = Math.min(x, 100 - x);
+  if (distance <= 6) return 1;
+  if (distance <= 16) return 1 - (distance - 6) * .027;
+  return Math.max(.13, .73 - (distance - 16) * .04);
+}
+
 function scatterConfetti(stage, pairs = 14) {
   const backdrop = stage.classList.contains("story-backdrop");
   const colors = ["#f64f43", "#ffbc19", "#0eaf98", "#ff7596", "#528ad9", "#fff3a6"];
@@ -20,8 +27,9 @@ function scatterConfetti(stage, pairs = 14) {
       piece.style.backgroundColor = colors[seed % colors.length];
       piece.style.width = backdrop ? (6 + seed % 8) + "px" : (1.6 + seed % 4 * .48) + "%";
       const path = [];
-      for (let j = 0; j <= 36; j++) {
-        const time = j * duration / 36;
+      const steps = backdrop ? 24 : 36;
+      for (let j = 0; j <= steps; j++) {
+        const time = j * duration / steps;
         const up = Math.min(1, time / rise);
         const down = Math.max(0, (time - rise) / fall);
         const drift = down * 3 + Math.sin(down * 12 + seed) * 3.5 * down;
@@ -29,7 +37,7 @@ function scatterConfetti(stage, pairs = 14) {
         const y = peak + (79 - peak) * (1 - up) ** 2 + (105 - peak) * down ** 1.38;
         const turn = side * (seed * 37 + 550 * time / duration);
         path.push({
-          opacity: Math.min(1, (1 - down) * 6),
+          opacity: Math.min(1, (1 - down) * 6) * (backdrop ? edgeOpacity(x) : 1),
           transform: "translate(" + x + "cqw," + y + "cqh) rotate(" + turn + "deg) rotateX(" + (turn * 1.9) + "deg)"
         });
       }
@@ -84,7 +92,7 @@ function storyBackdrop(parent, name) {
   const stage = sceneLayer(parent, "ambience story-backdrop");
   stage.setAttribute("aria-hidden", "true");
   stage.dataset.story = name;
-  const pairs = Math.max(8, Math.min(18, Math.round(innerWidth * innerHeight / 64000)));
+  const pairs = Math.max(8, Math.min(12, Math.round(innerWidth * innerHeight / 88000)));
   if (name === "moa") {
     scatterConfetti(stage, pairs);
     return stage;
@@ -107,12 +115,13 @@ function storyBackdrop(parent, name) {
         const sway = Math.sin(j * 1.6 + i) * 2.6 + j * .45;
         const tilt = Math.sin(i + j * 1.25) * 54;
         return {
-          opacity: j === 0 || j === 8 ? 0 : .85,
+          opacity: j === 0 || j === 8 ? 0 : .85 * edgeOpacity(x + side * sway),
           transform: `translate(${side * sway}cqw, ${j * 14 - 6}cqh) rotate(${i * 37 + j * 61}deg) rotateX(${tilt}deg)`
         };
       });
       particle.animate(path, {duration, delay: -duration * y / 100, iterations: Infinity});
     } else {
+      particle.style.setProperty("--strength", edgeOpacity(x));
       particle.style.top = y + "%";
       particle.style.animationDelay = -i * .87 + "s";
     }

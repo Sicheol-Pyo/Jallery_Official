@@ -1,5 +1,6 @@
 const header = document.querySelector("header");
-const sections = Array.from(document.querySelectorAll("main > section, #contact"));
+let sections = Array.from(document.querySelectorAll("main > section, #contact"));
+let activeSection;
 const navigation = document.querySelectorAll("nav a, .rail a");
 const root = document.documentElement;
 let sectionStarts;
@@ -23,7 +24,7 @@ function requestedSection() {
 }
 
 function measureSections() {
-  const middle = (innerHeight + header.offsetHeight) / 2;
+  const middle = (innerHeight + (innerHeight > 550 ? header.offsetHeight : 0)) / 2;
   const origin = scrollY - middle;
   sectionStarts = sections.map(section => section.getBoundingClientRect().top + origin);
   markLocation();
@@ -33,8 +34,13 @@ function markLocation() {
   const top = scrollY;
   let index = 0;
   while (index + 1 < sections.length && top >= sectionStarts[index + 1]) index++;
-  const active = sections[index].id;
-  if (root.dataset.section === active) return;
+  if (activeSection === sections[index]) return;
+  activeSection = sections[index];
+  const active = activeSection.classList.contains("story-slide") ? "stories" : activeSection.id;
+  if (root.dataset.section === active) {
+    syncStory();
+    return;
+  }
   root.dataset.section = active;
   syncStory();
   for (const link of navigation) {
@@ -48,10 +54,10 @@ function followLink() {
   const id = requestedSection();
   if (storyDialog.open) storyDialog.close();
   if (!id) return;
-  const artwork = Array.from(document.querySelectorAll(".story-art")).find(item => id === "story-" + item.dataset.story);
-  if (artwork) {
-    stories.scrollIntoView();
-    openStory(artwork.closest(".card"));
+  const card = storyCards.find(item => id === "story-" + item.dataset.story);
+  if (card) {
+    storyTarget(card).scrollIntoView();
+    openStory(card);
     return;
   }
   const topic = Array.from(document.querySelectorAll(".choices a")).find(link => link.dataset.topic === id);
@@ -118,7 +124,7 @@ window.addEventListener("resize", () => {
     measureSections();
     return;
   }
-  const active = document.getElementById(root.dataset.section);
+  const active = activeSection;
   measureLayout();
   if (active === sections[0]) window.scrollTo({ top: 0, behavior: "instant" });
   else active?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -291,8 +297,82 @@ window.addEventListener("wheel", event => {
 
 const stories = document.querySelector("#stories");
 const storyDialog = document.querySelector(".story-dialog");
+const storyCards = Array.from(stories.querySelectorAll(".card"));
+const mobileStories = matchMedia("(max-width: 740px), (pointer: coarse) and (max-width: 1024px)");
+const hoverDelay = 55;
+const previewDelay = 90;
+let storySlides = [];
 let pointerCard, effects, fadingEffects;
-let previewCard, previewScene, previewTimer;
+let previewCard, previewScene, previewTimer, hoverTimer;
+
+function storyTarget(card) {
+  return storySlides[storyCards.indexOf(card)] || stories;
+}
+
+function storyOpener(card) {
+  return storyTarget(card).querySelector(".story-read") || card;
+}
+
+function buildStorySlide(card, index) {
+  const slide = document.createElement("article");
+  slide.className = "story-slide";
+  slide.dataset.story = card.dataset.story;
+  const feature = card.querySelector("small").textContent.trim();
+  const title = document.createElement("h2");
+  title.textContent = feature;
+  const frame = card.querySelector(".story-frame").cloneNode(true);
+  const quote = card.querySelector("strong").cloneNode(true);
+  const read = document.createElement("button");
+  read.type = "button";
+  read.className = "story-read primary";
+  read.textContent = t("이야기 보기");
+  read.setAttribute("aria-label", feature + " · " + read.textContent);
+  read.setAttribute("aria-haspopup", "dialog");
+  read.onclick = () => openStory(card);
+  const steps = document.createElement("div");
+  steps.className = "story-steps pages";
+  for (const [i, other] of storyCards.entries()) {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", other.querySelector("small").textContent.trim());
+    dot.setAttribute("aria-current", String(index === i));
+    dot.onclick = () => {
+      const target = storySlides[i];
+      target.querySelector(".story-read").focus({preventScroll: true});
+      moveToSection(target);
+    };
+    steps.append(dot);
+  }
+  const copy = document.createElement("div");
+  copy.className = "story-copy";
+  copy.append(title, quote, read, steps);
+  slide.append(frame, copy);
+  return slide;
+}
+
+function arrangeStories() {
+  const expanded = mobileStories.matches && !!storyDialog.showModal;
+  if (expanded === stories.classList.contains("expanded")) return;
+  const inside = root.dataset.section === "stories";
+  const current = storyDialog.open ? storyDialog.dataset.story : activeSection?.dataset.story;
+  clearTimeout(hoverTimer);
+  pointerCard = null;
+  previewStory(null);
+  for (const slide of storySlides) {
+    layoutObserver.unobserve(slide);
+    slide.remove();
+  }
+  storySlides = expanded ? storyCards.map(buildStorySlide) : [];
+  stories.classList.toggle("expanded", expanded);
+  stories.append(...storySlides);
+  for (const slide of storySlides) layoutObserver.observe(slide);
+  sections = Array.from(document.querySelectorAll("main > section:not(.expanded), .story-slide, #contact"));
+  if (inside) {
+    const target = storySlides.find(slide => slide.dataset.story === current);
+    (target || stories).scrollIntoView({behavior: "instant"});
+  }
+  measureLayout();
+}
 
 function previewStory(card) {
   if (previewCard === card) return;
@@ -305,10 +385,11 @@ function previewStory(card) {
     const artwork = card.querySelector(".story-art");
     previewScene = animateScene(card.dataset.story, artwork, artwork.querySelector("img"), true);
     previewScene.setPlaying(true);
-  }, 90);
+  }, card === pointerCard ? previewDelay - hoverDelay : previewDelay);
 }
 
 function openStory(card, initial) {
+  clearTimeout(hoverTimer);
   pointerCard = null;
   showPhotoStory(card, storyDialog, initial);
   syncStory();
@@ -321,11 +402,14 @@ storyDialog.addEventListener("close", syncStory);
 
 function syncStory() {
   const visible = !scrolling && !document.hidden && !storyDialog.open && root.dataset.section === "stories";
-  previewStory(visible && !motion.matches && !saveData ? pointerCard : null);
-  const card = visible ? pointerCard || stories.querySelector(".card:focus-visible") : null;
+  const slide = activeSection?.classList.contains("story-slide") ? activeSection : null;
+  const card = visible ? slide || pointerCard || stories.querySelector(".card:focus-visible") : null;
+  previewStory(visible && !motion.matches && !saveData ? slide || pointerCard : null);
   const name = card?.dataset.story;
-  if (name) stories.dataset.story = name;
-  else delete stories.dataset.story;
+  if (stories.dataset.story !== name) {
+    if (name) stories.dataset.story = name;
+    else delete stories.dataset.story;
+  }
   if (!visible || motion.matches) {
     effects?.remove();
     fadingEffects?.remove();
@@ -337,8 +421,7 @@ function syncStory() {
     fadingEffects?.remove();
     const outgoing = effects;
     fadingEffects = outgoing;
-    const opacity = getComputedStyle(outgoing).opacity;
-    const fade = outgoing.animate([{opacity}, {opacity: 0}], {duration: 320, easing: "ease-out"});
+    const fade = outgoing.animate({opacity: 0}, {duration: 320, easing: "ease-out", fill: "forwards"});
     fade.onfinish = () => {
       outgoing.remove();
       if (fadingEffects === outgoing) fadingEffects = null;
@@ -351,7 +434,7 @@ function syncStory() {
   }
 }
 
-for (const card of stories.querySelectorAll(".card")) {
+for (const card of storyCards) {
   if (storyDialog.showModal) {
     card.setAttribute("aria-haspopup", "dialog");
     const cue = card.querySelector("small span");
@@ -367,11 +450,16 @@ for (const card of stories.querySelectorAll(".card")) {
   artwork.append(image);
   card.addEventListener("pointerenter", event => {
     if (event.pointerType === "touch") return;
-    pointerCard = card;
-    syncStory();
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => {
+      pointerCard = card;
+      syncStory();
+    }, hoverDelay);
   });
   function resetHover() {
-    if (pointerCard === card) pointerCard = null;
+    clearTimeout(hoverTimer);
+    if (pointerCard !== card) return;
+    pointerCard = null;
     syncStory();
   }
   card.addEventListener("pointerleave", resetHover);
@@ -381,4 +469,6 @@ for (const card of stories.querySelectorAll(".card")) {
 }
 document.addEventListener("visibilitychange", syncStory);
 motion.addEventListener("change", syncStory);
+mobileStories.addEventListener("change", arrangeStories);
+arrangeStories();
 measureLayout();

@@ -184,7 +184,7 @@ function showPhotoStory(card, dialog, initial = 0) {
     resume.hidden = false;
     resume.onclick = () => {
       resume.hidden = true;
-      document.querySelector("#stories").scrollIntoView();
+      storyTarget(card).scrollIntoView();
       openStory(card, index);
     };
     history.pushState(null, "", card.hash);
@@ -213,7 +213,7 @@ function showPhotoStory(card, dialog, initial = 0) {
     storyEvents.abort();
     viewport.replaceChildren();
     if (location.hash === "#story-" + name) history.replaceState(null, "", "#stories");
-    if (!document.querySelector(".choices a:focus")) card.focus({preventScroll: true});
+    if (!document.querySelector(".choices a:focus")) storyOpener(card).focus({preventScroll: true});
   }, {signal});
   display(initial);
   dialog.showModal();

@@ -405,7 +405,7 @@ details p { margin: 0 0 24px; }
 }
 @keyframes sun-dust {
   0%, 100% { opacity: 0; }
-  42% { opacity: .96; }
+  42% { opacity: calc(.96 * var(--strength, 1)); }
   100% { transform: translate(-7cqw,-13cqh); }
 }
 .ambience { container-type: size; animation: reveal-light .24s ease-out; }
@@ -416,7 +416,6 @@ details p { margin: 0 0 24px; }
   z-index: -1;
   overflow: clip;
   pointer-events: none;
-  mask-image: linear-gradient(90deg, #000 6%, #000b 16%, #0002 31% 69%, #000b 84%, #000 94%);
   animation: none;
 }
 .story-backdrop .petal {
@@ -438,10 +437,11 @@ details p { margin: 0 0 24px; }
 .story-backdrop .lamp { filter: drop-shadow(0 1px 3px #389ccf7d); }
 @keyframes water-glint {
   0%, 82%, 100% { opacity: 0; transform: translateY(6px) scale(.28); }
-  36% { opacity: .98; transform: translateY(0) scale(1); }
-  66% { opacity: .28; transform: translateY(-4px) scale(.55); }
+  36% { opacity: calc(.98 * var(--strength)); transform: translateY(0) scale(1); }
+  66% { opacity: calc(.28 * var(--strength)); transform: translateY(-4px) scale(.55); }
 }
 .story-backdrop .sunbeam {
+  mask-image: linear-gradient(90deg, #000 6%, #000b 16%, #0002 31% 69%, #000b 84%, #000 94%);
   background:
     radial-gradient(ellipse 40% 44% at 86% 0%, #fffbe8, transparent),
     linear-gradient(124deg, transparent 43%, #fffbd887 48%, transparent 55%, #fff9ce75 61%, transparent 68%, #fff5bf8c 73%, transparent 80%);
@@ -451,7 +451,7 @@ details p { margin: 0 0 24px; }
 
 .story-frame { display: block; overflow: hidden; position: relative; box-shadow: 0 6px 15px #40280e11; }
 .story-art { display: block; position: relative; height: 100%; }
-#stories.defer-photos .card img[loading="lazy"] { display: none; }
+#stories.defer-photos :is(.card, .story-slide) img[loading="lazy"] { display: none; }
 .story-art > img, .story-art .performance {
   display: block;
   width: 100%;
