@@ -588,60 +588,14 @@
     }
   }
   @supports (view-timeline-name: --story) and (animation-range: entry 0% exit 100%) {
-    #features:has(+ #stories.expanded) { view-timeline-name: --intro; }
-    #features:has(+ #stories.expanded) > :is(.copy, .stage) {
-      animation: close-intro linear both;
-      animation-timeline: --intro;
-      animation-range: exit 0% exit 65%;
-    }
-    @keyframes close-intro {
-      to { opacity: 0; transform: scale(.82); }
-    }
-    #stories.expanded {
-      position: relative;
-      view-timeline-name: --stories;
-    }
-    #stories.expanded > .heading {
-      display: flex;
-      position: absolute;
-      inset: 0 0 auto;
-      gap: 14px;
-      flex-wrap: nowrap;
-      pointer-events: none;
-      animation: open-stories linear both;
-      animation-timeline: --stories;
-      animation-range: entry 0% entry 100%;
-    }
-    #stories.expanded > .heading h2 {
-      margin: 0;
-      color: inherit;
-      font-size: clamp(1.3rem, 6vw, 2rem);
-    }
-    #stories.expanded > .heading::before,
-    #stories.expanded > .heading::after {
-      content: "";
-      width: min(10vw, 56px);
-      height: 1px;
-      background: currentColor;
-      opacity: .38;
-    }
-    @keyframes open-stories {
-      0%, 12%, 84%, 100% { opacity: 0; transform: scale(.86); }
-      38%, 61% { opacity: 1; transform: none; }
-    }
     .story-slide { view-timeline-name: --story; }
     .story-slide > .story-frame {
-      --open-photo: perspective(950px) translateX(16%) rotateY(54deg) scale(.92);
       transform-origin: 10% 50%;
       animation: turn-photo linear both;
       animation-timeline: --story;
     }
-    .story-slide:first-of-type > .story-frame {
-      --open-photo: perspective(950px) translateY(22%) rotateX(52deg) scale(.9);
-      transform-origin: 50% 90%;
-    }
     @keyframes turn-photo {
-      entry 0%, entry 12% { opacity: 0; transform: var(--open-photo); }
+      entry 0%, entry 12% { opacity: 0; transform: perspective(950px) translateX(16%) rotateY(54deg) scale(.92); }
       entry 92%, exit 5% { opacity: 1; transform: none; }
       exit 65%, exit 100% { opacity: 0; transform: translateX(-6%) scale(.9); }
     }
@@ -653,6 +607,45 @@
       entry 0%, entry 30% { opacity: 0; transform: translateY(36px); }
       entry 93%, exit 8% { opacity: 1; transform: none; }
       exit 94%, exit 100% { opacity: 0; transform: translateY(-20px); }
+    }
+    @supports (timeline-scope: --story-start) {
+      main:has(> #stories.expanded) { timeline-scope: --story-start; }
+      @media (max-height: 550px) {
+        #features:has(+ #stories.expanded) { min-height: 100svh; }
+      }
+      #features:has(+ #stories.expanded) .album {
+        width: min(90%, 78svh);
+        margin-inline: auto;
+      }
+      #features:has(+ #stories.expanded) :is(.copy, .stage, .picture) {
+        animation: fade-intro linear both;
+        animation-timeline: --story-start;
+        animation-range: entry 0% entry 35%;
+      }
+      #features:has(+ #stories.expanded) > .stage { animation-range-end: entry 12%; }
+      #features:has(+ #stories.expanded) .picture {
+        animation-range-end: entry 1%;
+        animation-timing-function: step-end;
+      }
+      @keyframes fade-intro {
+        to { opacity: 0; }
+      }
+      .story-slide:first-of-type {
+        position: relative;
+        view-timeline-name: --story, --story-start;
+      }
+      .story-slide:first-of-type > .story-frame {
+        z-index: 1;
+        pointer-events: none;
+        transform-origin: center;
+        animation-name: zoom-photo;
+      }
+      @keyframes zoom-photo {
+        entry 0% { opacity: 0; transform: var(--intro-photo); animation-timing-function: step-end; }
+        entry 1% { opacity: 1; transform: var(--intro-photo); }
+        entry 100%, exit 5% { opacity: 1; transform: none; }
+        exit 65%, exit 100% { opacity: 0; transform: translateX(-6%) scale(.9); }
+      }
     }
   }
 }
