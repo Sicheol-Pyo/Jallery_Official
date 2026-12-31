@@ -636,9 +636,17 @@
         animation-timeline: --story-start;
         animation-range: entry 0% entry 35%;
       }
-      #features:has(+ #stories.expanded) > .stage { animation-range-end: entry 12%; }
+      #features:has(+ #stories.expanded) > .stage { animation-range-end: entry 8%; }
       @media (max-width: 740px) and (min-height: 560px) and (pointer: coarse) {
         #features:has(+ #stories.expanded) > .copy { animation: none; }
+        .story-slide:first-of-type > .story-copy { animation-name: follow-photo; }
+        :root[data-section="features"] .story-slide:first-of-type > .story-copy { pointer-events: none; }
+        @keyframes follow-photo {
+          entry 0%, entry 8% { transform: translateY(var(--intro-caption-y, 0px)); opacity: 0; }
+          entry 44%, exit 8% { opacity: 1; }
+          exit 0%, exit 8% { transform: none; }
+          exit 94%, exit 100% { opacity: 0; transform: translateY(-20px); }
+        }
       }
       #features:has(+ #stories.expanded) .picture {
         animation-range-end: entry 1%;
@@ -662,7 +670,7 @@
       }
       @keyframes zoom-photo {
         entry 0% { opacity: 0; transform: var(--intro-photo); animation-timing-function: step-end; }
-        entry 1% { opacity: 1; transform: var(--intro-photo); }
+        entry 1%, entry 8% { opacity: 1; transform: var(--intro-photo); }
         exit 0%, exit 5% { opacity: 1; transform: none; }
         exit 65%, exit 100% { opacity: 0; transform: translateX(-6%) scale(.9); }
       }
