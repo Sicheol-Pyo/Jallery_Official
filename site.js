@@ -93,8 +93,26 @@ document.addEventListener("click", event => {
 window.addEventListener("hashchange", followLink);
 
 let scrolling = false;
+let touchHeld = false;
 let scrollTimer;
 let wheelTarget;
+
+function scheduleScrollEnd() {
+  clearTimeout(scrollTimer);
+  if (!touchHeld) scrollTimer = setTimeout(finishScroll, storySlides.length ? 280 : 95);
+}
+
+function trackTouch(event) {
+  const held = storySlides.length > 0 && event.touches?.length > 0;
+  if (held === touchHeld) return;
+  touchHeld = held;
+  if (scrolling) scheduleScrollEnd();
+}
+
+for (const type of ["touchstart", "touchend", "touchcancel"]) {
+  window.addEventListener(type, trackTouch, { passive: true });
+}
+window.addEventListener("blur", trackTouch);
 
 function finishScroll() {
   scrolling = false;
@@ -106,13 +124,12 @@ function finishScroll() {
 function trackScroll() {
   if (!scrolling) {
     scrolling = true;
-    if (storySlides.length && album.getAnimations().length) settleSlide();
+    if (storySlides.length && onScreen && album.getAnimations().length) settleSlide();
     scheduleSlide();
     syncStory();
   }
   markLocation();
-  clearTimeout(scrollTimer);
-  scrollTimer = setTimeout(finishScroll, 95);
+  if (!touchHeld) scheduleScrollEnd();
 }
 
 window.addEventListener("scroll", trackScroll, { passive: true });
@@ -174,9 +191,12 @@ function scheduleSlide() {
   clearTimeout(timer);
   const running = onScreen && !scrolling && !document.hidden && !motion.matches &&
     (!storySlides.length || storySlides[0].getBoundingClientRect().top >= innerHeight - 1);
-  if (running && !scene) mountScene(album.dataset.slide);
-  hero.classList.toggle("live", running);
-  scene?.setPlaying(running);
+  const start = running && !scene && !saveData;
+  if (start) mountScene(album.dataset.slide);
+  if (start || hero.classList.contains("live") !== running) {
+    hero.classList.toggle("live", running);
+    scene?.setPlaying(running);
+  }
   if (running && !cta.matches(":focus-visible") && !(matchMedia("(hover: hover)").matches && cta.matches(":hover"))) {
     timer = setTimeout(() => displaySlide(current + 1), slideDuration);
   }
