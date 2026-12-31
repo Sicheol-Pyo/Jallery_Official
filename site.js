@@ -1,6 +1,7 @@
 const header = document.querySelector("header");
 let sections = Array.from(document.querySelectorAll("main > section, #contact"));
 let activeSection;
+let storySlides = [];
 const navigation = document.querySelectorAll("nav a, .rail a");
 const root = document.documentElement;
 let sectionStarts;
@@ -9,6 +10,7 @@ function measureLayout() {
   root.style.setProperty("--bar", header.offsetHeight + "px");
   root.style.setProperty("--page-width", root.clientWidth + "px");
   measureSections();
+  measureStoryZoom();
 }
 
 const layoutObserver = new ResizeObserver(() => {
@@ -104,6 +106,7 @@ function finishScroll() {
 function trackScroll() {
   if (!scrolling) {
     scrolling = true;
+    if (storySlides.length && album.getAnimations().length) settleSlide();
     scheduleSlide();
     syncStory();
   }
@@ -169,7 +172,8 @@ function mountScene(name) {
 
 function scheduleSlide() {
   clearTimeout(timer);
-  const running = onScreen && !scrolling && !document.hidden && !motion.matches;
+  const running = onScreen && !scrolling && !document.hidden && !motion.matches &&
+    (!storySlides.length || storySlides[0].getBoundingClientRect().top >= innerHeight - 1);
   if (running && !scene) mountScene(album.dataset.slide);
   hero.classList.toggle("live", running);
   scene?.setPlaying(running);
@@ -192,6 +196,10 @@ function showAlbum() {
   album.dataset.slide = name;
   portrait.src = document.querySelector('.card[data-story="' + name + '"] img').src;
   portrait.alt = label.textContent = title;
+  if (storySlides.length) {
+    orderStories();
+    measureLayout();
+  }
   mountScene(name);
   scene?.setPlaying(hero.classList.contains("live"));
 }
@@ -257,6 +265,7 @@ for (const event of ["pointerenter", "pointerleave", "focus", "blur"]) {
 motion.addEventListener("change", () => {
   if (album.getAnimations().length) settleSlide();
   else mountScene(album.dataset.slide);
+  measureStoryZoom();
   scheduleSlide();
 });
 document.addEventListener("visibilitychange", () => scheduleSlide());
@@ -301,12 +310,11 @@ const storyCards = Array.from(stories.querySelectorAll(".card"));
 const mobileStories = matchMedia("(max-width: 740px), (pointer: coarse) and (max-width: 1024px)");
 const hoverDelay = 55;
 const previewDelay = 90;
-let storySlides = [];
 let pointerCard, effects, fadingEffects;
 let previewCard, previewScene, previewTimer, hoverTimer;
 
 function storyTarget(card) {
-  return storySlides[storyCards.indexOf(card)] || stories;
+  return storySlides.find(slide => slide.dataset.story === card.dataset.story) || stories;
 }
 
 function storyOpener(card) {
@@ -337,7 +345,7 @@ function buildStorySlide(card, index) {
     dot.setAttribute("aria-label", other.querySelector("small").textContent.trim());
     dot.setAttribute("aria-current", String(index === i));
     dot.onclick = () => {
-      const target = storySlides[i];
+      const target = storyTarget(other);
       target.querySelector(".story-read").focus({preventScroll: true});
       moveToSection(target);
     };
@@ -348,6 +356,32 @@ function buildStorySlide(card, index) {
   copy.append(title, quote, read, steps);
   slide.append(frame, copy);
   return slide;
+}
+
+function measureStoryZoom() {
+  const slide = storySlides[0];
+  if (!slide || motion.matches) return;
+  const frame = slide.querySelector(".story-frame");
+  const photo = picture.getBoundingClientRect();
+  const box = slide.getBoundingClientRect();
+  const x = photo.left + photo.width / 2 - box.left - frame.offsetLeft - frame.offsetWidth / 2;
+  const y = photo.top + photo.height / 2 - box.top - frame.offsetTop - frame.offsetHeight / 2;
+  const scale = picture.offsetWidth / frame.clientWidth;
+  frame.style.setProperty("--intro-photo", `translate(${x}px, ${y}px) rotate(-3deg) scale(${scale})`);
+}
+
+function orderStories() {
+  const index = storySlides.findIndex(slide => slide.dataset.story === album.dataset.slide);
+  if (index > 0) {
+    const moved = storySlides.splice(0, index);
+    storySlides.push(...moved);
+    stories.append(...moved);
+    for (const slide of storySlides) {
+      const steps = slide.querySelector(".story-steps");
+      steps.append(...Array.from(steps.children).slice(0, index));
+    }
+  }
+  sections = Array.from(document.querySelectorAll("main > section:not(.expanded), .story-slide, #contact"));
 }
 
 function arrangeStories() {
@@ -365,8 +399,10 @@ function arrangeStories() {
   storySlides = expanded ? storyCards.map(buildStorySlide) : [];
   stories.classList.toggle("expanded", expanded);
   stories.append(...storySlides);
+  orderStories();
+  if (expanded) layoutObserver.observe(picture);
+  else layoutObserver.unobserve(picture);
   for (const slide of storySlides) layoutObserver.observe(slide);
-  sections = Array.from(document.querySelectorAll("main > section:not(.expanded), .story-slide, #contact"));
   if (inside) {
     const target = storySlides.find(slide => slide.dataset.story === current);
     (target || stories).scrollIntoView({behavior: "instant"});
