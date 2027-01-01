@@ -249,6 +249,9 @@
 .example-grid > img:only-child { width: 40cqw; }
 .story-lines { display: grid; align-content: center; gap: 6px; text-wrap: balance; text-align: center; min-height: 104px; padding: 10px 0; }
 .story-lines strong { font: 400 clamp(1.15rem, 3.4vw, 1.55rem)/1.3 "Jallery Display", sans-serif; }
+@media (max-width: 740px), (pointer: coarse) and (max-width: 1024px) {
+  .story-lines strong:lang(ko) { white-space: pre-line; }
+}
 .story-lines p span { display: inline-block; }
 .story-lines p { white-space: pre-line; text-wrap: balance; margin: 0; font-size: 1rem; line-height: 1.5; }
 .story-count { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
