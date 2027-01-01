@@ -31,7 +31,7 @@ const siteTranslations = {
   "우리가 제일 좋아하는 사진": ["Our favorite photos", "我们最喜欢的照片", "ふたりのいちばん好きな写真"],
   "“여섯 장이나 찍혔네! 어떤 사진이 제일 좋아?”": ["“Six already! Which one do you like best?”", "“都拍了六张啦！你最喜欢哪张？”", "「もう6枚も撮れたよ！ どれがいちばん好き？」"],
   "‘유사한 사진 찾기’ 기능으로 비슷한 사진을 한곳에 모아 봤어요.": ["They use “Find similar photos” to see all six shots together.", "用“查找相似照片”把六张照片放在一起看。", "「類似写真を探す」で、よく似た6枚を並べて見比べました。"],
-  "“엄마는 네가 활짝 웃는 이 사진이 제일 맘에 드는데?”": ["“This one’s my favorite. Look at that big smile of yours!”", "“妈妈最喜欢这张，你看你笑得多开心呀！”", "「ママはこの写真がいちばん好き。ほら、こんなに笑ってる！」"],
+  "“엄마는 네가 활짝 웃는\n이 사진이 제일 맘에 드는데?”": ["“This one’s my favorite. Look at that big smile of yours!”", "“妈妈最喜欢这张，你看你笑得多开心呀！”", "「ママはこの写真がいちばん好き。ほら、こんなに笑ってる！」"],
   "엄마가 고른 건 눈이 반달이 되도록 웃는 아들 사진이었어요.": ["Mom picks the one where his eyes crinkle with laughter.", "妈妈选了儿子眼睛笑成月牙的那张。", "ママが選んだのは、目が三日月みたいになるほど笑っている息子の写真でした。"],
   "“나는 엄마가 이쁘게 웃는 이 사진이 좋아!”": ["“I like this one, Mommy. Your smile’s so pretty!”", "“我喜欢这张，妈妈笑得好漂亮！”", "「ぼくはこっち！ ママの笑ったお顔、きれいだもん！」"],
   "아이가 고른 사진 속에서는 엄마가 환하게 웃고 있었어요.": ["In his favorite, Mom is beaming.", "孩子选的照片里，妈妈笑得格外灿烂。", "息子が選んだ一枚には、満面の笑みのママがいました。"],
